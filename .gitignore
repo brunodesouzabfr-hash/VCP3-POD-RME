@@ -1,0 +1,10 @@
+/private/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.env*
+!.env.example
+/test-results/
+/DOCUMENT_REGISTRY.json
+/MEDIA_MANIFEST.json

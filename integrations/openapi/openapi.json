@@ -1,0 +1,1000 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "VCP3 POD · API local de leitura",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4173/api/v1"
+    }
+  ],
+  "paths": {
+    "/search": {
+      "get": {
+        "operationId": "search_knowledge",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "archive",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Hit"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/equipment/{id}": {
+      "get": {
+        "operationId": "get_equipment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Equipment"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/component/{id}": {
+      "get": {
+        "operationId": "get_component",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Component"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/document/{id}": {
+      "get": {
+        "operationId": "get_procedure",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Document"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/alarms": {
+      "get": {
+        "operationId": "get_alarm",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Failure"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/related-media": {
+      "get": {
+        "operationId": "find_related_media",
+        "parameters": [
+          {
+            "name": "document",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Media"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/evidence": {
+      "get": {
+        "operationId": "get_document_reference",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Evidence"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/document/{id}/safety": {
+      "get": {
+        "operationId": "get_safety_requirements",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Chunk"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/search-troubleshooting": {
+      "get": {
+        "operationId": "search_troubleshooting",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Hit"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/training/{id}": {
+      "get": {
+        "operationId": "get_training_content",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Training"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/failure/{id}": {
+      "get": {
+        "operationId": "get_failure",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/media/{id}": {
+      "get": {
+        "operationId": "get_media",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Media"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/source/{id}": {
+      "get": {
+        "operationId": "get_source",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Source"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    },
+    "/catalog": {
+      "get": {
+        "operationId": "get_catalog",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Consulta concluída",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Token necessário"
+          },
+          "403": {
+            "description": "Origem inválida"
+          },
+          "404": {
+            "description": "Registro ausente"
+          },
+          "503": {
+            "description": "Base indisponível"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Chunk": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "section",
+          "text",
+          "lines"
+        ]
+      },
+      "Equipment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "modelo": {
+            "type": "string"
+          },
+          "fabricante": {
+            "type": "string"
+          },
+          "funcao": {
+            "type": "string"
+          },
+          "identificacao": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "modelo",
+          "fabricante",
+          "funcao",
+          "identificacao"
+        ]
+      },
+      "Media": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "docs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "enum": [
+              "image",
+              "video"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "groups",
+          "docs",
+          "kind",
+          "description",
+          "source"
+        ]
+      },
+      "Document": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "chunks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Chunk"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "group",
+          "code",
+          "revision",
+          "date",
+          "archived",
+          "sha256",
+          "chunks"
+        ]
+      },
+      "Hit": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "title",
+          "group",
+          "reference",
+          "archived"
+        ]
+      },
+      "Failure": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sintoma": {
+            "type": "string"
+          },
+          "hipoteses": {
+            "type": "string"
+          },
+          "asset_familia": {
+            "type": "string"
+          },
+          "codigo_alarme_literal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sintoma",
+          "hipoteses",
+          "asset_familia",
+          "codigo_alarme_literal"
+        ]
+      },
+      "Component": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "componente": {
+            "type": "string"
+          },
+          "asset_familia": {
+            "type": "string"
+          },
+          "part_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "componente",
+          "asset_familia",
+          "part_number"
+        ]
+      },
+      "Training": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "equipamento": {
+            "type": "string"
+          },
+          "aprendizado": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "titulo",
+          "equipamento",
+          "aprendizado"
+        ]
+      },
+      "Citation": {
+        "type": "object",
+        "properties": {
+          "document": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "section": {
+            "type": "string"
+          },
+          "chunk": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "group": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "document",
+          "title",
+          "code",
+          "revision",
+          "date",
+          "section",
+          "chunk",
+          "lines",
+          "group"
+        ]
+      },
+      "Source": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "titulo",
+          "url"
+        ]
+      },
+      "Evidence": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "equipment": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            }
+          },
+          "mode": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query",
+          "equipment",
+          "evidence",
+          "mode",
+          "status"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "localToken": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "localToken": []
+    },
+    {}
+  ]
+}

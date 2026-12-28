@@ -1,0 +1,479 @@
+import { useState } from "react";
+import {
+  ArrowRight,
+  BookOpen,
+  ChevronRight,
+  GitBranch,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  type Catalog,
+  type Component,
+  type Evidence,
+  type Failure,
+  type Hit,
+  type Training,
+  display,
+  format,
+  get,
+  localProvider,
+  path,
+} from "./model";
+import { Empty, GroupSelect, Head, Notice, Refs, Section } from "./common";
+import { Loading, useRemote } from "./libraryPages";
+
+function Citations({ rows }: { rows: Evidence[] }) {
+  return (
+    <div className="sheet">
+      {rows.length ? (
+        rows.map((r) => (
+          <a
+            className="row"
+            key={r.chunk}
+            href={path("document", r.document, r.chunk)}
+          >
+            <span>
+              <strong>{format(r.title)}</strong>
+              <small>
+                {r.code || r.document} · Rev. {r.revision || "pendente"} ·{" "}
+                {r.date || "Data pendente"} · {r.chunk}
+                {r.lines.length ? " · L. " + r.lines.join("–") : ""}
+              </small>
+            </span>
+            <ChevronRight size={16} />
+          </a>
+        ))
+      ) : (
+        <Empty>Sem evidência documental para esta consulta.</Empty>
+      )}
+    </div>
+  );
+}
+export function Assistant({
+  c,
+  initial = "",
+  guided = false,
+}: {
+  c: Catalog;
+  initial?: string;
+  guided?: boolean;
+}) {
+  const [g, G] = useState(initial),
+    [q, Q] = useState(""),
+    [alarm, A] = useState(""),
+    [pattern, P] = useState(""),
+    [condition, C] = useState(""),
+    [checked, H] = useState(""),
+    [photo, F] = useState<File | null>(null),
+    [result, R] = useState<{
+      ev: Evidence[];
+      hits: Hit[];
+      summary: string;
+    } | null>(null),
+    [busy, B] = useState(false),
+    [error, E] = useState("");
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    B(true);
+    E("");
+    R(null);
+    try {
+      const term = [q, alarm].filter(Boolean).join(" ");
+      const [r, hits] = await Promise.all([
+        localProvider.retrieve(term, g),
+        guided
+          ? get<Hit[]>(
+              "search?" +
+                new URLSearchParams({ q: term, group: g, kind: "failure" }),
+            )
+          : Promise.resolve([]),
+      ]);
+      R({
+        ev: r.evidence,
+        hits: hits.slice(0, 4),
+        summary: [
+          display(g) || "",
+          q,
+          alarm,
+          pattern,
+          condition,
+          checked,
+          photo?.name,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      });
+    } catch (e) {
+      E((e as Error).message);
+    } finally {
+      B(false);
+    }
+  };
+  return (
+    <>
+      <Head
+        title={guided ? "Assistente de diagnóstico" : "Perguntar ao acervo"}
+        sub={
+          guided
+            ? "Registre o que foi observado e localize fontes aplicáveis à família."
+            : "Recuperação documental local, com referências para conferir cada resposta."
+        }
+      />
+      <Notice />
+      <form className="sheet fieldform" onSubmit={submit}>
+        <label>
+          Equipamento
+          <GroupSelect c={c} value={g} onChange={G} />
+        </label>
+        <label>
+          {guided ? "Sintoma observado" : "Sua pergunta"}
+          <textarea
+            required
+            minLength={2}
+            value={q}
+            onChange={(e) => Q(e.target.value)}
+            placeholder="Ex.: a máquina não está puxando o papel"
+          />
+        </label>
+        {guided && (
+          <>
+            <div className="fieldpair">
+              <label>
+                Alarme exibido
+                <input
+                  value={alarm}
+                  onChange={(e) => A(e.target.value)}
+                  placeholder="Código ou mensagem literal"
+                />
+              </label>
+              <label>
+                Frequência
+                <select value={pattern} onChange={(e) => P(e.target.value)}>
+                  <option value="">Não observada</option>
+                  <option>Contínua</option>
+                  <option>Intermitente</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Condição em que ocorre
+              <input
+                value={condition}
+                onChange={(e) => C(e.target.value)}
+                placeholder="Etapa, material ou momento observado"
+              />
+            </label>
+            <label>
+              Verificações autorizadas já realizadas
+              <input value={checked} onChange={(e) => H(e.target.value)} />
+            </label>
+            <label>
+              Evidência para o registro local
+              <input
+                type="file"
+                accept="image/*,video/*"
+                onChange={(e) => F(e.target.files?.[0] || null)}
+              />
+              <small>Somente o nome compõe o relato desta sessão.</small>
+            </label>
+          </>
+        )}
+        <button className="primary" disabled={busy || (guided && !g)}>
+          {busy ? "Consultando…" : "Consultar evidências"}{" "}
+          <ArrowRight size={16} />
+        </button>
+        {guided && !g && <small>Selecione uma família de equipamento.</small>}
+      </form>
+      <p role="status">{error}</p>
+      {result && (
+        <section aria-live="polite">
+          <Section title="Relato da consulta" />
+          <p className="sheet pad">{result.summary}</p>
+          <Section title="Referências encontradas" />
+          <Citations rows={result.ev} />
+          {guided && (
+            <>
+              <Section title="Hipóteses documentais para conferir" />
+              {result.hits.length ? (
+                <div className="sheet">
+                  {result.hits.map((h) => (
+                    <a className="row" key={h.id} href={path("failure", h.id)}>
+                      <span>
+                        <small>
+                          {h.id} · {display(h.group)}
+                        </small>
+                        <strong>{h.title}</strong>
+                      </span>
+                      <ChevronRight size={16} />
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <Empty>Nenhuma hipótese relacionada foi localizada.</Empty>
+              )}
+              <aside className="notice">
+                <ShieldCheck size={20} />
+                Causa pendente. Se houver risco, divergência de modelo ou falta
+                de procedimento vigente, interrompa a avaliação e acione o
+                responsável local. Intervenções exigem autorização específica.
+              </aside>
+            </>
+          )}
+        </section>
+      )}
+    </>
+  );
+}
+export function TrainingList({
+  c,
+  initial = "",
+}: {
+  c: Catalog;
+  initial?: string;
+}) {
+  const [g, G] = useState(initial);
+  return (
+    <>
+      <Head
+        title="Centro de treinamento"
+        sub="Trilhas de estudo com referências e situações documentadas."
+      />
+      <GroupSelect c={c} value={g} onChange={G} />
+      <Section title="Trilhas de aprendizagem" />
+      <div className="lessonGrid">
+        {c.training
+          .filter((t) => !g || g === t.equipamento)
+          .map((t) => (
+            <a className="lesson" key={t.id} href={path("training", t.id)}>
+              <BookOpen size={23} />
+              <small>
+                {display(t.equipamento)} · {t.id}
+              </small>
+              <h3>{t.titulo}</h3>
+              <span>
+                Estudar <ArrowRight size={14} />
+              </span>
+            </a>
+          ))}
+      </div>
+      {!c.training.some((t) => !g || g === t.equipamento) && (
+        <Empty>Trilha pendente para este equipamento.</Empty>
+      )}
+    </>
+  );
+}
+export function Lesson({ id }: { id: string }) {
+  const { data: t, error } = useRemote<Training>("training/" + id);
+  const [answer, A] = useState("");
+  if (!t) return <Loading error={error} />;
+  return (
+    <>
+      <div className="eyebrow">TREINAMENTO / {display(t.equipamento)}</div>
+      <Head title={t.titulo} sub={"02_TRILHAS_DIDATICAS.jsonl · " + t.id} />
+      <div className="sheet pad prose">
+        <h2>Fundamento técnico</h2>
+        <p>{t.aprendizado}</p>
+        <h2>Observação segura</h2>
+        <p>{t.observacao_segura}</p>
+        <h2>Quando escalar</h2>
+        <p>{t.escalonamento}</p>
+      </div>
+      <Section title="Documentos de referência" />
+      <Refs refs={t.documentos_locais} />
+      <Section title="Referências complementares" />
+      <div className="refs">
+        {t.fontes.map((s) => (
+          <a href={path("source", s)} key={s}>
+            {s} <ChevronRight size={14} />
+          </a>
+        ))}
+      </div>
+      <Section title="Verifique seu aprendizado" />
+      <div className="sheet pad">
+        <p>
+          O que determina se a atividade estudada pode ser realizada no
+          equipamento?
+        </p>
+        {[
+          "A conclusão da trilha",
+          "O procedimento vigente, o modelo aplicável e a autorização local",
+        ].map((a) => (
+          <button className="quiz" onClick={() => A(a)} key={a}>
+            {a}
+          </button>
+        ))}
+        {answer && (
+          <p role="status">
+            {answer.startsWith("O procedimento")
+              ? "Correto. O estudo serve para preparar a consulta."
+              : "Revise os critérios de segurança. A trilha registra aprendizado, sem conceder autorização."}
+          </p>
+        )}
+      </div>
+    </>
+  );
+}
+export function FailurePage({ id }: { id: string }) {
+  const { data: r, error } = useRemote<Failure>("failure/" + id);
+  if (!r) return <Loading error={error} />;
+  return (
+    <>
+      <div className="eyebrow">HIPÓTESE DOCUMENTAL / {r.id}</div>
+      <Head
+        title={r.sintoma}
+        sub={display(r.asset_familia) + " · 02_FALHAS_POD.jsonl"}
+      />
+      <Notice />
+      <div className="sheet pad prose">
+        <h2>Hipóteses a verificar</h2>
+        <p>{r.hipoteses}</p>
+        <h2>Evidência indicada na fonte</h2>
+        <p>{r.evidencia_segura}</p>
+        <h2>Escalonamento documental</h2>
+        <p>{r.roteamento}</p>
+        <p>Causa e frequência no site pendentes de validação.</p>
+      </div>
+      <Section title="Fontes relacionadas" />
+      <Refs refs={r.referencias_locais} />
+    </>
+  );
+}
+export function ComponentPage({ id }: { id: string }) {
+  const { data: r, error } = useRemote<Component>("component/" + id);
+  if (!r) return <Loading error={error} />;
+  return (
+    <>
+      <Head
+        title={format(r.componente)}
+        sub={
+          display(r.asset_familia) +
+          " · " +
+          id +
+          " · 06_COMPONENTES_PECAS.jsonl"
+        }
+      />
+      <div className="sheet pad">
+        <h2>Identificação</h2>
+        <p>Part number · {r.part_number || "Pendente de confirmação"}</p>
+        <p>{r.coleta_pendente}</p>
+      </div>
+      <Section title="Fontes relacionadas" />
+      <Refs refs={r.referencias_locais} />
+    </>
+  );
+}
+export function SourcePage({ id }: { id: string }) {
+  const { data: r, error } = useRemote<{
+    titulo: string;
+    aplicabilidade: string;
+    licenca: string;
+    url: string;
+  }>("source/" + id);
+  if (!r) return <Loading error={error} />;
+  return (
+    <>
+      <Head title={r.titulo} sub={"01_FONTES_EXTERNAS.jsonl · " + id} />
+      <div className="sheet pad">
+        <p>{r.aplicabilidade}</p>
+        <p>{r.licenca}</p>
+        {r.url.startsWith("https://") && (
+          <a className="textlink" href={r.url} rel="noreferrer" target="_blank">
+            Abrir referência externa ↗
+          </a>
+        )}
+      </div>
+    </>
+  );
+}
+export function AlarmPage({
+  c,
+  initial = "",
+}: {
+  c: Catalog;
+  initial?: string;
+}) {
+  const [g, G] = useState(initial),
+    [q, Q] = useState("");
+  const { data, error } = useRemote<Failure[]>(
+    "alarms?" + new URLSearchParams({ group: g, q }),
+  );
+  return (
+    <>
+      <Head
+        title="Alarmes documentados"
+        sub="Busque o código literal e confira o contexto do equipamento."
+      />
+      <div className="filters">
+        <GroupSelect value={g} onChange={G} c={c} />
+        <input
+          placeholder="Código literal"
+          aria-label="Código literal"
+          value={q}
+          onChange={(e) => Q(e.target.value)}
+        />
+      </div>
+      {!data ? (
+        <Loading error={error} />
+      ) : data.length ? (
+        <div className="sheet">
+          {data.map((r) => (
+            <a className="row" key={r.id} href={path("failure", r.id)}>
+              <span>
+                <small>
+                  {r.codigo_alarme_literal} · {display(r.asset_familia)}
+                </small>
+                <strong>{r.sintoma}</strong>
+              </span>
+              <ChevronRight size={16} />
+            </a>
+          ))}
+        </div>
+      ) : (
+        <Empty>Nenhum código literal documentado para esta seleção.</Empty>
+      )}
+    </>
+  );
+}
+export function MapPage({ c }: { c: Catalog }) {
+  return (
+    <>
+      <Head
+        title="Mapa da operação POD"
+        sub="Explore as funções registradas no inventário. A sequência e as conexões físicas da instalação aguardam validação."
+      />
+      <div className="route">
+        {[
+          ["Impressão e preparação", ["CANON", "KOMFI"]],
+          ["Encadernação e acabamento", ["VAREO", "INFINITRIM", "TITAN"]],
+          ["Embalagem", ["SMIPACK"]],
+          [
+            "Movimentação e triagem",
+            ["NBD", "DESTACKER", "STACKER", "GEBHARDT", "AGUIA"],
+          ],
+          [
+            "Sistemas de apoio",
+            ["ROBATECH", "ESTA", "BUILDING", "HUNKELER", "MOTOR", "MM_PAINEL"],
+          ],
+        ].map(([title, ids]) => (
+          <section key={String(title)}>
+            <GitBranch size={20} />
+            <div>
+              <h2>{title}</h2>
+              <div className="maplinks">
+                {(ids as string[])
+                  .filter((id) => c.equipment.some((x) => x.id === id))
+                  .map((id) => (
+                    <a key={id} href={path("equipment", id)}>
+                      {display(id)}
+                      <ChevronRight size={13} />
+                    </a>
+                  ))}
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+      <p className="count">Fonte · 01_ATIVOS.jsonl, inventário preliminar.</p>
+    </>
+  );
+}

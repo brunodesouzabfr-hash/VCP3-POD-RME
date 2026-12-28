@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Chunk": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "text",
+        "lines"
+      ]
+    },
+    "Equipment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "modelo": {
+          "type": "string"
+        },
+        "fabricante": {
+          "type": "string"
+        },
+        "funcao": {
+          "type": "string"
+        },
+        "identificacao": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "modelo",
+        "fabricante",
+        "funcao",
+        "identificacao"
+      ]
+    },
+    "Media": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "video"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "groups",
+        "docs",
+        "kind",
+        "description",
+        "source"
+      ]
+    },
+    "Document": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "chunks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Chunk"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "group",
+        "code",
+        "revision",
+        "date",
+        "archived",
+        "sha256",
+        "chunks"
+      ]
+    },
+    "Hit": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "reference": {
+          "type": "string"
+        },
+        "archived": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "title",
+        "group",
+        "reference",
+        "archived"
+      ]
+    },
+    "Failure": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "sintoma": {
+          "type": "string"
+        },
+        "hipoteses": {
+          "type": "string"
+        },
+        "asset_familia": {
+          "type": "string"
+        },
+        "codigo_alarme_literal": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "sintoma",
+        "hipoteses",
+        "asset_familia",
+        "codigo_alarme_literal"
+      ]
+    },
+    "Component": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "componente": {
+          "type": "string"
+        },
+        "asset_familia": {
+          "type": "string"
+        },
+        "part_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "componente",
+        "asset_familia",
+        "part_number"
+      ]
+    },
+    "Training": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "equipamento": {
+          "type": "string"
+        },
+        "aprendizado": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "titulo",
+        "equipamento",
+        "aprendizado"
+      ]
+    },
+    "Citation": {
+      "type": "object",
+      "properties": {
+        "document": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "section": {
+          "type": "string"
+        },
+        "chunk": {
+          "type": "string"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "group": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "document",
+        "title",
+        "code",
+        "revision",
+        "date",
+        "section",
+        "chunk",
+        "lines",
+        "group"
+      ]
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "titulo",
+        "url"
+      ]
+    },
+    "Evidence": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "equipment": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Citation"
+          }
+        },
+        "mode": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "query",
+        "equipment",
+        "evidence",
+        "mode",
+        "status"
+      ]
+    }
+  }
+}

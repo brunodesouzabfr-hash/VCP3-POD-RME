@@ -1,0 +1,28 @@
+# Estado da versão 0.1.0
+
+## Entrega local
+
+A aplicação compilada, o servidor de leitura e o conjunto de dados privado funcionam no computador Cloud. O pacote portátil também inclui o inicializador para Windows. A instalação de Python 3.10+ é suficiente para consultar a versão já compilada. O build de desenvolvimento utiliza npm, React, TypeScript e Vite. A execução do inicializador em Windows físico permanece pendente de teste.
+
+| Área | Verificação nesta entrega |
+|---|---|
+| Acervo | 159 anexos transferíveis, 126 DOCX com hash correspondente, 1.542 trechos conferidos no respectivo documento do TXT |
+| Mídia | 1.706 ocorrências DOCX verificadas, 1.157 recursos únicos na base combinada, sem MP4 real no lote |
+| Domínio | 17 famílias e sistemas, 23 componentes do catálogo POD, 89 hipóteses e 31 trilhas |
+| Consulta | Busca por código, metadados e termos com expansão por sinônimos. Arquivados excluídos por padrão. Fichas de família e mapa funcional |
+| Proveniência | Seção/trecho, SOP, data, revisão, origem e histórico quando documentados. Download do DOCX original |
+| Multimídia | Galeria, detalhes, zoom, tela cheia, comparação, notas de sessão. Reprodução de MP4 e marcação temporal verificadas com arquivo gerado exclusivamente no teste |
+| Assistência | Roteiro de diagnóstico, recuperação de evidência local, hipóteses vinculadas à família e encaminhamento seguro |
+| PWA | Shell instalável, cópia seletiva de texto em IndexedDB habilitada por configuração do responsável e ação do usuário |
+| Interoperabilidade | OpenAPI 3.1, JSON Schema, adaptador MCP stdio e token de leitura opcional. Nenhum cliente de IA corporativo conectado |
+| Entrada contínua | Validação, deduplicação por conteúdo, origens, revisão de item e publicação local no próximo acesso à API |
+
+## Ensaios
+
+O ensaio do MCP inicializou a sessão stdio, enumerou as ferramentas e recuperou o documento D002 pela API local. O build passou no compilador TypeScript e no Vite. A suíte unittest passou em 10 testes, incluindo correspondência de bytes, vínculos, escopo, versão arquivada, integridade de importação, autenticação e vídeo em Chromium. Playwright verificou o caminho entre busca e trecho no DOCX, favorito, histórico, imagem e zoom, consulta guiada, alarme, trilha, mapa, navegação móvel a 390 px, tema e cópia offline após desconexão. A interface foi inspecionada também em 1440 px. Consulte tests/ para repetir. O ensaio de checklist institucional, certificação e liberação de trabalho não faz parte da versão.
+
+## Lacunas
+
+A vigência e a aplicabilidade por ativo físico exigem revisão do site. Três ZIPs anexados excederam o limite do Cloud. O ZIP de maquinário mencionado e o histórico integral da conversa de origem seguem indisponíveis. A pasta Windows informada pode ser utilizada na estação local com os comandos do README. O sistema mantém referências e evidências, sem inferir causas confirmadas ou resultados de MTTR.
+
+Busca vetorial/embeddings, reconhecimento de componentes por foto, OCR, transcrição, RBAC/SSO corporativos, registros multiusuário, sincronização, APK e deploy permanecem planejados. Não foi realizado teste em campo, publicação no GitHub, deploy ou envio de documentos internos a provedor de IA.

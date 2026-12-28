@@ -1,0 +1,12 @@
+# VCP3 POD — RME Knowledge Engine
+Biblioteca local de manutenção e treinamento em produção de livros sob demanda.
+- AI_CONTEXT.md — contexto de domínio, ativos, fontes, segurança e limites do diagnóstico.
+- AGENTS.md — regras locais para agentes.
+- ARCHITECTURE.md — limites de ingestão, recuperação e interface.
+- KNOWLEDGE_SCHEMA.md — chaves, relações e formatos.
+- INTEGRATION_GUIDE.md — API e MCP mediante autorização.
+- integrations/openapi/openapi.json — contrato HTTP de leitura.
+- knowledge/schemas/knowledge.schema.json — definições JSON Schema.
+- docs/AUDITORIA.md — cobertura verificada e lacunas.
+- DATA_GOVERNANCE.md e SECURITY.md — políticas de acesso e classificação.
+- PROJECT_STATUS.md e ROADMAP.md — evidências de entrega e próximos marcos.
