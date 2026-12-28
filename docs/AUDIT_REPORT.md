@@ -4,7 +4,7 @@ Matriz da auditoria dos requisitos do código inspecionado. PASS requer prova ex
 
 ## Cobertura
 
-- Requisitos técnicos: 106. Status: {'PARCIAL': 42, 'FAIL': 45, 'BLOQUEADO': 16, 'PASS': 2, 'N/A': 1}.
+- Requisitos técnicos: 106. Status: {'PARCIAL': 43, 'FAIL': 45, 'BLOQUEADO': 15, 'PASS': 2, 'N/A': 1}.
 - Requisitos UX/UI: 70. Status: {'BLOQUEADO': 4, 'PARCIAL': 49, 'FAIL': 15, 'N/A': 2}.
 
 O arquivo CSV conserva o texto integral do aceite e oferece filtros. JSON preserva os campos estruturados.
@@ -14,7 +14,7 @@ O arquivo CSV conserva o texto integral do aceite e oferece filtros. JSON preser
 - A aplicação é uma PWA de consulta local com busca lexical, fontes, procedimentos, mídias, treinamento, mapa e navegação móvel. Não há fluxo de CMMS nem execução industrial.
 - O backend usa catálogo JSON local. Cópias textuais offline usam IndexedDB. RME_API_TOKEN é um segredo compartilhado opcional. Não há SSO, RBAC por papel, armazenamento transacional, trilha imutável ou sincronização.
 - Checklist, planner de turno, ocorrências, OS, handover e KPIs não estão implementados. Registros candidatos da base não equivalem a operação validada.
-- O cliente depende de /api/v1 no mesmo host. Sem backend e storage privado na Vercel, o build estático online não consegue ler a base. A publicação foi excluída do escopo.
+- A Vercel serve somente a demonstração sintética. A consulta ao acervo real roda com API local ou snapshot autorizado. Hospedagem operacional exige aprovação e controle de acesso.
 - O Chromium foi observado em 390×844 e 1440×1000. Não houve testes em aparelho físico, com leitor de tela, luvas, fonte ampliada de 200% ou toda a grade pedida.
 - Hashes e conteúdo documental verificam integridade e busca. Não certificam vigência, variante, aplicabilidade, direitos ou autorização de intervenção.
 

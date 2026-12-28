@@ -1358,8 +1358,8 @@
     "checklist_line": 133,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
+    "evidence": "Snapshot HTML e PWA sintética compartilham o frontend. Busca, documento e recarga offline testados a 390 px. Instalação e atualização em dispositivo real pendentes.",
+    "action": "Validar no PC corporativo e no Android.",
     "route_or_component": "apps/web/src/, api/, ingestion/",
     "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:133"
@@ -1462,9 +1462,9 @@
     "source": "S3,S11",
     "checklist_line": 140,
     "kind": "technical",
-    "status": "BLOQUEADO",
-    "evidence": "Não existe adapter serverless. O cliente chama /api/v1 no mesmo host e a base está em private/. Build estático na Vercel não encontra o catálogo.",
-    "action": "Definir API privada, armazenamento e identidade aprovados antes de preparar preview sintético.",
+    "status": "PARCIAL",
+    "evidence": "Deploy Vercel sintético com status READY, snapshot confirmado por HTTP autenticado e recarga offline testada no Chromium a 390 px.",
+    "action": "Validar a instalação em Android e preparar acesso remoto ao acervo real somente com autorização.",
     "route_or_component": "apps/web/src/, api/, ingestion/",
     "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:140"

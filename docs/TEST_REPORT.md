@@ -25,3 +25,11 @@ Execução local em `/workspace/VCP3-POD-RME`; sem upload de documentos. Os resu
 ## Falha encontrada e correção
 
 Na primeira execução, `wait_for_function` causou bloqueio por CSP ao avaliar JavaScript como string. O teste foi alterado para observar progresso de reprodução dentro do elemento `<video>`, mantendo a CSP. As 10 unidades passaram na execução seguinte.
+
+## Navegador sem instalação e Vercel
+
+- Build da API local, suíte de 10 testes e regressão de navegador passaram.
+- HTML com snapshot privado servido no Cloud a 390 px. Com requisições à API bloqueadas, a busca de VSOP-024 abriu D002, o original respondeu e uma miniatura local carregou.
+- O Chromium gerenciado bloqueia navegação `file://`. O ensaio acima exercitou o mesmo pacote por HTTP. Duplo clique no Windows corporativo e instalação no Android seguem sem ensaio em dispositivo.
+- Build PWA sintético a 390 px. Busca por VSOP-900, abertura do documento fictício e recarga offline passaram com o service worker ativo.
+- Projeto Vercel `vcp3-pod-rme-demo` vinculado ao GitHub. Deploy `dpl_DQsPc7shjHyCn5r6fD8DSxt4scjo` confirmado READY e snapshot sintético verificado por HTTP autenticado.
