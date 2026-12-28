@@ -168,6 +168,31 @@ function Offline({ onRetry }: { onRetry?: () => void }) {
     </>
   );
 }
+
+// Startup overlay follows the real catalog request, with an escape hatch.
+function TechIntro({ready,failed}:{ready:boolean;failed:boolean}){
+  const [dismissed,D]=useState(false);
+  useEffect(()=>{const timer=window.setTimeout(()=>D(true),5000);return()=>window.clearTimeout(timer)},[]);
+  if(ready||failed||dismissed)return null;
+  return <div className="rmeBoot" role="region" aria-label="Inicialização">
+    <style>{`
+      .rmeBoot{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background-color:#101e31;background-image:linear-gradient(#146eb422 1px,transparent 1px),linear-gradient(90deg,#146eb422 1px,transparent 1px);background-size:28px 28px;color:#f2f2f2}
+      .rmeBootMark{position:relative;width:160px;height:160px;display:grid;place-items:center}
+      .rmeBootMark .brandImage{width:116px;height:116px;object-fit:contain;max-width:none}
+      .rmeBootMark:before{content:"";position:absolute;inset:0;border:2px solid #36516d;border-top-color:#65b5ff;border-radius:50%;animation:rmeOrbit 2s linear infinite;pointer-events:none}
+      .rmeBoot h1{font-size:clamp(24px,7vw,40px);letter-spacing:.08em;margin:0;color:#fff}
+      .rmeBoot p{margin:0;color:#c8e0f5}.rmeBoot button{min-height:48px;padding:8px 20px;border:1px solid #8abce7;background:#172e46;color:#fff;border-radius:8px}
+      .rmeBoot button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+      @keyframes rmeOrbit{to{transform:rotate(360deg)}}
+      @media(prefers-reduced-motion:reduce){.rmeBootMark:before{animation:none}}
+    `}</style>
+    <div className="rmeBootMark"><BrandImage/></div>
+    <h1>RME VCP3–GRU9</h1><p>CAJAMAR · SP · BRAZIL</p>
+    <p role="status">Carregando catálogo técnico…</p>
+    <button type="button" onClick={()=>D(true)}>Dispensar abertura</button>
+  </div>;
+}
+
 function App() {
   const [[view = "home", id, anchor], setRoute] = useState(route);
   const page = view || "home";
@@ -360,6 +385,7 @@ function App() {
     }
   return (
     <>
+      <TechIntro ready={!!c} failed={!!error}/>
       <a
         className="skip"
         href="#main"
