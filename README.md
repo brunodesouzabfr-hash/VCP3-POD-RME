@@ -2,7 +2,13 @@
 
 Biblioteca privada de conhecimento técnico para a operação Print on Demand (POD), que produz livros sob demanda. A primeira versão dá acesso às famílias de equipamentos, documentos de manutenção, evidências visuais e trilhas de estudo. Funciona em português e sem conta de IA. A finalidade é apoiar consulta e treinamento de RME.
 
-## Abrir o pacote pronto no Windows
+## Abrir sem instalar Python
+
+No Windows, extraia a atualização privada `VCP3-NAVEGADOR-atualizacao-privada.zip` dentro da pasta `VCP3-POD-RME` já extraída, onde fica a pasta `private`. Abra `VCP3-NAVEGADOR/ABRIR-VCP3.html` no Edge ou Chrome. A consulta, a busca e a mídia local usam o navegador e os arquivos do pacote. Veja [os modos de distribuição](docs/DEPLOYMENT_VERCEL.md).
+
+A demonstração para Vercel é compilada com `npm run build:demo` a partir de dados fictícios. Ela pode ser aberta no navegador ou instalada como PWA em navegadores compatíveis, inclusive no Android.
+
+## Abrir o pacote pelo servidor Python
 
 1. Extraia o ZIP completo em uma pasta privada autorizada. A pasta `private` deve ficar ao lado de `api` e `dist`.
 2. Com Python 3.10 ou superior instalado, abra **INICIAR-WINDOWS.cmd**. O navegador acessa a biblioteca em **http://127.0.0.1:4173**. O terminal permanece aberto durante a consulta.

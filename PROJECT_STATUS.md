@@ -33,3 +33,7 @@ Paleta baseada na referência fornecida: laranja #FF9900, azul #146EB4, ardósia
 ## Auditoria completa dos checklists
 
 A matriz `docs/AUDIT_MATRIX.csv` e seu espelho JSON cobrem 106 critérios técnicos e 70 de UX/UI. A compilação e os testes locais passaram; consulte `docs/TEST_REPORT.md` para evidências e limitações. Resumo atual: técnico — 2 PASS, 42 PARCIAL, 45 FAIL, 16 BLOQUEADO, 1 N/A; UX — 49 PARCIAL, 15 FAIL, 4 BLOQUEADO, 2 N/A. A classificação conservadora separa funcionalidade real de planejamento e indisponibilidade de autorização/ambiente. Nenhum deploy ou conexão corporativa foi feito.
+
+## Distribuição no navegador
+
+O mesmo frontend pode abrir por HTML local com snapshot privado ou como PWA de demonstração com fixture sintética. O uso no dispositivo não requer Python, Node ou privilégios de administrador. O checklist continua parcial em TEC-01, TEC-02 e TEC-09. Instalação e atualização no aparelho real, revogação offline, sincronização e APK assinado ainda precisam de validação ou implementação. TEC-08 é atendido parcialmente pelo build sintético. A publicação do acervo real depende de aprovação e arquitetura de acesso remoto.

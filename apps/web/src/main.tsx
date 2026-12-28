@@ -1,3 +1,4 @@
+import { snapshot } from "./snapshot";
 import {BrandImage,BrandImport} from "./Brand";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -456,6 +457,13 @@ function App() {
           tabIndex={-1}
           key={[page, id, anchor].join("/")}
         >
+          {snapshot && (
+            <div className="notice" role="status">
+              {snapshot.mode === "demo"
+                ? "Demonstração com dados sintéticos. Consulte o acervo autorizado para uso técnico."
+                : "Acervo local de consulta. Confira a revisão na fonte oficial antes de usar."}
+            </div>
+          )}
           {content}
         </main>
         <nav className="mobileDock" aria-label="Atalhos principais">{sections.flatMap(s=>[...s.items]).filter(([key])=>["home","search","procedures","favorites"].includes(key)).sort((a,b)=>["home","search","procedures","favorites"].indexOf(a[0])-["home","search","procedures","favorites"].indexOf(b[0])).map(([key,,Icon])=><a key={key} href={path(key)} aria-current={active===key?"page":undefined}><Icon size={20}/>{{home:"Início",search:"Busca",procedures:"VSOPs",favorites:"Salvos"}[key as "home"|"search"|"procedures"|"favorites"]}</a>)}</nav><footer>
@@ -467,7 +475,7 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
-if ("serviceWorker" in navigator)
+if (location.protocol !== "file:" && "serviceWorker" in navigator)
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   });

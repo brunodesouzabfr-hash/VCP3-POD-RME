@@ -1,3 +1,4 @@
+import { snapshot } from "./snapshot";
 import {
   ArrowRight,
   BookOpen,
@@ -11,6 +12,10 @@ import { type Catalog, path, sample, thumb } from "./model";
 import { DocRow, Find, MachineCard, Section } from "./common";
 export default function Home({ c }: { c: Catalog }) {
   const hero = sample(c, "INFINITRIM");
+  const demo = snapshot?.mode === "demo";
+  const examples = demo ? ["VSOP-900", "Bancada", "Referência"] : ["Vareo", "VSOP-024", "Sensores"];
+  const equipmentIds = demo ? c.equipment.map(({ id }) => id) : ["VAREO", "INFINITRIM", "TITAN", "KOMFI"];
+  const documentIds = demo ? c.documents.map(({ id }) => id) : ["D002", "D028", "D055"];
   return (
     <>
       <div className="welcome">
@@ -37,7 +42,7 @@ export default function Home({ c }: { c: Catalog }) {
           <Find />
           <div className="hints">
             <span>Experimente</span>
-            {["Vareo", "VSOP-024", "Sensores"].map((q) => (
+            {examples.map((q) => (
               <a key={q} href={path("search", q)}>
                 {q}
               </a>
@@ -93,7 +98,7 @@ export default function Home({ c }: { c: Catalog }) {
         label="Ver equipamentos"
       />
       <div className="machines">
-        {["VAREO", "INFINITRIM", "TITAN", "KOMFI"]
+        {equipmentIds
           .filter((id) => c.equipment.some((g) => g.id === id))
           .map((id) => (
             <MachineCard key={id} c={c} id={id} />
@@ -105,7 +110,7 @@ export default function Home({ c }: { c: Catalog }) {
         label="Abrir biblioteca"
       />
       <div className="sheet">
-        {["D002", "D028", "D055"]
+        {documentIds
           .map((id) => c.documents.find((d) => d.id === id))
           .filter((d) => !!d)
           .map((d) => (

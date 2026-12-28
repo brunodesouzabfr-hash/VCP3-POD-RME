@@ -1,32 +1,11 @@
-# Preparação de deploy na Vercel
+# Distribuição sem instalação
 
-Este documento prepara a integração, sem conectar uma conta ou publicar um site. O cliente atual é uma PWA funcional em rede local, servida por Vite e uma API Python no mesmo host. O código não possui runtime serverless compatível nem uma origem remota segura para o catálogo privado.
+## Vercel e Android
 
-## Estado atual
+O projeto Vercel usa a raiz do repositório, executa `npm run build:demo` e publica `dist-demo/`. O build usa Node no ambiente de compilação e inclui somente a fixture gerada em `scripts/demo.mjs`. O navegador consulta os dados sintéticos localmente. O manifest e o service worker permitem usar o demo como PWA e recarregar o conteúdo após a primeira visita online. No Android, abra a URL no Chrome e use **Instalar app** ou **Adicionar à tela inicial**, quando disponível. Não há APK assinado nesta entrega.
 
-O comando npm run build produz dist/. Na inicialização, a aplicação consulta GET /api/v1/catalog. As rotas de dados e mídia usam /api/v1 no mesmo host. private/catalog.json e private/objects são arquivos locais e estão excluídos pelo .gitignore. Hospedar dist/ sozinho faz a aplicação mostrar falha de API. Incluir private/ no artefato público viola a governança.
+## Acervo privado sem instalação no Windows
 
-Não há vercel.json, autenticação SSO, API serverless, bucket privado ou conta corporativa conectada. O repositório de código no GitHub foi confirmado privado. O estado atual não é um site online.
+Em uma estação de preparação, compile com `npm run build` e gere o ZIP com `python3 -m scripts.portable`. Na estação de consulta, extraia a pasta `VCP3-NAVEGADOR` ao lado de `private`, dentro do pacote VCP3 já extraído, e abra `VCP3-NAVEGADOR/ABRIR-VCP3.html` no navegador. A consulta usa arquivos locais. A política corporativa precisa permitir HTML e JavaScript locais. A atualização contém um snapshot privado e deve ser entregue somente por meio autorizado.
 
-## Portas antes de um preview
-
-1. Confirmar a privacidade do repositório e aprovar destino e tipo de preview.
-2. Projetar API versionada com SSO e autorização server-side por site, papel, ativo, documento e mídia.
-3. Definir banco e armazenamento de objetos privados, chaves, criptografia, logs redigidos, backup, restauração, retenção, revogação e cache.
-4. Implementar uma origem de API configurável no frontend. Hoje o cliente usa caminhos relativos.
-5. Criar rotas serverless e revisar esquemas, erros, CORS/CSRF, limites, autenticação e observabilidade.
-6. Gerar fixtures sintéticas sem documento, imagem, URL interna nem identificador real. Comparar bundles, source maps, logs e rotas.
-7. Integrar em branch de preview apenas com dados sintéticos. Validar PWA, rotas profundas, mobile, autenticação e cache.
-
-## Verificação da equipe
-
-- Todos os endpoints têm contrato e estados HTTP definidos.
-- Rotas SPA não interceptam endpoints nem servem arquivos privados.
-- Cabeçalhos, cache, CORS e CSP foram revistos.
-- Cada leitura revalida autorização no servidor.
-- Busca, thumbnails, arquivos e vídeo respeitam permissão.
-- O cliente não conserva cache privado além da política de sessão.
-- Nenhum token aparece no bundle.
-- Testes negativos de usuário sem papel, recurso não autorizado, usuário revogado e API indisponível não expõem conteúdo nem metadados.
-
-Só iniciar a integração após aprovação dos gates. Nenhuma conta Vercel, AWS Quick ou cliente de IA foi conectada nesta execução.
+O fluxo da API local continua disponível para desenvolvimento e ingestão. O modo HTML empacota uma cópia de leitura, sem sincronização ou revogação remota. Atualizações da base exigem gerar um novo snapshot. Para hospedar o acervo real, continuam pendentes identidade, autorização por recurso, armazenamento privado, auditoria, retenção e aprovação corporativa.

@@ -22,6 +22,7 @@ import {
   norm,
   path,
   sample,
+  resource,
   sectionNames,
   thumb,
   types,
@@ -173,7 +174,7 @@ export function DocumentPage({
           {bookmarks.includes(id) ? "Remover favorito" : "Favoritar"}
         </button>
         {d.original && (
-          <a href={"/api/v1/file/" + id} download>
+          <a href={resource(id)} download>
             <Download size={16} />
             Baixar original
           </a>
@@ -424,7 +425,7 @@ export function MediaView({ c, id }: { c: Catalog; id: string }) {
     player = useRef<HTMLVideoElement>(null),
     [times, V] = useState<{ time: number; note: string }[]>([]);
   if (!m) return <Empty>Mídia não localizada.</Empty>;
-  const src = "/api/v1/file/" + id;
+  const src = resource(id);
   return (
     <>
       <Head title={m.description} sub={m.groups.map(display).join(" · ")} />
@@ -553,7 +554,7 @@ export function MediaView({ c, id }: { c: Catalog; id: string }) {
             <div className="compare">
               <img src={src} alt={m.description} />
               <img
-                src={"/api/v1/file/" + compare}
+                src={resource(compare)}
                 alt={c.media.find((x) => x.id === compare)?.description}
               />
             </div>

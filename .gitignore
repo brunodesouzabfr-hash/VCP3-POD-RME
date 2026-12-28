@@ -8,3 +8,5 @@ __pycache__/
 /test-results/
 /DOCUMENT_REGISTRY.json
 /MEDIA_MANIFEST.json
+/dist-demo/
+/.vercel/

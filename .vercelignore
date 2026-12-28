@@ -1,0 +1,9 @@
+private/
+DOCUMENT_REGISTRY.json
+MEDIA_MANIFEST.json
+dist/
+dist-demo/
+node_modules/
+test-results/
+*.zip
+.env*

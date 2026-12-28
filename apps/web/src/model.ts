@@ -1,3 +1,5 @@
+import { readSnapshot, snapshot } from "./snapshot";
+
 export interface Equipment {
   id: string;
   modelo: string;
@@ -102,6 +104,7 @@ export interface RetrievalProvider {
   retrieve(query: string, group: string): Promise<{ evidence: Evidence[] }>;
 }
 export async function get<T>(path: string): Promise<T> {
+  if (snapshot) return readSnapshot(snapshot, path) as T;
   const r = await fetch("/api/v1/" + path);
   if (!r.ok)
     throw new Error(
@@ -175,4 +178,9 @@ export function sample(c: Catalog, id: string) {
   };
   return c.media.find((m) => m.photo === map[id] && !!m.photo);
 }
-export const thumb = (m: Media) => "/api/v1/thumb/" + m.id;
+export function resource(id: string, kind: "file" | "thumb" = "file") {
+  return snapshot
+    ? snapshot.resources[id]?.[kind] ?? snapshot.resources[id]?.file
+    : "/api/v1/" + kind + "/" + encodeURIComponent(id);
+}
+export const thumb = (m: Media) => resource(m.id, "thumb");
