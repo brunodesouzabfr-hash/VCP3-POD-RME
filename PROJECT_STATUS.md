@@ -37,3 +37,7 @@ A matriz `docs/AUDIT_MATRIX.csv` e seu espelho JSON cobrem 106 critérios técni
 ## Distribuição no navegador
 
 O mesmo frontend pode abrir por HTML local com snapshot privado ou como PWA de demonstração com fixture sintética. O uso no dispositivo não requer Python, Node ou privilégios de administrador. O checklist continua parcial em TEC-01, TEC-02 e TEC-09. Instalação e atualização no aparelho real, revogação offline, sincronização e APK assinado ainda precisam de validação ou implementação. TEC-08 é atendido parcialmente pelo deploy sintético na Vercel, confirmado READY. A publicação do acervo real depende de aprovação e arquitetura de acesso remoto.
+
+## 28/12/2026 · Pesquisa de produto e QA documental
+
+[Relatório, evidências e critérios de aceite](docs/benchmark/README.md). Builds demo da main eb8eb1a e feature 314c56f concluídos. Medições locais em Chromium e consulta à demo sintética. Nenhum código alterado nesta revisão. Suíte completa da API, aparelhos físicos, sincronização e homologação operacional fora do ensaio comparativo. Priorizar RME-001 e RME-002. A matriz original permanece histórica.
