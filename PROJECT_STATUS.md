@@ -37,3 +37,6 @@ A matriz `docs/AUDIT_MATRIX.csv` e seu espelho JSON cobrem 106 critérios técni
 ## Distribuição no navegador
 
 O mesmo frontend pode abrir por HTML local com snapshot privado ou como PWA de demonstração com fixture sintética. O uso no dispositivo não requer Python, Node ou privilégios de administrador. O checklist continua parcial em TEC-01, TEC-02 e TEC-09. Instalação e atualização no aparelho real, revogação offline, sincronização e APK assinado ainda precisam de validação ou implementação. TEC-08 é atendido parcialmente pelo deploy sintético na Vercel, confirmado READY. A publicação do acervo real depende de aprovação e arquitetura de acesso remoto.
+
+## Backlog permanente — branch feature/rme-tech-intro
+Snapshot de 176 requisitos históricos + 6 extensões VIS-08..11, OPS-18 e GOV-13 em apps/web/src/developmentBacklog.ts. Rota #/backlog com pesquisa, filtro e aceite, acessível no menu e home. AGENTS.md exige revisão e avanço elegível a cada sessão. Nenhum status histórico foi promovido a PASS. Build, testes de interface e reconciliação da matriz canônica com extensões ainda pendentes; não houve merge/deploy. Próxima ação: validar build e rota, integrar extensões na matriz JSON/CSV sem duplicar IDs, auditar cobertura visual por família e implementar ficha contextual com dados autorizados. Não incluir mídia interna em Git ou bundle.
