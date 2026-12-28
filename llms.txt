@@ -10,3 +10,7 @@ Biblioteca local de manutenção e treinamento em produção de livros sob deman
 - docs/AUDITORIA.md — cobertura verificada e lacunas.
 - DATA_GOVERNANCE.md e SECURITY.md — políticas de acesso e classificação.
 - PROJECT_STATUS.md e ROADMAP.md — evidências de entrega e próximos marcos.
+- PROJECT_KNOWLEDGE_BASE.md — inventário do domínio, ativos, fontes e módulos.
+- docs/AUDIT_REPORT.md e docs/AUDIT_MATRIX.csv — estado de 176 requisitos, com evidências e ações.
+- docs/TEST_REPORT.md — ensaios executados e seus limites.
+- docs/DEPLOYMENT_VERCEL.md — requisitos para um preview futuro; nenhum deploy feito.

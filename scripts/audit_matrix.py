@@ -1,0 +1,61 @@
+"""Create evidence-led matrices from the two user-supplied checklists."""
+from pathlib import Path
+from collections import Counter
+import csv
+import json
+
+ROOT=Path(__file__).resolve().parents[1]
+TECH=ROOT/'docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md'
+UX=ROOT/'docs/checklists/VCP3_CHECKLIST_02_IMPLEMENTACAO_UX_UI_CODEX_ASTRA.md'
+
+def table(path,kind):
+    out=[]
+    for line_no,line in enumerate(path.read_text(encoding='utf-8').splitlines(),1):
+        if not line.startswith('| '): continue
+        cells=[x.strip() for x in line.strip().strip('|').split('|')]
+        if len(cells)<(5 if kind=='technical' else 4) or cells[0] in ('ID','---'): continue
+        if kind=='technical': ident,priority,title,acceptance,source=cells[:5]
+        else: ident,priority,title,acceptance=cells[:4];source='Checklist UX/UI'
+        if kind=='technical' and not any(ident.startswith(p) for p in ('GOV-','DAT-','AST-','VIS-','PRT-','ELC-','RAG-','DIA-','OPS-','TRN-','KPI-','TEC-')): continue
+        out.append(dict(id=ident,priority=priority,title=title,acceptance=acceptance,source=source,checklist_line=line_no,kind=kind))
+    return out
+
+partial=set('GOV-01 GOV-02 GOV-03 GOV-06 GOV-12 DAT-01 DAT-02 DAT-03 DAT-04 DAT-05 DAT-06 DAT-08 DAT-10 DAT-11 DAT-12 AST-01 AST-03 AST-04 AST-06 VIS-01 VIS-04 VIS-06 PRT-01 PRT-03 RAG-01 RAG-03 RAG-06 RAG-07 DIA-01 DIA-02 DIA-03 DIA-04 DIA-06 TRN-02 TRN-03 TRN-04 TRN-05 TEC-01 TEC-02 TEC-07 TEC-15 TEC-16'.split())
+blocked=set('DAT-07 PRT-02 ELC-02 ELC-05 RAG-02 RAG-04 RAG-05 RAG-09 OPS-02 OPS-03 OPS-05 OPS-09 OPS-13 OPS-14 OPS-16 KPI-02 KPI-04 KPI-05 KPI-08 TEC-04 TEC-05 TEC-08 TEC-09 TEC-10 TEC-11 TEC-13 TEC-14'.split())
+passed={'VIS-02':'ingestion/build.py valida os hashes dos 1.706 recursos apontados pelos DOCX; tests/test_library.py verifica arquivos e vínculos reais.','RAG-03':'api/library.py retorna documento, SOP, revisão, data, seção e chunk; tests/browser.py abre o resultado da VSOP-024 até a fonte.'}
+na={'TEC-12':'N/A: bookmarklet não integra o escopo implementado; o checklist exige não capturar sessões nem fazer scraping sem autorização.','UX-62':'N/A apenas para RTL na operação PT-BR atual, conforme condição do checklist. Externalização de strings e glossário seguem parciais.','UX-66':'N/A porque a UI não exige swipe, long-press ou drag. Zoom e ações usam controles visíveis.'}
+ux_partial=set('UX-02 UX-03 UX-04 UX-05 UX-07 UX-08 UX-10 UX-11 UX-12 UX-13 UX-14 UX-15 UX-16 UX-17 UX-18 UX-19 UX-21 UX-22 UX-26 UX-27 UX-28 UX-29 UX-30 UX-31 UX-32 UX-33 UX-34 UX-35 UX-36 UX-38 UX-39 UX-40 UX-41 UX-42 UX-44 UX-46 UX-47 UX-49 UX-50 UX-53 UX-55 UX-57 UX-58 UX-60 UX-61 UX-63 UX-64 UX-67 UX-68'.split())
+ux_blocked={'UX-70':'Dispositivos físicos, leitor de tela e teste com luvas não estão disponíveis no ambiente.', 'UX-01':'Pesquisa com papéis do site depende de participantes autorizados.','UX-06':'Não houve participantes do site; o checklist pede teste real com usuários autorizados.','UX-09':'Não há analytics aprovado nem observação de campo autorizada.'}
+rows=table(TECH,'technical')+table(UX,'ux')
+assert sum(r['kind']=='technical' for r in rows)==106
+assert sum(r['kind']=='ux' for r in rows)==70
+for r in rows:
+    i=r['id'];kind=r['kind']
+    if i in na: status='N/A';evidence=na[i];action='Revisar se o escopo ou o mercado mudar.'
+    elif i in passed: status='PASS';evidence=passed[i];action='Preservar e repetir a verificação quando o código de busca ou ingestão mudar.'
+    elif i in ux_blocked: status='BLOQUEADO';evidence=ux_blocked[i];action='Agendar validação com participantes autorizados.'
+    elif i in partial or i in ux_partial:
+        status='PARCIAL'
+        evidence=('apps/web/src, api e tests implementam parte do critério; pelo menos um subcritério, combinação de viewport, medição de acessibilidade ou evidência de campo ainda falta.' if kind=='ux' else 'Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.')
+        action='Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.'
+    else:
+        fail_prefix=('OPS-','KPI-','PRT-','ELC-')
+        fail_ids={'GOV-08','GOV-12','DAT-09','AST-02','AST-05','VIS-03','VIS-05','VIS-07','RAG-05','RAG-08','DIA-05','TRN-01','TEC-03','TEC-06'}
+        status='FAIL' if kind=='ux' or i.startswith(fail_prefix) or i in fail_ids else 'BLOQUEADO'
+        evidence=('Inspeção do repositório não encontrou o fluxo, serviço, modelo ou teste exigido. O app atual se limita à leitura/treinamento e não implementa transações operacionais, checklist, incidente, turno, handover ou KPI.' if status=='FAIL' else 'Depende de identidade, conteúdo OEM/corporativo, revisão institucional, dispositivo ou integração indisponível/não autorizada.')
+        action='Implementar em fase separada, com dados sintéticos, requisitos de segurança e dependências da linha.'
+    if i=='GOV-12':status='PARCIAL';evidence='docs/NEXT_HANDOFF.md e docs/DECISIONS.md registram decisões e próximos passos, mas não há auditoria append-only de alterações de dados.';action='Adicionar o log append-only ao backend transacional.'
+    if i=='GOV-04':status='PARCIAL';evidence='private/ e registros detalhados estão ignorados pelo Git; o repositório GitHub foi confirmado privado na publicação do código. Não há RBAC, auditoria CDN ou revisão de produção.';action='Revisar build, cache, acesso e logs antes de hospedar a aplicação.'
+    if i=='GOV-05':status='FAIL';evidence='api/server.py aceita um token global opcional e limita host a loopback. Não existe SSO, RBAC, isolamento por ativo/registro nem expiração de sessão.';action='Implementar autenticação e autorização server-side por papel e recurso.'
+    if i=='TEC-08':status='BLOQUEADO';evidence='Não existe adapter serverless. O cliente chama /api/v1 no mesmo host e a base está em private/. Build estático na Vercel não encontra o catálogo.';action='Definir API privada, armazenamento e identidade aprovados antes de preparar preview sintético.'
+    r.update(status=status,evidence=evidence,action=action,route_or_component='apps/web/src/, api/, ingestion/' if kind=='technical' else 'apps/web/src/ e tests/browser.py',test='docs/TEST_REPORT.md; não implica cobertura completa desta linha.',checklist_ref=f'docs/checklists/{TECH.name if kind=="technical" else UX.name}:{r["checklist_line"]}')
+
+out=ROOT/'docs'
+(out/'AUDIT_MATRIX.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
+with (out/'AUDIT_MATRIX.csv').open('w',encoding='utf-8-sig',newline='') as f:
+    fields=['id','kind','priority','status','title','acceptance','source','checklist_ref','checklist_line','route_or_component','test','evidence','action']
+    w=csv.DictWriter(f,fieldnames=fields,lineterminator="\n");w.writeheader();w.writerows({k:r[k] for k in fields} for r in rows)
+counts={k:dict(Counter(r['status'] for r in rows if r['kind']==k)) for k in ('technical','ux')}
+lines=['# Auditoria VCP3 POD-RME','', 'Matriz da auditoria dos requisitos do código inspecionado. PASS requer prova executada. As limitações e resultados de cada teste aparecem em TEST_REPORT.md. Os checklists originais estão versionados em docs/checklists/.','', '## Cobertura','',f"- Requisitos técnicos: 106. Status: {counts['technical']}.",f"- Requisitos UX/UI: 70. Status: {counts['ux']}.",'','O arquivo CSV conserva o texto integral do aceite e oferece filtros. JSON preserva os campos estruturados.','', '## Achados','','- A aplicação é uma PWA de consulta local com busca lexical, fontes, procedimentos, mídias, treinamento, mapa e navegação móvel. Não há fluxo de CMMS nem execução industrial.', '- O backend usa catálogo JSON local. Cópias textuais offline usam IndexedDB. RME_API_TOKEN é um segredo compartilhado opcional. Não há SSO, RBAC por papel, armazenamento transacional, trilha imutável ou sincronização.', '- Checklist, planner de turno, ocorrências, OS, handover e KPIs não estão implementados. Registros candidatos da base não equivalem a operação validada.', '- O cliente depende de /api/v1 no mesmo host. Sem backend e storage privado na Vercel, o build estático online não consegue ler a base. A publicação foi excluída do escopo.', '- O Chromium foi observado em 390×844 e 1440×1000. Não houve testes em aparelho físico, com leitor de tela, luvas, fonte ampliada de 200% ou toda a grade pedida.', '- Hashes e conteúdo documental verificam integridade e busca. Não certificam vigência, variante, aplicabilidade, direitos ou autorização de intervenção.','', '## Artefatos','','- AUDIT_MATRIX.csv e AUDIT_MATRIX.json: 176 requisitos individualizados.', '- TEST_REPORT.md: comandos e resultados executados.', '- BEFORE_AFTER.md, DECISIONS.md, DATA_GAPS.json e NEXT_HANDOFF.md: alterações, decisões, lacunas e próxima execução.', '- DOCUMENT_REGISTRY.json, MEDIA_MANIFEST.json e private/: material restrito que não deve entrar em repositório ou bundle público.','']
+(out/'AUDIT_REPORT.md').write_text('\n'.join(lines),encoding='utf-8')
+print(counts)

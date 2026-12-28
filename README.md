@@ -72,6 +72,9 @@ Para o ensaio real de interface instale o pacote Python Playwright e Chromium. E
 | Entrega verificada, limites e evolução | PROJECT_STATUS.md, ROADMAP.md, CHANGELOG.md |
 | Arquitetura, campos e contratos | ARCHITECTURE.md, KNOWLEDGE_SCHEMA.md, INTEGRATION_GUIDE.md |
 | Uso autorizado e retenção | SECURITY.md, DATA_GOVERNANCE.md |
-| Contexto para desenvolvedores e IA | AGENTS.md, CLAUDE.md, AI_CONTEXT.md, llms.txt, CONTRIBUTING.md |
+| Contexto para desenvolvedores e IA | AGENTS.md, CLAUDE.md, AI_CONTEXT.md, PROJECT_KNOWLEDGE_BASE.md, llms.txt, CONTRIBUTING.md |
+| Auditoria dos dois checklists (176 critérios) | docs/AUDIT_REPORT.md, docs/AUDIT_MATRIX.csv, docs/AUDIT_MATRIX.json, docs/checklists/ |
+| Evidências, lacunas, decisões e handoff | docs/TEST_REPORT.md, docs/DATA_GAPS.json, docs/DECISIONS.md, docs/NEXT_HANDOFF.md |
+| Preparação futura para Vercel | docs/DEPLOYMENT_VERCEL.md |
 
 O pacote com dados destina-se a armazenamento privado autorizado. O repositório local separa código, contratos e documentação do material operacional. Deploy, publicação e conexão a provedores dependem de autorização específica.

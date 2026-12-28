@@ -29,3 +29,7 @@ Busca vetorial/embeddings, reconhecimento de componentes por foto, OCR, transcri
 
 ## Atualização visual para celular
 Paleta baseada na referência fornecida: laranja #FF9900, azul #146EB4, ardósia #232F3E, cinza #F2F2F2 e marinho #101E31. A barra inferior dá acesso a início, busca, VSOPs e salvos. A seção Identidade visual permite selecionar a arte original no navegador autorizado. O arquivo da águia exibido na conversa não foi disponibilizado no sistema de arquivos desta edição.
+
+## Auditoria completa dos checklists
+
+A matriz `docs/AUDIT_MATRIX.csv` e seu espelho JSON cobrem 106 critérios técnicos e 70 de UX/UI. A compilação e os testes locais passaram; consulte `docs/TEST_REPORT.md` para evidências e limitações. Resumo atual: técnico — 2 PASS, 42 PARCIAL, 45 FAIL, 16 BLOQUEADO, 1 N/A; UX — 49 PARCIAL, 15 FAIL, 4 BLOQUEADO, 2 N/A. A classificação conservadora separa funcionalidade real de planejamento e indisponibilidade de autorização/ambiente. Nenhum deploy ou conexão corporativa foi feito.

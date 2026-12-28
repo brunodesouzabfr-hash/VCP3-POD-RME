@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-28",
+  "gaps": [
+    {"id":"G-001","area":"governance","gap":"Repositório GitHub observado público e vazio; controle de acesso não revisado.","owner":"proprietário do repositório","gate":"tornar privado antes de qualquer push"},
+    {"id":"G-002","area":"identity","gap":"SSO, RBAC por papel/recurso, isolamento por ativo e expiração não existem.","owner":"TI e segurança corporativa","gate":"API protegida e avaliações IDOR"},
+    {"id":"G-003","area":"equipment","gap":"Serial, firmware, ativos, variantes, proprietários, localização e topologia não verificados.","owner":"RME e engenharia de site","gate":"inventário presencial autorizado"},
+    {"id":"G-004","area":"documents","gap":"Vigência e aplicabilidade a cada unidade não homologadas.","owner":"aprovadores técnicos locais","gate":"revisão por modelo, revisão e procedimento"},
+    {"id":"G-005","area":"sources","gap":"Três ZIPs excederam transferência; DOCX individuais foram conferidos, pacotes não comparados integralmente.","owner":"curador da base","gate":"auditar diretório Windows autorizado"},
+    {"id":"G-006","area":"media","gap":"Classificação visual, âncoras contextuais e licença de republicação precisam revisão.","owner":"curadoria e direitos corporativos","gate":"revisão individual autorizada"},
+    {"id":"G-007","area":"manuals","gap":"Manual integral Komfi AMIGA 52 e documentos exatos de Canon, HSL500 e sistemas auxiliares ausentes ou pendentes.","owner":"RME e fornecedores","gate":"obter fonte compatível autorizada"},
+    {"id":"G-008","area":"diagrams","gap":"Diagramas instalados de Vareo, Titan, InfiniTrim, Komfi, transportadores, painéis e I/O não confirmados.","owner":"engenharia de site","gate":"validar variante e revisão"},
+    {"id":"G-009","area":"alarms","gap":"E22/E26 Komfi não confirmados; Canon 010E tem alcance limitado ao candidato POD-F059.","owner":"RME e OEM","gate":"mensagem literal e caso revisado"},
+    {"id":"G-010","area":"parts","gap":"Part numbers, equivalências, estoque, materiais e tolerâncias não confirmados.","owner":"RME e supply chain","gate":"catálogo autorizado"},
+    {"id":"G-011","area":"operations","gap":"Turno Marshall, âncora, offset, horários, PM e regras de checklist inexistem.","owner":"operações, RME e segurança","gate":"regras locais aprovadas"},
+    {"id":"G-012","area":"operations","gap":"Incidentes, OS, handovers, sync, auditoria append-only e backup/restore não implementados.","owner":"product owner e TI","gate":"modelo transacional revisado"},
+    {"id":"G-013","area":"metrics","gap":"MTTR, downtime, MTBF e compliance sem histórico e denominadores aprovados.","owner":"operations e engenharia","gate":"definições e dados autorizados"},
+    {"id":"G-014","area":"online","gap":"Vercel sem backend seguro não serve. Nenhum sistema foi conectado.","owner":"TI, segurança e proprietário do serviço","gate":"aprovar API/SSO/storage e preview sintético"},
+    {"id":"G-015","area":"mobile","gap":"PWA verificada em Chromium a 390 e 1440 px. TalkBack/NVDA, 320 px, 200%, aparelho real, luvas e rede limitada pendentes.","owner":"QA e usuários autorizados","gate":"plano de dispositivos e participantes"},
+    {"id":"G-016","area":"training","gap":"Glossário completo e trilhas multilingues não verificados. Estudo não habilita operação.","owner":"RME training e segurança","gate":"conteúdo revisto e avaliação supervisionada"},
+    {"id":"G-017","area":"video","gap":"Não há MP4 real. O lote contém referências externas audiovisuais.","owner":"curador de conteúdo","gate":"licença, aplicabilidade e acesso aprovados"},
+    {"id":"G-018","area":"apk","gap":"APK, assinatura e deep links Android não implementados.","owner":"mobile engineering e TI","gate":"decidir wrapper e testar em hardware"}
+  ]
+}

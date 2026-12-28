@@ -113,8 +113,12 @@ class MediaHttp(unittest.TestCase):
                             p.goto(base + "/#/media/" + id)
                             p.locator("video").wait_for()
                             p.locator("video").evaluate("v=>v.play()")
-                            p.wait_for_function(
-                                "document.querySelector('video').currentTime>0"
+                            p.locator("video").evaluate(
+                                "v => new Promise((resolve, reject) => {"
+                                "if (v.currentTime > 0) return resolve(true);"
+                                "const timer = setTimeout(() => reject(new Error('video did not advance')), 5000);"
+                                "v.addEventListener('timeupdate', () => { if (v.currentTime > 0) { clearTimeout(timer); resolve(true); } }, {once:true});"
+                                "})"
                             )
                             p.get_by_label("Anotação temporal desta sessão").fill(
                                 "Teste local"
