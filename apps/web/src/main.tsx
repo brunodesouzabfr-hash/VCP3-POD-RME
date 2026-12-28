@@ -1,3 +1,4 @@
+import { developmentBacklog } from "./developmentBacklog";
 import { snapshot } from "./snapshot";
 import {BrandImage,BrandImport} from "./Brand";
 import React, { useEffect, useRef, useState } from "react";
@@ -58,6 +59,7 @@ const sections = [
       ["home", "Visão geral", House],
       ["search", "Pesquisa universal", Search],
       ["favorites", "Salvos e histórico", Bookmark],
+      ["backlog", "Pendências do projeto", FileText],
     ],
   },
   {
@@ -193,6 +195,19 @@ function TechIntro({ready,failed}:{ready:boolean;failed:boolean}){
   </div>;
 }
 
+function DevelopmentBacklog(){
+  const [filter,F]=useState("abertos");
+  const [query,Q]=useState("");
+  const open=developmentBacklog.filter(x=>!["PASS","N/A"].includes(x.status));
+  const visible=developmentBacklog.filter(x=>(filter==="todos"||filter==="abertos"&&!["PASS","N/A"].includes(x.status)||x.status===filter)&& (x.id+" "+x.title).toLowerCase().includes(query.toLowerCase()));
+  return <><Head title="Pendências do projeto" sub="Backlog de desenvolvimento versionado — não é checklist operacional."/>
+  <p className="notice">Auditoria histórica: {developmentBacklog.length} requisitos, {open.length} abertos. Status sujeitos a nova validação. Alterações somente por revisão Git.</p>
+  <label>Buscar requisito <input value={query} onChange={e=>Q(e.target.value)}/></label>{" "}
+  <label>Estado <select value={filter} onChange={e=>F(e.target.value)}>{["abertos","todos","NÃO VERIFICADO","PARCIAL","FAIL","BLOQUEADO","PASS","N/A"].map(x=><option key={x}>{x}</option>)}</select></label>
+  <p role="status">{visible.length} resultados</p>
+  <div className="sheet">{visible.map(x=><details key={x.id}><summary>{x.id} · {x.priority} · {x.status} — {x.title}</summary><p>{x.acceptance}</p></details>)}</div>
+  </>;
+}
 function App() {
   const [[view = "home", id, anchor], setRoute] = useState(route);
   const page = view || "home";
@@ -267,7 +282,8 @@ function App() {
       return a;
     });
   let content: React.ReactNode;
-  if (!c)
+  if (page === "backlog") content = <DevelopmentBacklog/>;
+  else if (!c)
     content = error ? (
       <>
         <div role="alert" className="notice error">{error}</div>
@@ -279,7 +295,7 @@ function App() {
   else
     switch (page) {
       case "home":
-        content = <Home c={c} />;
+        content = <><p className="notice"><a href={path("backlog")}>Consultar pendências de desenvolvimento</a></p><Home c={c} /></>;
         break;
       case "procedures":
         content = <Procedures c={c} initial={id} />;
