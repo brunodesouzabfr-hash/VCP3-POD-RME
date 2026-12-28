@@ -26,3 +26,6 @@ O ensaio do MCP inicializou a sessão stdio, enumerou as ferramentas e recuperou
 A vigência e a aplicabilidade por ativo físico exigem revisão do site. Três ZIPs anexados excederam o limite do Cloud. O ZIP de maquinário mencionado e o histórico integral da conversa de origem seguem indisponíveis. A pasta Windows informada pode ser utilizada na estação local com os comandos do README. O sistema mantém referências e evidências, sem inferir causas confirmadas ou resultados de MTTR.
 
 Busca vetorial/embeddings, reconhecimento de componentes por foto, OCR, transcrição, RBAC/SSO corporativos, registros multiusuário, sincronização, APK e deploy permanecem planejados. Não foi realizado teste em campo, publicação no GitHub, deploy ou envio de documentos internos a provedor de IA.
+
+## Atualização visual para celular
+Paleta baseada na referência fornecida: laranja #FF9900, azul #146EB4, ardósia #232F3E, cinza #F2F2F2 e marinho #101E31. A barra inferior dá acesso a início, busca, VSOPs e salvos. A seção Identidade visual permite selecionar a arte original no navegador autorizado. O arquivo da águia exibido na conversa não foi disponibilizado no sistema de arquivos desta edição.

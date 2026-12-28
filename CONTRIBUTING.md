@@ -6,4 +6,4 @@
 4. Compile com npm run build. Execute unittest. Com o acervo autorizado, execute tests/browser.py. Use dados sintéticos nos testes compartilháveis.
 5. Revise git status, as exclusões de private e dos manifestos, e o conteúdo de cada arquivo antes de qualquer commit ou compartilhamento. Documente alteração e limitações em CHANGELOG.md e PROJECT_STATUS.md.
 
-A instância desta tarefa não tem remoto configurado. Publicação, deploy, segredos e integrações com serviços externos exigem autorização separada.
+A criação do repositório privado VCP3-POD-RME está pendente. A integração GitHub conectada recusou createRepository por falta de permissão. Publicação, deploy, segredos e integrações com serviços externos exigem autorização separada.

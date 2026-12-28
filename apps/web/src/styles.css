@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --bg: #f6f7f4;
+  --bg: #f2f2f2;
   --paper: #fff;
-  --ink: #1d2b28;
-  --muted: #59675f;
-  --line: #dce1da;
-  --accent: #1d5a4f;
-  --soft: #e7efe8;
+  --ink: #101e31;
+  --muted: #526174;
+  --line: #d7dde4;
+  --accent: #146eb4;
+  --soft: #e8f1fa;
   --shadow: 0 2px 4px #192b2306;
   font-family:
     Inter,
@@ -21,13 +21,13 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #151d1b;
-  --paper: #1d2825;
-  --ink: #f0f3ee;
-  --muted: #b2c3b8;
-  --line: #394741;
-  --accent: #a8dbbe;
-  --soft: #293f35;
+  --bg: #101e31;
+  --paper: #232f3e;
+  --ink: #f2f2f2;
+  --muted: #becada;
+  --line: #475568;
+  --accent: #8dc8fa;
+  --soft: #243d56;
   --shadow: none;
 }
 * {
@@ -266,7 +266,7 @@ small {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #408561;
+  background: #146eb4;
 }
 .iconBtn,
 .closeMenu {
@@ -332,7 +332,7 @@ footer span {
   isolation: isolate;
   overflow: hidden;
   border-radius: 13px;
-  background: #102e2b;
+  background: #101e31;
   color: white;
   min-height: 260px;
 }
@@ -354,9 +354,9 @@ footer span {
   background:
     linear-gradient(
       90deg,
-      #102e2d 0%,
-      #153a36 41%,
-      #153a36de 51%,
+      #101e31 0%,
+      #232f3e 41%,
+      #232f3ede 51%,
       #12282436 75%,
       #132b2633
     ),
@@ -412,7 +412,7 @@ footer span {
   place-items: center;
   padding: 0;
   color: white;
-  background: #21564a;
+  background: #146eb4;
   border: 0;
 }
 .hints {
@@ -523,8 +523,8 @@ footer span {
 }
 .mint,
 .rowIcon {
-  background: #e3eee6;
-  color: #2b604c;
+  background: #e8f1fa;
+  color: #146eb4;
 }
 .sand {
   background: #f7ead9;
@@ -652,9 +652,9 @@ a.row:hover,
   font-weight: 600;
 }
 .primary {
-  background: #205446;
+  background: #146eb4;
   color: white;
-  border-color: #205446;
+  border-color: #146eb4;
 }
 .filters label {
   font-size: 13px;
@@ -866,7 +866,7 @@ textarea {
   align-items: start;
   gap: 18px;
   margin-bottom: 9px;
-  border-left: 3px solid #649384;
+  border-left: 3px solid #ff9900;
   padding: 18px;
   background: var(--paper);
   border-radius: 0 8px 8px 0;
@@ -1055,8 +1055,8 @@ textarea {
   }
   .heroShade {
     background:
-      linear-gradient(90deg, #102e2d 14%, #133934e6 44%, #12382d45 90%),
-      linear-gradient(0deg, #153934 26%, transparent 71%);
+      linear-gradient(90deg, #101e31 14%, #14253ae6 44%, #12382d45 90%),
+      linear-gradient(0deg, #182b41 26%, transparent 71%);
   }
   .heroCaption {
     display: none;
@@ -1169,4 +1169,18 @@ textarea {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+:root{--cta:#ff9900;--navy:#101e31}
+.primary,.find button{background:var(--cta);color:var(--navy);border-color:var(--cta)}
+.heroKicker span,.eyebrow i,.heroCaption span{background:var(--cta)}
+.notice{background:#fff5c9;border-color:#c99019;color:#453400;border-left-width:4px}
+.notice.error{background:#fff0ef;border-color:#c23c36;color:#782820}
+.brandSettings{font-size:12px}.brandImport{padding:10px 3px}.brandImport input{max-width:100%;display:block;margin:8px 0}.brandImage{object-fit:contain}.mobileBrand,.mobileDock{display:none}
+@media(max-width:650px){
+.mobileBrand{display:block}.mobileBrand img{width:30px;height:30px;border-radius:5px}
+.mobileDock{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+.mobileDock a{display:grid;justify-items:center;align-content:center;gap:3px;min-height:55px;font-size:12px;color:var(--muted);border-top:3px solid transparent}.mobileDock a[aria-current]{border-color:var(--cta);color:var(--accent);font-weight:700;background:var(--soft)}
+.app{padding-bottom:calc(58px + env(safe-area-inset-bottom))}.topbar{position:sticky;top:0;z-index:2}
+.iconBtn,.find button,.navgroup a,.actions a,.actions button,.section a,.closeMenu,summary{min-height:44px}.iconBtn,.find button,.closeMenu{min-width:44px}
+.find input,.filters input:not([type=checkbox]),.fieldform input,textarea,select{font-size:16px}.filters{display:grid;grid-template-columns:minmax(0,1fr)}.section{align-items:center}.local{display:none}.heroContent{padding:20px 16px}.hints a{padding:9px}.sidebar:not(.shown){visibility:hidden}
 }

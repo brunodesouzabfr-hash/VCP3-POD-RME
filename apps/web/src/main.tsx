@@ -1,3 +1,4 @@
+import {BrandImage,BrandImport} from "./Brand";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -243,7 +244,7 @@ function App() {
   if (!c)
     content = error ? (
       <>
-        <div className="notice">{error}</div>
+        <div role="alert" className="notice error">{error}</div>
         <Offline onRetry={load} />
       </>
     ) : (
@@ -375,7 +376,7 @@ function App() {
         aria-label="Navegação principal"
       >
         <a className="brand" href={path("home")}>
-          <img src="/icon-192.png" alt="" />
+          <BrandImage/>
           <span>
             <b>
               VCP3 <em>POD</em>
@@ -412,7 +413,7 @@ function App() {
             </div>
           ))}
         </nav>
-        <div className="site">
+        <details className="brandSettings"><summary>Identidade visual</summary><BrandImport/></details><div className="site">
           <span>
             <Layers3 size={20} />
           </span>
@@ -433,9 +434,9 @@ function App() {
           >
             <Menu size={21} />
           </button>
-          <a href={path("home")}>Workspace</a>
+          <a href={path("home")}>Biblioteca</a>
           <ChevronRight size={14} />
-          <b>{label}</b>
+          <span className="mobileBrand"><BrandImage/></span><b>{label}</b>
           <div className="right">
             <span className="local">
               <i /> Acervo local
@@ -457,7 +458,7 @@ function App() {
         >
           {content}
         </main>
-        <footer>
+        <nav className="mobileDock" aria-label="Atalhos principais">{sections.flatMap(s=>[...s.items]).filter(([key])=>["home","search","procedures","favorites"].includes(key)).sort((a,b)=>["home","search","procedures","favorites"].indexOf(a[0])-["home","search","procedures","favorites"].indexOf(b[0])).map(([key,,Icon])=><a key={key} href={path(key)} aria-current={active===key?"page":undefined}><Icon size={20}/>{{home:"Início",search:"Busca",procedures:"VSOPs",favorites:"Salvos"}[key as "home"|"search"|"procedures"|"favorites"]}</a>)}</nav><footer>
           <ShieldCheck size={14} /> Ambiente de consulta técnica{" "}
           <span>RME / VCP3</span>
         </footer>
