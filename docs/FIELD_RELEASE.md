@@ -11,3 +11,6 @@ O acervo aprovado para esta versão está no repositório público. O diretório
 - Pendências de campo incluem câmera em aparelho físico, instalação e atualização de PWA em Android e iOS, validação de variantes e revisão técnica das anotações.
 
 O site é de leitura, sem SSO ou escrita operacional. Publicação autorizada para este conjunto. Não generalizar permissão para novas mídias.
+
+## 29/12/2026 · TEC-02 e UX-64
+No ensaio móvel em produção, o índice foi recarregado sem rede, mas imagens sob demanda faltaram. Agora a instalação do service worker inclui as nove miniaturas de referência do catálogo e armazena outras miniaturas consultadas conforme disponibilidade do navegador. Versão de cache recalculada após gerar o roteiro de instalação. Nenhum arquivo original integra a lista de miniaturas. O teste de regressão em tests/site_browser.py verificou as oito capas da tela inicial após recarga sem rede e a consulta textual VSOP-024 em Chromium. Permanecem pendentes a instalação em aparelhos físicos, gestão de espaço e revogação da cópia.

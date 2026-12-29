@@ -96,9 +96,37 @@ def build():
     (SITE/'index.html').write_text(html,encoding='utf8')
     # Invalidate the shell when the index or UI changes. Media stays on demand.
     worker = (dist/'sw.js').read_text(encoding='utf8')
+    # Machine references selected by sample() in apps/web/src/model.ts.
+    covers = {'F01','F02','F03','I37','F05','F06','F07','F08','F09'}
+    thumbnails = {m['id']:resources[m['id']]['thumb'][1:]
+                  for m in payload['catalog']['media']
+                  if resources.get(m['id'],{}).get('thumb','').startswith('./objects/')}
+    preload = sorted({thumbnails[m['id']] for m in payload['catalog']['media']
+                      if m.get('photo') in covers and m['id'] in thumbnails})
+    urls = json.dumps(['/snapshot.js', *preload])
+    worker = worker.replace('const URLS=[','const URLS='+urls[:-1]+',')
+    # Only thumbnail URLs from the approved catalog, never original files.
+    optional = sorted(set(thumbnails.values()) - set(preload))
+    worker += '\nconst THUMBS = new Set(' + json.dumps(optional) + ');\n' + """
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin ||
+      url.search || !THUMBS.has(url.pathname) || request.headers.has('range')) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    const saved = await cache.match(request);
+    if (saved) return saved;
+    const response = await fetch(request);
+    if (response.status === 200 && response.headers.get('content-type')?.startsWith('image/')) {
+      try { await cache.put(request, response.clone()); } catch { /* Storage may be full. */ }
+    }
+    return response;
+  })());
+});
+"""
     key = sha256((js+worker+html).encode()).hexdigest()[:16]
     worker = re.sub('rme-shell-[a-f0-9]+','rme-shell-'+key,worker)
-    worker = worker.replace('const URLS=[','const URLS=["/snapshot.js",')
     (SITE/'sw.js').write_text(worker, encoding='utf8')
     print(len(names),'objetos verificados,',len(data['documents']),'documentos,',len(data['media']),'mídias')
 

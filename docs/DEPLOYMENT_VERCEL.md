@@ -6,6 +6,6 @@ O site e o repositório são públicos. A diretiva de não indexação não ofer
 
 No Android, abra o endereço HTTPS pelo Chrome e use Instalar aplicativo ou Adicionar à tela inicial. No iPhone, abra pelo Safari, toque em Compartilhar e escolha Adicionar à Tela de Início. Se houver uma instalação antiga, feche e abra de novo com conexão para atualizar o cache.
 
-O cache inicial contém a interface e o índice textual. Para o modo sem rede, use as cópias salvas e confira sua revisão. Mídias e originais podem exigir conexão. Para acesso completo sem rede, use o pacote de computador. Uma cópia offline não comprova vigência.
+O cache inicial contém a interface, o índice textual e as capas das máquinas. O navegador pode guardar outras miniaturas consultadas enquanto houver espaço. Para o modo sem rede, use as cópias salvas e confira sua revisão. Mídias e originais podem exigir conexão. Para acesso completo sem rede, use o pacote de computador. Uma cópia offline não comprova vigência.
 
 Para reversão, escolha a última implantação íntegra no painel do projeto e confira se o acervo corresponde à versão desejada. Evite sobrescrever histórico Git.
