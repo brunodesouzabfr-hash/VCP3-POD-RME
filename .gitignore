@@ -12,3 +12,8 @@ __pycache__/
 /.vercel/
 
 /site/
+
+*.sqlite*
+*.db
+*.db-*
+*.backup

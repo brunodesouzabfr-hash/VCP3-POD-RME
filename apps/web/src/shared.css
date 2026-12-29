@@ -1,0 +1,12 @@
+.teamLogin{max-width:480px;margin:24px auto;padding:22px;border-top:5px solid #38bdf8;background:#1e3a5f;color:#f3f4f6;border-radius:16px;line-height:1.5}
+.teamLogin :is(h1,label,p,small){color:inherit}
+.teamLogin form,.teamLogin label,.cloudBar div{display:grid;gap:10px}
+.teamLogin input,.teamLogin button,.cloudBar button{min-height:48px;border-radius:9px;font-size:16px;padding:10px 14px;min-width:0;border:none;color:#232f3e;background:#f3f4f6}
+.cloudBar,.cloudBar button,.cloudBar b{display:flex;align-items:center;gap:8px}
+.cloudBar{padding:14px;margin-bottom:20px;flex-wrap:wrap;background:#1e3a5f;color:white;border-radius:14px;overflow-wrap:anywhere}
+.cloudBar div{margin-right:auto;max-width:100%;min-width:0}
+.cloudBar b{color:white}
+.cloudBar svg{flex-shrink:0}
+.teamLogin button,.cloudBar button{font-weight:700;cursor:pointer;background:#facc15}
+.cloudBar button+button{background:#38bdf8}
+.teamHistory figure{margin:12px 0}

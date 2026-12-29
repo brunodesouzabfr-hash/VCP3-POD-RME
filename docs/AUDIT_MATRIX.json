@@ -67,11 +67,11 @@
     "source": "S6",
     "checklist_line": 47,
     "kind": "technical",
-    "status": "FAIL",
-    "evidence": "api/server.py aceita um token global opcional e limita host a loopback. Não existe SSO, RBAC, isolamento por ativo/registro nem expiração de sessão.",
-    "action": "Implementar autenticação e autorização server-side por papel e recurso.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "status": "PARCIAL",
+    "evidence": "Piloto isolado com credencial individual expirada ou revogável e perfis técnico ou consulta. Sem SSO e sem restrição por máquina.",
+    "action": "Validar escopo, acesso, recuperação e conflitos com TI em ambiente corporativo autorizado.",
+    "route_or_component": "operations/ e apps/web/src/Shared.tsx",
+    "test": "tests/test_operations.py e tests/team_browser.py",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:47"
   },
   {
@@ -908,10 +908,10 @@
     "checklist_line": 103,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Seleção obrigatória BLUE/RED por sessão com indicador no topo. Falta identidade autenticada.",
-    "action": "Homologar com RME e segurança, integrar ao backend autenticado.",
-    "route_or_component": "apps/web/src/Shift.tsx",
-    "test": "tests/shift_browser.py",
+    "evidence": "A equipe é escolhida por sessão. Servidor privado identifica o autor da ronda. Faltam SSO e atribuição de ativos.",
+    "action": "Validar escopo, acesso, recuperação e conflitos com TI em ambiente corporativo autorizado.",
+    "route_or_component": "operations/ e apps/web/src/Shared.tsx",
+    "test": "tests/test_operations.py e tests/team_browser.py",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:103"
   },
   {
@@ -1058,10 +1058,10 @@
     "checklist_line": 113,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Relatos e fotos locais com autor declarado, hora e ativo. Falta histórico compartilhado.",
-    "action": "Homologar com RME e segurança, integrar ao backend autenticado.",
-    "route_or_component": "apps/web/src/Shift.tsx",
-    "test": "tests/shift_browser.py",
+    "evidence": "Histórico por máquina compartilhado entre BLUE e RED no piloto. Falta homologar o recebimento e tratamento da ocorrência.",
+    "action": "Validar escopo, acesso, recuperação e conflitos com TI em ambiente corporativo autorizado.",
+    "route_or_component": "operations/ e apps/web/src/Shared.tsx",
+    "test": "tests/test_operations.py e tests/team_browser.py",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:113"
   },
   {
@@ -1387,11 +1387,11 @@
     "source": "S4,S6",
     "checklist_line": 135,
     "kind": "technical",
-    "status": "FAIL",
-    "evidence": "Inspeção do repositório não encontrou o fluxo, serviço, modelo ou teste exigido. Os registros locais não constituem um CMMS homologado.",
-    "action": "Implementar em fase separada, com dados sintéticos, requisitos de segurança e dependências da linha.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "status": "PARCIAL",
+    "evidence": "Fila privada cifrada por conta, reenvio na reconexão e UUID com confirmação. Conflito 409 conserva o registro. Falta tela de revisão de conflitos.",
+    "action": "Validar escopo, acesso, recuperação e conflitos com TI em ambiente corporativo autorizado.",
+    "route_or_component": "operations/ e apps/web/src/Shared.tsx",
+    "test": "tests/test_operations.py e tests/team_browser.py",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:135"
   },
   {
@@ -2709,10 +2709,10 @@
     "source": "Evolução visual e governança",
     "checklist_ref": "docs/EXTENSIONS.json",
     "checklist_line": null,
-    "route_or_component": "apps/web/src/Shift.tsx",
-    "test": "tests/shift_browser.py",
-    "action": "Homologar com RME e segurança, integrar ao backend autenticado.",
-    "evidence": "Guia opcional, ronda, fotos e contagem por código e ativo. Faltam revisão supervisionada e passagem de turno."
+    "route_or_component": "operations/ e apps/web/src/Shared.tsx",
+    "test": "tests/test_operations.py e tests/team_browser.py",
+    "action": "Validar escopo, acesso, recuperação e conflitos com TI em ambiente corporativo autorizado.",
+    "evidence": "Piloto privado sincroniza relatos e fotos e calcula contagem por código e ativo. Faltam fluxo formal de revisão e handover."
   },
   {
     "id": "GOV-13",

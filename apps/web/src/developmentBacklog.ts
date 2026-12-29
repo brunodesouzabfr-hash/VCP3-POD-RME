@@ -41,7 +41,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Papéis e mínimo privilégio",
     "acceptance": "autorização server-side por site/ativo/registro e mídia; OPS, RME habilitado, planner, supervisor, curador, aprovador técnico/segurança, admin; admin não habilita operação",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:47"
   },
@@ -833,7 +833,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Fila de sync idempotente",
     "acceptance": "UUID, retries, outbox, conflito explícito por versão, sem perda/sobrescrita silenciosa, pendência visível",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:135"
   },

@@ -1,3 +1,4 @@
+import {Access,type Journal} from "./Shared";
 import {useEffect,useState,type FormEvent} from "react";
 import {ClipboardCheck,Camera,History,ShieldAlert} from "lucide-react";
 import {MachineThumb} from "./common";
@@ -48,7 +49,7 @@ const points:Record<string,string>={
  ROBATECH:"Há alarme de zona ou cola aparente nas conexões?",
  ESTA:"Há aviso de filtro ou dispersão visível de pó?"
 };
-type Entry={
+export type Entry={
  id:string;team:Team;time:string;machine:string;asset:string;author:string;source:string;
  answers:{question:string;answer:string}[];incident:boolean;code:string;description:string;
  correction:string;before:string[];after:string[];version:1;review:"PENDENTE";
@@ -80,6 +81,9 @@ function download(entry:Entry){
  setTimeout(()=>URL.revokeObjectURL(url),10000)
 }
 export function Rounds({team}:{team:Team}){
+ return <Access key={team}>{(journal,panel)=><RoundForm team={team} shared={journal} panel={panel}/>}</Access>
+}
+function RoundForm({team,shared,panel}:{team:Team;shared?:Journal;panel?:(machine:string)=>React.ReactNode}){
  const [machine,select]=useState("VAREO"), [incident,setIncident]=useState(false);
  const [rows,setRows]=useState<Entry[]>([]),[answers,setAnswers]=useState<string[]>([]);
  const [detail,describe]=useState("");
@@ -88,10 +92,10 @@ export function Rounds({team}:{team:Team}){
  "Há proteção ausente, alarme ativo ou anomalia externa?",points[machine]];
  const deviation=answers.some(v=>v==="Sim"||v==="Não sei");
  const problem=incident||deviation;
- useEffect(()=>{journal("readonly",s=>s.getAll()).then(setRows).catch(()=>notify("Histórico local indisponível. Use o canal oficial."))},[]);
+ useEffect(()=>{if(!shared)journal("readonly",s=>s.getAll()).then(setRows).catch(()=>notify("Histórico local indisponível. Use o canal oficial."))},[]);
  async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();
-  if(busy)return;
+  if(busy||shared?.readonly)return;
   const form=event.currentTarget,data=new FormData(form);
   const read=(k:string)=>String(data.get(k)||"").trim();
   if(!read("author")||!read("asset")||!read("source")||(problem&&!read("description")))return notify("Preencha os campos obrigatórios sem usar apenas espaços.");
@@ -103,9 +107,10 @@ export function Rounds({team}:{team:Team}){
     incident:problem,code:read("code").toUpperCase(),description:read("description"),
     correction:read("correction"),before:await photos(data,"before"),after:await photos(data,"after"),version:1,review:"PENDENTE"};
    if(entry.after.length&&!entry.correction)return notify("Descreva a correção da foto.");
-   await journal("readwrite",s=>s.add(entry));
-   setRows(old=>[entry,...old]);form.reset();describe("");setAnswers([]);
-   notify("Registro salvo neste aparelho. Revisão pendente.");
+   if(shared)await shared.enqueue(entry);
+   else await journal("readwrite",s=>s.add(entry));
+   if(!shared)setRows(old=>[entry,...old]);form.reset();describe("");setAnswers([]);
+   notify(shared?"Registro aceito na fila. Confira o histórico e a sincronização.":"Registro salvo neste aparelho. Revisão pendente.");
   }catch(error){notify(error instanceof Error && error.message==="photos"?"Use até 3 fotos JPEG, PNG ou WebP de até 6 MB por campo.":"Não foi possível salvar. Confira o espaço local e use o canal oficial.")}
   finally{saving(false)}
  }
@@ -116,25 +121,25 @@ export function Rounds({team}:{team:Team}){
    <label>Equipamento<select value={machine} disabled={busy} onChange={e=>{select(e.target.value);describe("");setAnswers([]);notify("")}}>
     {Object.keys(points).map(id=><option key={id} value={id}>{display(id)}</option>)}</select></label>
    <a href={path("equipment",machine)}><MachineThumb id={machine}/>Consultar ficha · {display(machine)}</a>
-   <div className="teamChoices"><button disabled={busy} aria-pressed={!incident} onClick={()=>{setIncident(false);notify("")}}><ClipboardCheck/>Ronda</button>
+   {!shared?.readonly&&<><div className="teamChoices"><button disabled={busy} aria-pressed={!incident} onClick={()=>{setIncident(false);notify("")}}><ClipboardCheck/>Ronda</button>
    <button disabled={busy} aria-pressed={incident} onClick={()=>{setIncident(true);notify("")}}><Camera/>Novo erro</button></div>
    <form key={machine} onSubmit={submit}>
     <label>Identificação do ativo<input name="asset" required maxLength={80}/></label>
-    <label>Responsável<input name="author" required maxLength={90}/></label>
+    <label>Responsável<input name="author" required maxLength={90} readOnly={!!shared} defaultValue={shared?.login}/></label>
     <label>Fonte e revisão ou referência da observação<input name="source" required maxLength={200}/></label>
     {!incident&&questions.map((q,i)=><fieldset key={q}><legend>{q}</legend>{["Não","Sim","Não sei"].map(v=>
      <label key={v}><input type="radio" required name={"point"+i} checked={answers[i]===v} onChange={()=>setAnswers(old=>{const a=old.slice();a[i]=v;return a})}/>{v}</label>)}</fieldset>)}
     {problem&&<><strong role="alert">Desvio em análise · escale pelo canal oficial</strong>
      <label>Código exibido, se houver<input name="code" maxLength={100}/></label></>}
-    <label>{problem?"Explique o erro ou a dúvida":"Observações opcionais"}<textarea key={String(problem)} value={detail} onChange={e=>describe(e.target.value)} name="description" required={problem}/></label>
+    <label>{problem?"Explique o erro ou a dúvida":"Observações opcionais"}<textarea key={String(problem)} value={detail} onChange={e=>describe(e.target.value)} name="description" maxLength={8000} required={problem}/></label>
     <label>Fotos da condição ou erro<input type="file" name="before" multiple accept="image/jpeg,image/png,image/webp"/></label>
-    {problem&&<><label>Correção observada e resultado, se houver<textarea name="correction"/></label>
+    {problem&&<><label>Correção observada e resultado, se houver<textarea name="correction" maxLength={8000}/></label>
      <label>Fotos da correção<input type="file" name="after" multiple accept="image/jpeg,image/png,image/webp"/></label></>}
-    <p>Até 3 imagens de 6 MB por campo. Use apenas evidências autorizadas, sem dados pessoais. Dados locais acessíveis neste perfil, sem sincronização. Limpar o navegador pode apagá-los.</p>
-    <button disabled={busy}>{busy?"Salvando…":"Salvar neste aparelho"}</button>
-   </form><p role="status">{message}</p>
+    <p>Até 3 imagens de 6 MB por campo. Use apenas evidências autorizadas, sem dados pessoais. {shared?"Ao salvar, você compartilha o relato e as fotos com os usuários autorizados. Não limpe o navegador com envios pendentes.":"Dados locais acessíveis neste perfil, sem sincronização. Limpar o navegador pode apagá-los."}</p>
+    <button disabled={busy}>{busy?"Salvando…":shared?"Salvar e sincronizar":"Salvar neste aparelho"}</button>
+   </form><p role="status">{message}</p></>}
   </section>
-  <section><h2><History/> Histórico local</h2><p>Por máquina, incluindo os dois turnos. Contagem por ativo e código exatos. Relatos aguardam revisão humana e não são instruções.</p>
+  {panel?panel(machine):<section><h2><History/> Histórico local</h2><p>Por máquina, incluindo os dois turnos. Contagem por ativo e código exatos. Relatos aguardam revisão humana e não são instruções.</p>
   {!history.length&&<p>Nenhum registro local desta máquina.</p>}
   {history.map(r=><details key={r.id}><summary>{r.team} · {r.asset} · {r.incident?"Desvio":"Ronda"} {r.code} · {new Date(r.time).toLocaleString("pt-BR")}</summary>
     <p>{r.author} · {r.source} · Revisão pendente</p>
@@ -143,6 +148,6 @@ export function Rounds({team}:{team:Team}){
     <p>{r.description}</p>{r.before.map((src,i)=><img key={i} src={src} alt="Condição observada"/>)}
     {r.correction&&<p>Correção relatada · {r.correction}</p>}{r.after.map((src,i)=><img key={i} src={src} alt="Após correção"/>)}
     <button onClick={()=>download(r)}>Exportar JSON com fotos</button>
-  </details>)}</section>
+  </details>)}</section>}
  </div>
 }

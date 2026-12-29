@@ -1,4 +1,6 @@
 # Ronda observacional v1 · 29/12/2026
+nEste documento descreve a edição local. Consulte [diário compartilhado](DIARIO_COMPARTILHADO.md) para a instalação privada.
+
 
 Na abertura da sessão de aba, escolha BLUE ou RED. A opção de ocultar vale só para o guia. Para rever, confirmar nova equipe ou passar o dispositivo a outro turno, toque no indicador colorido. A sessão da aba persiste na recarga e não depende da meia-noite. Não equivale a login ou escala oficial.
 

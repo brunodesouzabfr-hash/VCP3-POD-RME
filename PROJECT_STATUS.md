@@ -1,3 +1,9 @@
+# Diário privado de equipe · 29/12/2026
+
+[Piloto de compartilhamento](docs/DIARIO_COMPARTILHADO.md) · servidor independente com credenciais individuais, fila cifrada, fotos e consulta entre turnos. Validado em loopback com duas sessões Chromium, sem operação industrial. A edição pública permanece local. A ativação depende de destino HTTPS interno, governança de identidade e autorização do site.
+Evidências locais · 14 testes da suíte passaram. tests/team_browser.py confirmou duas sessões BLUE e RED, fotos, isolamento da fila por usuário, retomada após reemissão da chave e revogação. Testes de abertura, arquivo local, consulta, modo público e ronda passaram em Chromium. Nenhuma chave, base ou foto de teste incluída no Git.
+
+
 # Atualização de 29/12/2026
 
 [Turnos e ronda local](docs/SHIFT.md). Chromium passou na escolha obrigatória, guia, troca, registro offline com fotos, contagem e exportação, consulta à base e abertura. Dez testes unitários aprovados. Não houve ensaio em máquina, dispositivo físico nem sincronização. A matriz mantém 177 requisitos em aberto, incluindo os seis OPS com avanço parcial.

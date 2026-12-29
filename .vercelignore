@@ -10,3 +10,9 @@ tests/
 api/server.py
 acervo/fontes.zip
 acervo/VCP3_POD_*
+
+operations/
+*.sqlite*
+*.db
+*.db-*
+*.backup

@@ -24,6 +24,9 @@ def main():
             for width in (320, 375, 390, 768, 1024, 1440):
                 ctx = browser.new_context(viewport={"width": width, "height": 844})
                 page = ctx.new_page()
+                # Hold the intro timer while decoding its image on slower CI hosts.
+                page.clock.install(time="2026-12-29T10:00:00Z")
+                page.clock.pause_at("2026-12-29T10:01:00Z")
                 errors = []
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.goto(url, wait_until="domcontentloaded")
@@ -38,6 +41,7 @@ def main():
                     if os.environ.get("STARTUP_SCREENSHOT"):
                         page.screenshot(path=os.environ["STARTUP_SCREENSHOT"])
                     intro.get_by_role("button", name="Ir ao aplicativo").evaluate("b=>b.click()")
+                page.clock.resume()
                 page.locator(".chooser img").first.wait_for(timeout=6000)
                 intro.wait_for(state="hidden",timeout=4000)
                 assert intro.count() == 0
