@@ -1,9 +1,12 @@
 private/
-DOCUMENT_REGISTRY.json
-MEDIA_MANIFEST.json
 dist/
 dist-demo/
+site/
 node_modules/
 test-results/
-*.zip
 .env*
+docs/
+tests/
+api/server.py
+acervo/fontes.zip
+acervo/VCP3_POD_*

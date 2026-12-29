@@ -15,6 +15,7 @@ export interface Chunk {
   lines: number[];
 }
 export interface Doc {
+  savedAt?: string;
   id: string;
   title: string;
   group: string;
@@ -175,8 +176,9 @@ export function sample(c: Catalog, id: string) {
     SMIPACK: "F06",
     ROBATECH: "F07",
     ESTA: "F08",
+    TRANSPORTE: "F09",
   };
-  return c.media.find((m) => m.photo === map[id] && !!m.photo);
+  return c.media.find((m) => m.photo === map[id] && !!m.photo && m.groups.includes(id));
 }
 export function resource(id: string, kind: "file" | "thumb" = "file") {
   return snapshot

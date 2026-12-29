@@ -52,11 +52,38 @@ for r in rows:
     r.update(status=status,evidence=evidence,action=action,route_or_component='apps/web/src/, api/, ingestion/' if kind=='technical' else 'apps/web/src/ e tests/browser.py',test='docs/TEST_REPORT.md; não implica cobertura completa desta linha.',checklist_ref=f'docs/checklists/{TECH.name if kind=="technical" else UX.name}:{r["checklist_line"]}')
 
 out=ROOT/'docs'
+extra=json.loads((out/'EXTENSIONS.json').read_text())
+for entry in extra:
+    entry.update(source='Evolução visual e governança',checklist_ref='docs/EXTENSIONS.json',checklist_line=None,
+        route_or_component='apps/web/src/',test='docs/FIELD_RELEASE.md',action='Revisar por critério de aceite',
+        evidence='Requisito adicional sem homologação integral.')
+    rows.append(entry)
+review={
+        'GOV-04':'Repositório público. Acervo aprovado para esta entrega, sem gestão de acesso por perfil.',
+        'TEC-08':'Saída estática com acervo aprovado. Sem SSO ou autenticação individual.',
+        'TEC-01':'PWA estática com índice textual. Dispositivo físico e política de atualização pendentes.',
+        'UX-63':'Marca, botões e abas com altura mínima de 48 px. Falta medir todas as rotas e luvas.',
+        'UX-64':'Cinco atalhos inferiores. Menu duplicado removido, abas complementares com avanço.',
+        'VIS-08':'Oito fotos de seleção. Identificação de componentes e variantes ainda requer revisão.',
+        'AST-02':'Scanner com alternativa de digitação. Sem ensaio de câmera física.',
+        'DIA-03':'Consulta em etapas, sem autorização de intervenção ou validação de árvore OEM.',
+        'VIS-05':'Seleção sincronizada entre ponto e lista no pacote local.',
+        'VIS-06':'Visualizador local com reprodução de trechos e tempo de origem.',
+        'GOV-13':'Matriz pesquisável e filtrável com referência ao critério original.',
+        'TEC-02':'Data das novas cópias exibida. Política de expiração ainda pendente.'}
+for row in rows:
+    if row['id'] in review:
+        row.update(status='PARCIAL',evidence=review[row['id']],test='docs/FIELD_RELEASE.md')
+assert len({r['id'] for r in rows})==len(rows)
+keys=['id','priority','title','acceptance','status','kind','checklist_ref']
+snapshot=[{k:r[k] for k in keys} for r in rows]
+(ROOT/'apps/web/src/developmentBacklog.ts').write_text('// Gerado por scripts/audit_matrix.py\nexport const developmentBacklog = '+json.dumps(snapshot,ensure_ascii=False,indent=2)+';\n',encoding='utf-8')
+
 (out/'AUDIT_MATRIX.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
 with (out/'AUDIT_MATRIX.csv').open('w',encoding='utf-8-sig',newline='') as f:
     fields=['id','kind','priority','status','title','acceptance','source','checklist_ref','checklist_line','route_or_component','test','evidence','action']
     w=csv.DictWriter(f,fieldnames=fields,lineterminator="\n");w.writeheader();w.writerows({k:r[k] for k in fields} for r in rows)
-counts={k:dict(Counter(r['status'] for r in rows if r['kind']==k)) for k in ('technical','ux')}
-lines=['# Auditoria VCP3 POD-RME','', 'Matriz da auditoria dos requisitos do código inspecionado. PASS requer prova executada. As limitações e resultados de cada teste aparecem em TEST_REPORT.md. Os checklists originais estão versionados em docs/checklists/.','', '## Cobertura','',f"- Requisitos técnicos: 106. Status: {counts['technical']}.",f"- Requisitos UX/UI: 70. Status: {counts['ux']}.",'','O arquivo CSV conserva o texto integral do aceite e oferece filtros. JSON preserva os campos estruturados.','', '## Achados','','- A aplicação é uma PWA de consulta local com busca lexical, fontes, procedimentos, mídias, treinamento, mapa e navegação móvel. Não há fluxo de CMMS nem execução industrial.', '- O backend usa catálogo JSON local. Cópias textuais offline usam IndexedDB. RME_API_TOKEN é um segredo compartilhado opcional. Não há SSO, RBAC por papel, armazenamento transacional, trilha imutável ou sincronização.', '- Checklist, planner de turno, ocorrências, OS, handover e KPIs não estão implementados. Registros candidatos da base não equivalem a operação validada.', '- A Vercel serve somente a demonstração sintética. A consulta ao acervo real roda com API local ou snapshot autorizado. Hospedagem operacional exige aprovação e controle de acesso.', '- O Chromium foi observado em 390×844 e 1440×1000. Não houve testes em aparelho físico, com leitor de tela, luvas, fonte ampliada de 200% ou toda a grade pedida.', '- Hashes e conteúdo documental verificam integridade e busca. Não certificam vigência, variante, aplicabilidade, direitos ou autorização de intervenção.','', '## Artefatos','','- AUDIT_MATRIX.csv e AUDIT_MATRIX.json: 176 requisitos individualizados.', '- TEST_REPORT.md: comandos e resultados executados.', '- BEFORE_AFTER.md, DECISIONS.md, DATA_GAPS.json e NEXT_HANDOFF.md: alterações, decisões, lacunas e próxima execução.', '- DOCUMENT_REGISTRY.json, MEDIA_MANIFEST.json e private/: material restrito que não deve entrar em repositório ou bundle público.','']
+counts={k:dict(Counter(r['status'] for r in rows if r['kind']==k)) for k in ('technical','ux','extension')}
+lines=['# Auditoria VCP3 POD-RME','', 'Matriz da auditoria dos requisitos do código inspecionado. PASS requer prova executada. As limitações e resultados de cada teste aparecem em TEST_REPORT.md. Os checklists originais estão versionados em docs/checklists/.','', '## Cobertura','',f"- Requisitos técnicos: 106. Status: {counts['technical']}.",f"- Requisitos UX/UI: 70. Status: {counts['ux']}.",'',f"Extensões · {len(extra)}. {counts['extension']}",'','O arquivo CSV conserva o texto integral do aceite e oferece filtros. JSON preserva os campos estruturados.','', '## Achados','','- A aplicação é uma PWA de consulta local com busca lexical, fontes, procedimentos, mídias, treinamento, mapa e navegação móvel. Não há fluxo de CMMS nem execução industrial.', '- O backend usa catálogo JSON local. Cópias textuais offline usam IndexedDB. RME_API_TOKEN é um segredo compartilhado opcional. Não há SSO, RBAC por papel, armazenamento transacional, trilha imutável ou sincronização.', '- Checklist, planner de turno, ocorrências, OS, handover e KPIs não estão implementados. Registros candidatos da base não equivalem a operação validada.', '- A Vercel serve somente a demonstração sintética. A consulta ao acervo real roda com API local ou snapshot autorizado. Hospedagem operacional exige aprovação e controle de acesso.', '- O Chromium foi observado em 390×844 e 1440×1000. Não houve testes em aparelho físico, com leitor de tela, luvas, fonte ampliada de 200% ou toda a grade pedida.', '- Hashes e conteúdo documental verificam integridade e busca. Não certificam vigência, variante, aplicabilidade, direitos ou autorização de intervenção.','', '## Artefatos','','- AUDIT_MATRIX.csv e AUDIT_MATRIX.json: 176 requisitos individualizados.', '- TEST_REPORT.md: comandos e resultados executados.', '- BEFORE_AFTER.md, DECISIONS.md, DATA_GAPS.json e NEXT_HANDOFF.md: alterações, decisões, lacunas e próxima execução.', '- DOCUMENT_REGISTRY.json, MEDIA_MANIFEST.json e private/: material restrito que não deve entrar em repositório ou bundle público.','']
 (out/'AUDIT_REPORT.md').write_text('\n'.join(lines),encoding='utf-8')
 print(counts)

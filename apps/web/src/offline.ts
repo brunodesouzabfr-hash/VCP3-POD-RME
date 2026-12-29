@@ -27,5 +27,5 @@ async function run<T>(
   });
 }
 export const saved = () => run<Doc[]>("readonly", (s) => s.getAll());
-export const saveDoc = (doc: Doc) => run("readwrite", (s) => s.put(doc));
+export const saveDoc = (doc: Doc) => run("readwrite", (s) => s.put({...doc,savedAt:new Date().toISOString()}));
 export const removeDoc = (id: string) => run("readwrite", (s) => s.delete(id));

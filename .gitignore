@@ -10,3 +10,5 @@ __pycache__/
 /MEDIA_MANIFEST.json
 /dist-demo/
 /.vercel/
+
+/site/

@@ -1,0 +1,396 @@
+[
+  {
+    "file": "477-01.jpg",
+    "source": "477.mp4",
+    "seconds": 0.343533,
+    "frame": 10,
+    "title": "Vista lateral do conjunto azul",
+    "pins": [
+      {
+        "x": 19,
+        "y": 32,
+        "label": "Monitor"
+      },
+      {
+        "x": 68,
+        "y": 40,
+        "label": "Visor lateral"
+      }
+    ],
+    "sha256": "0a4e3f29adfcfb74103e7f54919e74966a2bdfdb0db6d5fa7187566dac846dfd",
+    "originalSha256": "08df6b1ee91ced7817dd3a249033a47657c3f5b8dd8741b948060da93bf07ee8"
+  },
+  {
+    "file": "477-03.jpg",
+    "source": "477.mp4",
+    "seconds": 10.4714,
+    "frame": 315,
+    "title": "Identificação do pré-fusor de cola de lombada",
+    "pins": [
+      {
+        "x": 47,
+        "y": 44,
+        "label": "Etiqueta Premelter spine glue"
+      }
+    ],
+    "sha256": "fdb3e200b4b97dcb479bae4487b038f467c44a5970f0f71908e5107ef8f77959",
+    "originalSha256": "08df6b1ee91ced7817dd3a249033a47657c3f5b8dd8741b948060da93bf07ee8"
+  },
+  {
+    "file": "477-04.jpg",
+    "source": "477.mp4",
+    "seconds": 20.433244,
+    "frame": 615,
+    "title": "Painel frontal de controle",
+    "pins": [
+      {
+        "x": 38,
+        "y": 51,
+        "label": "Teclado e indicadores"
+      }
+    ],
+    "sha256": "57f24abe050b1868b2c38796f1092bf29ea2609b65486a826fc4f5574c170101",
+    "originalSha256": "08df6b1ee91ced7817dd3a249033a47657c3f5b8dd8741b948060da93bf07ee8"
+  },
+  {
+    "file": "477-05.jpg",
+    "source": "477.mp4",
+    "seconds": 32.055389,
+    "frame": 965,
+    "title": "Indicador analógico sem validação de leitura",
+    "pins": [
+      {
+        "x": 41,
+        "y": 41,
+        "label": "Manômetro"
+      },
+      {
+        "x": 21,
+        "y": 16,
+        "label": "Elemento superior"
+      }
+    ],
+    "sha256": "26e176a2654749576de66c605adfd05201ad6578775deba6d51eed8a8ff8023b",
+    "originalSha256": "08df6b1ee91ced7817dd3a249033a47657c3f5b8dd8741b948060da93bf07ee8"
+  },
+  {
+    "file": "477-06.jpg",
+    "source": "477.mp4",
+    "seconds": 40.356933,
+    "frame": 1215,
+    "title": "Lateral do gabinete",
+    "pins": [
+      {
+        "x": 26,
+        "y": 44,
+        "label": "Grade circular"
+      }
+    ],
+    "sha256": "75d75ef2fa5c6676a667a9fdfab57e40cf1033044a21593eb6c2445dbd3412e2",
+    "originalSha256": "08df6b1ee91ced7817dd3a249033a47657c3f5b8dd8741b948060da93bf07ee8"
+  },
+  {
+    "file": "478-01.jpg",
+    "source": "478.mp4",
+    "seconds": 10.483144,
+    "frame": 315,
+    "title": "Posto junto à identificação VAREO",
+    "pins": [
+      {
+        "x": 83,
+        "y": 66,
+        "label": "Inscrição VAREO"
+      },
+      {
+        "x": 42,
+        "y": 86,
+        "label": "Mesa de esferas"
+      }
+    ],
+    "sha256": "a9c072adfb65cba55f2a1a6c914c4fe34821fede81195261ad7ee56370a5b166",
+    "originalSha256": "3247cd6eea02db45b39426223f4bddd08f41bf65b4889b7755b65f5dfc60f0e4"
+  },
+  {
+    "file": "478-02.jpg",
+    "source": "478.mp4",
+    "seconds": 13.642033,
+    "frame": 410,
+    "title": "Vista frontal do conjunto de guias",
+    "pins": [
+      {
+        "x": 37,
+        "y": 30,
+        "label": "Visor esquerdo"
+      },
+      {
+        "x": 57,
+        "y": 64,
+        "label": "Guias metálicas"
+      }
+    ],
+    "sha256": "4d560a88eae5997fdbcd9a7c8434cec61f0bf3b428a17119cd669cf6b623afa8",
+    "originalSha256": "3247cd6eea02db45b39426223f4bddd08f41bf65b4889b7755b65f5dfc60f0e4"
+  },
+  {
+    "file": "478-03.jpg",
+    "source": "478.mp4",
+    "seconds": 23.458333,
+    "frame": 705,
+    "title": "Transportadores em planos distintos",
+    "pins": [
+      {
+        "x": 47,
+        "y": 46,
+        "label": "Roletes transversais"
+      },
+      {
+        "x": 52,
+        "y": 69,
+        "label": "Correia escura"
+      }
+    ],
+    "sha256": "447c874cf3a2ed188996ff658454e197ff3696f5b325a6187bf40f2407425bd7",
+    "originalSha256": "3247cd6eea02db45b39426223f4bddd08f41bf65b4889b7755b65f5dfc60f0e4"
+  },
+  {
+    "file": "478-05.jpg",
+    "source": "478.mp4",
+    "seconds": 34.5824,
+    "frame": 1040,
+    "title": "Trecho longitudinal de roletes",
+    "pins": [
+      {
+        "x": 45,
+        "y": 61,
+        "label": "Roletes"
+      },
+      {
+        "x": 32,
+        "y": 82,
+        "label": "Identificação Águia"
+      }
+    ],
+    "sha256": "329a40a9c418b60e51e2855273863695fe1421c6f783255f0bc82b870c854357",
+    "originalSha256": "3247cd6eea02db45b39426223f4bddd08f41bf65b4889b7755b65f5dfc60f0e4"
+  },
+  {
+    "file": "478-06.jpg",
+    "source": "478.mp4",
+    "seconds": 37.570956,
+    "frame": 1130,
+    "title": "Transição diante da máquina azul",
+    "pins": [
+      {
+        "x": 52,
+        "y": 44,
+        "label": "Correia"
+      },
+      {
+        "x": 58,
+        "y": 85,
+        "label": "Faixas verdes"
+      }
+    ],
+    "sha256": "7e4047071efebab333561a66aca3b7d197eb5f5e041d33a31eafdb8db30b5207",
+    "originalSha256": "3247cd6eea02db45b39426223f4bddd08f41bf65b4889b7755b65f5dfc60f0e4"
+  },
+  {
+    "file": "482-01.jpg",
+    "source": "482.mp4",
+    "seconds": 4.8149,
+    "frame": 145,
+    "title": "Curva do transportador modular",
+    "pins": [
+      {
+        "x": 49,
+        "y": 53,
+        "label": "Superfície modular"
+      },
+      {
+        "x": 43,
+        "y": 72,
+        "label": "Guia lateral azul"
+      }
+    ],
+    "sha256": "14fdc8571b3317827b255cd81dada24ba7d03bbaffa8bf7115eb514a5eaa0483",
+    "originalSha256": "1b3e487d627c9df8b0801b15ba10994a1520551fe7328b530b548f67ad67f215"
+  },
+  {
+    "file": "482-02.jpg",
+    "source": "482.mp4",
+    "seconds": 14.776756,
+    "frame": 445,
+    "title": "Vista lateral do cruzamento aparente",
+    "pins": [
+      {
+        "x": 62,
+        "y": 62,
+        "label": "Roletes"
+      },
+      {
+        "x": 30,
+        "y": 83,
+        "label": "Proteção transparente"
+      }
+    ],
+    "sha256": "5dba1e35b1710aa524a20c28bfa74f1cb5002e6525e54e7701a5e1f16dd3860c",
+    "originalSha256": "1b3e487d627c9df8b0801b15ba10994a1520551fe7328b530b548f67ad67f215"
+  },
+  {
+    "file": "482-03.jpg",
+    "source": "482.mp4",
+    "seconds": 18.7615,
+    "frame": 565,
+    "title": "Perspectiva da linha de roletes",
+    "pins": [
+      {
+        "x": 34,
+        "y": 73,
+        "label": "Roletes"
+      },
+      {
+        "x": 74,
+        "y": 43,
+        "label": "Trecho paralelo"
+      }
+    ],
+    "sha256": "9de8b41e19755995f5d11c04d890be8e757d77c594ddc6a45c89e4a84a113a22",
+    "originalSha256": "1b3e487d627c9df8b0801b15ba10994a1520551fe7328b530b548f67ad67f215"
+  },
+  {
+    "file": "482-05.jpg",
+    "source": "482.mp4",
+    "seconds": 26.232889,
+    "frame": 790,
+    "title": "Correia em frente à abertura",
+    "pins": [
+      {
+        "x": 46,
+        "y": 53,
+        "label": "Correia"
+      },
+      {
+        "x": 53,
+        "y": 31,
+        "label": "Abertura"
+      }
+    ],
+    "sha256": "4b6354c10599a2bf281ddfc830de109fc6d1ec0f0b77f1789762a448b3979347",
+    "originalSha256": "1b3e487d627c9df8b0801b15ba10994a1520551fe7328b530b548f67ad67f215"
+  },
+  {
+    "file": "482-06.jpg",
+    "source": "482.mp4",
+    "seconds": 31.645533,
+    "frame": 935,
+    "title": "Trecho curvo junto ao gabinete",
+    "pins": [
+      {
+        "x": 32,
+        "y": 67,
+        "label": "Esteira modular"
+      },
+      {
+        "x": 43,
+        "y": 48,
+        "label": "Transição"
+      }
+    ],
+    "sha256": "795c547b2e18c3c65b419b6847bb34e7b1a74c63dd208098daa518b2ed2e2436",
+    "originalSha256": "1b3e487d627c9df8b0801b15ba10994a1520551fe7328b530b548f67ad67f215"
+  },
+  {
+    "file": "484-02.jpg",
+    "source": "484.mp4",
+    "seconds": 4.176644,
+    "frame": 125,
+    "title": "Identificação Challenge TITAN 265",
+    "pins": [
+      {
+        "x": 46,
+        "y": 53,
+        "label": "Marca e modelo"
+      }
+    ],
+    "sha256": "9b8855149b92c3238642452e052f6402abefe988fda87d4f48e36de9bbc1f0c1",
+    "originalSha256": "93eb6efa350f6b1c9f63fa2daa1a32a06a026fe7ea86c03f95224b7f3260a966"
+  },
+  {
+    "file": "484-03.jpg",
+    "source": "484.mp4",
+    "seconds": 7.666611,
+    "frame": 230,
+    "title": "Tabela impressa no equipamento",
+    "pins": [
+      {
+        "x": 50,
+        "y": 56,
+        "label": "Equivalências decimais"
+      }
+    ],
+    "sha256": "b6385b2a93e510b9717ed760a511ae613641c43db1b4f44e9cfa8868ba0f29b2",
+    "originalSha256": "93eb6efa350f6b1c9f63fa2daa1a32a06a026fe7ea86c03f95224b7f3260a966"
+  },
+  {
+    "file": "484-04.jpg",
+    "source": "484.mp4",
+    "seconds": 11.343267,
+    "frame": 340,
+    "title": "Vista geral da máquina de corte",
+    "pins": [
+      {
+        "x": 62,
+        "y": 14,
+        "label": "Display"
+      },
+      {
+        "x": 52,
+        "y": 44,
+        "label": "Mesa"
+      }
+    ],
+    "sha256": "c91b71b35ce68d9844b64b25d005169911145aa6a127269adcbf0df20e964f8b",
+    "originalSha256": "93eb6efa350f6b1c9f63fa2daa1a32a06a026fe7ea86c03f95224b7f3260a966"
+  },
+  {
+    "file": "484-06.jpg",
+    "source": "484.mp4",
+    "seconds": 19.566533,
+    "frame": 585,
+    "title": "Frente e sinalização da TITAN",
+    "pins": [
+      {
+        "x": 37,
+        "y": 54,
+        "label": "Etiqueta LOTO"
+      },
+      {
+        "x": 68,
+        "y": 54,
+        "label": "Botão vermelho"
+      }
+    ],
+    "sha256": "18c5b30278dbad7ad08d94565a6ab7f20a922cf3ae94f7071785929ce8a68b31",
+    "originalSha256": "93eb6efa350f6b1c9f63fa2daa1a32a06a026fe7ea86c03f95224b7f3260a966"
+  },
+  {
+    "file": "478-trecho.mp4",
+    "source": "478.mp4",
+    "seconds": 20.5,
+    "end": 38.5,
+    "title": "Percurso entre correias e roletes",
+    "pins": [],
+    "sha256": "5ad69e83a87f738602f641c80b62280d93f2d7201b9b4f29d473e7b1855998b3",
+    "originalSha256": "3247cd6eea02db45b39426223f4bddd08f41bf65b4889b7755b65f5dfc60f0e4"
+  },
+  {
+    "file": "482-trecho.mp4",
+    "source": "482.mp4",
+    "seconds": 0.4,
+    "end": 6.4,
+    "title": "Perspectiva da curva modular",
+    "pins": [],
+    "sha256": "cb9d2836f6d65cc04c5d1a4f93d6eeb9d0be22cd723f6b9597ae95c277f7f75e",
+    "originalSha256": "1b3e487d627c9df8b0801b15ba10994a1520551fe7328b530b548f67ad67f215"
+  }
+]

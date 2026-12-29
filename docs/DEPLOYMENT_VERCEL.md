@@ -1,11 +1,11 @@
-# Distribuição sem instalação
+# Site e celular
 
-## Vercel e Android
+A raiz do projeto usa `vercel.json`, com saída estática `site`. A compilação `npm run build:site` gera a interface, confere os objetos por SHA-256 e inclui as mídias para abertura sob demanda. O site não utiliza a API Python de desktop em tempo de execução. É necessário Node 22 ou compatível e Python 3.10 ou superior para compilar. Não configure a saída antiga dist-demo.
 
-O projeto Vercel usa a raiz do repositório, executa `npm run build:demo` e publica `dist-demo/`. O build usa Node no ambiente de compilação e inclui somente a fixture gerada em `scripts/demo.mjs`. O navegador consulta os dados sintéticos localmente. O manifest e o service worker permitem usar o demo como PWA e recarregar o conteúdo após a primeira visita online. No Android, abra a URL no Chrome e use **Instalar app** ou **Adicionar à tela inicial**, quando disponível. Não há APK assinado nesta entrega.
+O site e o repositório são públicos. A diretiva de não indexação não oferece sigilo. Não adicionar credenciais, conteúdo pessoal ou novas fontes sem autorização. Não há edição de registros operacionais ou controle de equipamento.
 
-## Acervo privado sem instalação no Windows
+No Android, abra o endereço HTTPS pelo Chrome e use Instalar aplicativo ou Adicionar à tela inicial. No iPhone, abra pelo Safari, toque em Compartilhar e escolha Adicionar à Tela de Início. Se houver uma instalação antiga, feche e abra de novo com conexão para atualizar o cache.
 
-Em uma estação de preparação, compile com `npm run build` e gere o ZIP com `python3 -m scripts.portable`. Na estação de consulta, extraia a pasta `VCP3-NAVEGADOR` ao lado de `private`, dentro do pacote VCP3 já extraído, e abra `VCP3-NAVEGADOR/ABRIR-VCP3.html` no navegador. A consulta usa arquivos locais. A política corporativa precisa permitir HTML e JavaScript locais. A atualização contém um snapshot privado e deve ser entregue somente por meio autorizado.
+O cache inicial contém a interface e o índice textual. Para o modo sem rede, use as cópias salvas e confira sua revisão. Mídias e originais podem exigir conexão. Para acesso completo sem rede, use o pacote de computador. Uma cópia offline não comprova vigência.
 
-O fluxo da API local continua disponível para desenvolvimento e ingestão. O modo HTML empacota uma cópia de leitura, sem sincronização ou revogação remota. Atualizações da base exigem gerar um novo snapshot. Para hospedar o acervo real, continuam pendentes identidade, autorização por recurso, armazenamento privado, auditoria, retenção e aprovação corporativa.
+Para reversão, escolha a última implantação íntegra no painel do projeto e confira se o acervo corresponde à versão desejada. Evite sobrescrever histórico Git.

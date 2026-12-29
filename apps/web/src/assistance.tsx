@@ -19,7 +19,7 @@ import {
   localProvider,
   path,
 } from "./model";
-import { Empty, GroupSelect, Head, Notice, Refs, Section } from "./common";
+import { MachineThumb, Empty, GroupSelect, Head, Notice, Refs, Section } from "./common";
 import { Loading, useRemote } from "./libraryPages";
 
 function Citations({ rows }: { rows: Evidence[] }) {
@@ -72,8 +72,12 @@ export function Assistant({
     } | null>(null),
     [busy, B] = useState(false),
     [error, E] = useState("");
+  const [step,S]=useState(initial&&c.equipment.some(x=>x.id===initial)?1:0);
+  const [unknown,U]=useState(false);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if(guided&&step<7){S(step+1);return}
+    if(guided&&(!g||(!q.trim()&&!alarm.trim()))){E("Faltam dados. Registre a lacuna e procure a equipe responsável.");return}
     B(true);
     E("");
     R(null);
@@ -120,16 +124,19 @@ export function Assistant({
         }
       />
       <Notice />
-      <form className="sheet fieldform" onSubmit={submit}>
-        <label>
+      {guided&&<aside className="notice">Somente consulta. Confirme modelo, revisão, LOTO, EPI, PTW e HRO aplicáveis com a equipe autorizada. Sem evidência válida, interrompa a consulta e escale.</aside>}
+      {g&&<a className="contextRow" href={path("equipment",g)}><MachineThumb id={g}/>{display(g)} · Abrir ficha</a>}
+      <form className="sheet fieldform" onSubmit={submit} onChange={()=>{R(null);E("")}}>
+        {guided&&<strong role="status">Etapa {step+1} de 8</strong>}
+        <label hidden={guided&&step!==0}>
           Equipamento
-          <GroupSelect c={c} value={g} onChange={G} />
+          <GroupSelect c={c} value={g} onChange={v=>{G(v);U(false)}} />
         </label>
-        <label>
+        <label hidden={guided&&step!==1}>
           {guided ? "Sintoma observado" : "Sua pergunta"}
           <textarea
-            required
-            minLength={2}
+            required={!guided}
+            minLength={guided?undefined:2}
             value={q}
             onChange={(e) => Q(e.target.value)}
             placeholder="Ex.: a máquina não está puxando o papel"
@@ -137,8 +144,8 @@ export function Assistant({
         </label>
         {guided && (
           <>
-            <div className="fieldpair">
-              <label>
+            <div hidden={step!==2&&step!==3}>
+              <label hidden={guided&&step!==2}>
                 Alarme exibido
                 <input
                   value={alarm}
@@ -146,7 +153,7 @@ export function Assistant({
                   placeholder="Código ou mensagem literal"
                 />
               </label>
-              <label>
+              <label hidden={guided&&step!==3}>
                 Frequência
                 <select value={pattern} onChange={(e) => P(e.target.value)}>
                   <option value="">Não observada</option>
@@ -155,7 +162,7 @@ export function Assistant({
                 </select>
               </label>
             </div>
-            <label>
+            <label hidden={guided&&step!==4}>
               Condição em que ocorre
               <input
                 value={condition}
@@ -163,11 +170,11 @@ export function Assistant({
                 placeholder="Etapa, material ou momento observado"
               />
             </label>
-            <label>
+            <label hidden={guided&&step!==5}>
               Verificações autorizadas já realizadas
               <input value={checked} onChange={(e) => H(e.target.value)} />
             </label>
-            <label>
+            <label hidden={guided&&step!==6}>
               Evidência para o registro local
               <input
                 type="file"
@@ -178,10 +185,20 @@ export function Assistant({
             </label>
           </>
         )}
+        {guided&&<div className="actions">
+          {step>0&&<button type="button" disabled={busy} onClick={()=>{S(step-1);R(null);E("")}}>Voltar</button>}
+          {step<7&&<button type="button" onClick={()=>{
+            if(step===0){G("");U(true);return}
+            if(step===6)F(null);else [G,Q,A,P,C,H][step]?.("");S(step+1);
+          }}>Não sei</button>}
+          {unknown&&<p>Identifique o equipamento antes de prosseguir. <a href={path("equipment")}>Abrir catálogo</a></p>}
+        </div>}
+        {guided&&step===7&&<div><b>Revisar consulta</b><p>{[display(g),q,alarm,pattern,condition,checked,photo?.name].filter(Boolean).join(" · ")}</p></div>}
+        {guided&&step<7?<button className="primary" disabled={!g}>Continuar</button>:
         <button className="primary" disabled={busy || (guided && !g)}>
           {busy ? "Consultando…" : "Consultar evidências"}{" "}
           <ArrowRight size={16} />
-        </button>
+        </button>}
         {guided && !g && <small>Selecione uma família de equipamento.</small>}
       </form>
       <p role="status">{error}</p>
@@ -245,7 +262,7 @@ export function TrainingList({
           .filter((t) => !g || g === t.equipamento)
           .map((t) => (
             <a className="lesson" key={t.id} href={path("training", t.id)}>
-              <BookOpen size={23} />
+              <MachineThumb id={t.equipamento}/><BookOpen size={23} />
               <small>
                 {display(t.equipamento)} · {t.id}
               </small>
@@ -464,7 +481,7 @@ export function MapPage({ c }: { c: Catalog }) {
                   .filter((id) => c.equipment.some((x) => x.id === id))
                   .map((id) => (
                     <a key={id} href={path("equipment", id)}>
-                      {display(id)}
+                      <MachineThumb id={id}/>{display(id)}
                       <ChevronRight size={13} />
                     </a>
                   ))}

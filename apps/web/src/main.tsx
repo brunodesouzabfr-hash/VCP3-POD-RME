@@ -1,9 +1,11 @@
-import { snapshot } from "./snapshot";
+import {Startup} from "./Startup";
+import { developmentBacklog } from "./developmentBacklog";
+import { snapshot,openFolder,openedFolder } from "./snapshot";
 import {BrandImage,BrandImport} from "./Brand";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Activity,
+  Activity, Camera, QrCode, ListChecks, Stethoscope,
   BookMarked,
   Bookmark,
   BookOpen,
@@ -15,11 +17,11 @@ import {
   House,
   Images,
   Layers3,
-  Menu,
+
   MessageSquareText,
   Moon,
   Network,
-  PanelLeftClose,
+
   Radio,
   ScanLine,
   Search,
@@ -29,8 +31,8 @@ import {
   X,
 } from "lucide-react";
 import Home from "./home";
-import { type Catalog, type Doc, format, get, path } from "./model";
-import { DocRow, Empty, Head, Section } from "./common";
+import { type Catalog, type Doc, display, format, get, path } from "./model";
+import { CatalogContext, MachineThumb, DocRow, Empty, Head, Section } from "./common";
 import {
   DocumentPage,
   EquipmentPage,
@@ -51,6 +53,9 @@ import {
 } from "./assistance";
 import { removeDoc, saved } from "./offline";
 import "./styles.css";
+import "./mobile.css";
+import {Scanner} from "./Scanner";
+import {Field} from "./Field";
 const sections = [
   {
     label: "ESPAÇO DE TRABALHO",
@@ -58,6 +63,7 @@ const sections = [
       ["home", "Visão geral", House],
       ["search", "Pesquisa universal", Search],
       ["favorites", "Salvos e histórico", Bookmark],
+      ["backlog", "Pendências do projeto", ListChecks],
     ],
   },
   {
@@ -65,6 +71,8 @@ const sections = [
     items: [
       ["equipment", "Equipamentos", Boxes],
       ["procedures", "Procedimentos", FileText],
+      ["field", "Imagens de campo", Camera],
+      ["scan","Escanear",QrCode],
       ["gallery", "Multimídia", Images],
       ["map", "Mapa operacional", Network],
     ],
@@ -72,7 +80,7 @@ const sections = [
   {
     label: "ASSISTÊNCIA",
     items: [
-      ["diagnosis", "Diagnóstico guiado", ScanLine],
+      ["diagnosis", "Diagnóstico guiado", Stethoscope],
       ["alarms", "Alarmes", Activity],
       ["training", "Treinamento", BookOpen],
       ["ask", "Perguntar ao acervo", MessageSquareText],
@@ -120,7 +128,7 @@ function Offline({ onRetry }: { onRetry?: () => void }) {
     <>
       <Head
         title="Consulta offline"
-        sub="Cópias textuais guardadas neste dispositivo autorizado."
+        sub="Cópias textuais locais. A data da cópia não confirma a vigência."
       />
       <p role="status">{error}</p>
       {onRetry && (
@@ -133,11 +141,11 @@ function Offline({ onRetry }: { onRetry?: () => void }) {
           {docs.map((x) => (
             <div className="row" key={x.id}>
               <button className="grow plain" onClick={() => I(x.id)}>
-                {x.id} · {format(x.title)}
+                {x.id} · {format(x.title)}<br/><small>{x.group} · Rev. {x.revision || "pendente"} · {x.savedAt ? "Cópia de "+new Date(x.savedAt).toLocaleString("pt-BR") : "Data da cópia desconhecida"}</small>
               </button>
               <button
                 onClick={async () => {
-                  await removeDoc(x.id);
+                  try {await removeDoc(x.id); I("");} catch {E("Não foi possível excluir a cópia.");return}
                   await refresh();
                 }}
               >
@@ -168,18 +176,32 @@ function Offline({ onRetry }: { onRetry?: () => void }) {
     </>
   );
 }
+
+function DevelopmentBacklog(){
+  const [filter,F]=useState("abertos");
+  const [query,Q]=useState("");
+  const open=developmentBacklog.filter(x=>!["PASS","N/A"].includes(x.status));
+  const visible=developmentBacklog.filter(x=>(filter==="todos"||filter==="abertos"&&!["PASS","N/A"].includes(x.status)||x.status===filter)&& (x.id+" "+x.title).toLowerCase().includes(query.toLowerCase()));
+  return <><Head title="Pendências do projeto" sub="Backlog de desenvolvimento versionado — não é checklist operacional."/>
+  <p className="notice">Matriz de desenvolvimento · {developmentBacklog.length} requisitos, {open.length} abertos. Status sujeitos a nova validação. Alterações somente por revisão Git.</p>
+  <label>Buscar requisito <input value={query} onChange={e=>Q(e.target.value)}/></label>{" "}
+  <label>Estado <select value={filter} onChange={e=>F(e.target.value)}>{["abertos","todos","NÃO VERIFICADO","PARCIAL","FAIL","BLOQUEADO","PASS","N/A"].map(x=><option key={x}>{x}</option>)}</select></label>
+  <p role="status">{visible.length} resultados</p>
+  <div className="sheet">{visible.map(x=><details key={x.id}><summary>{x.id} · {x.priority} · {x.status} — {x.title}</summary><p>{x.acceptance}</p><small>Origem · {x.checklist_ref}</small></details>)}</div>
+  </>;
+}
 function App() {
   const [[view = "home", id, anchor], setRoute] = useState(route);
   const page = view || "home";
   const [c, C] = useState<Catalog>(),
     [error, E] = useState(""),
-    [menu, M] = useState(false),
+    [opening, setOpening] = useState(true),
+    [online, setOnline] = useState(navigator.onLine),
     [dark, T] = useState(localStorage.getItem("rme-theme") === "dark"),
     [marks, B] = useState(() => stored("marks")),
     [history, H] = useState(() => stored("recent"));
-  const main = useRef<HTMLElement>(null),
-    nav = useRef<HTMLElement>(null),
-    trigger = useRef<HTMLButtonElement>(null);
+  const [folderStatus,status]=useState("");
+  const main = useRef<HTMLElement>(null);
   const load = () => {
     E("");
     get<Catalog>("catalog")
@@ -190,7 +212,7 @@ function App() {
     load();
     const change = () => {
       setRoute(route());
-      M(false);
+
       window.scrollTo(0, 0);
       main.current?.focus({ preventScroll: true });
     };
@@ -201,34 +223,18 @@ function App() {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     localStorage.setItem("rme-theme", dark ? "dark" : "light");
   }, [dark]);
-  useEffect(() => {
-    if (!menu) return;
-    const links = nav.current?.querySelectorAll<HTMLElement>("button,a");
-    links?.[0].focus();
-    const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        M(false);
-        trigger.current?.focus();
-      }
-      if (e.key === "Tab" && links?.length) {
-        const first = links[0],
-          last = links[links.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    document.addEventListener("keydown", key);
-    return () => document.removeEventListener("keydown", key);
-  }, [menu]);
   const active = owner[page] || page;
-  const label =
-    sections.flatMap((g) => [...g.items]).find((x) => x[0] === active)?.[1] ||
-    "Consulta offline";
+  useEffect(() => {
+    const link=document.querySelector<HTMLElement>('.tabRail [aria-current]');
+    const rail=link?.parentElement;
+    if(link && rail && link.offsetWidth) rail.scrollLeft+=link.getBoundingClientRect().left-(rail.clientWidth-link.offsetWidth)/2;
+  }, [active,opening]);
+  useEffect(()=>{
+    const sync=()=>setOnline(navigator.onLine);
+    window.addEventListener("online",sync);
+    window.addEventListener("offline",sync);
+    return ()=>{window.removeEventListener("online",sync);window.removeEventListener("offline",sync)};
+  },[]);
   const toggle = (id: string) =>
     B((old) => {
       const a = old.includes(id) ? old.filter((x) => x !== id) : [id, ...old];
@@ -242,7 +248,8 @@ function App() {
       return a;
     });
   let content: React.ReactNode;
-  if (!c)
+  if (page === "backlog") content = <DevelopmentBacklog/>;
+  else if (!c)
     content = error ? (
       <>
         <div role="alert" className="notice error">{error}</div>
@@ -253,6 +260,8 @@ function App() {
     );
   else
     switch (page) {
+      case "scan": content=<Scanner c={c}/>; break;
+      case "field": content=<Field/>; break;
       case "home":
         content = <Home c={c} />;
         break;
@@ -358,8 +367,16 @@ function App() {
           </Empty>
         );
     }
+  const group = page==="document"?c?.documents.find(d=>d.id===id)?.group:
+    page==="failure"?c?.failures.find(d=>d.id===id)?.asset_familia:
+    page==="component"?c?.components.find(d=>d.id===id)?.asset_familia:
+    page==="training"?c?.training.find(d=>d.id===id)?.equipamento:
+    page==="equipment"||page==="training-group"?id:undefined;
+  const tabs:Record<string,string>={home:"Início",equipment:"Máquinas",procedures:"VSOPs",diagnosis:"Diagnóstico",gallery:"Galeria",field:"Campo",training:"Cursos",map:"Mapa",alarms:"Alarmes",ask:"Consultar",favorites:"Salvos",search:"Busca",scan:"Escanear",backlog:"Pendências"};
+  const tabOrder=Object.keys(tabs);
   return (
-    <>
+    <CatalogContext.Provider value={c}>
+      {opening && <Startup ready={!!c} failed={!!error} onComplete={()=>setOpening(false)}/>}
       <a
         className="skip"
         href="#main"
@@ -370,77 +387,12 @@ function App() {
       >
         Ir ao conteúdo
       </a>
-      {menu && <div className="overlay" onClick={() => M(false)} />}
-      <aside
-        ref={nav}
-        className={"sidebar " + (menu ? "shown" : "")}
-        aria-label="Navegação principal"
-      >
-        <a className="brand" href={path("home")}>
-          <BrandImage/>
-          <span>
-            <b>
-              VCP3 <em>POD</em>
-            </b>
-            <small>RME Knowledge Engine</small>
-          </span>
-        </a>
-        <button
-          className="closeMenu"
-          aria-label="Fechar menu"
-          onClick={() => {
-            M(false);
-            trigger.current?.focus();
-          }}
-        >
-          <X />
-        </button>
-        <nav>
-          {sections.map((s) => (
-            <div className="navgroup" key={s.label}>
-              <h2>{s.label}</h2>
-              {s.items.map(([key, title, Icon]) => (
-                <a
-                  className={active === key ? "current" : ""}
-                  aria-current={active === key ? "page" : undefined}
-                  key={key}
-                  href={path(key)}
-                  onClick={() => M(false)}
-                >
-                  <Icon size={18} />
-                  {title}
-                </a>
-              ))}
-            </div>
-          ))}
-        </nav>
-        <details className="brandSettings"><summary>Identidade visual</summary><BrandImport/></details><div className="site">
-          <span>
-            <Layers3 size={20} />
-          </span>
-          <div>
-            <b>VCP3</b>
-            <small>Print on Demand</small>
-          </div>
-        </div>
-      </aside>
-      <div className="app">
+      <div className="app" inert={opening}>
         <header className="topbar">
-          <button
-            ref={trigger}
-            className="menuToggle iconBtn"
-            aria-label="Abrir menu"
-            aria-expanded={menu}
-            onClick={() => M(true)}
-          >
-            <Menu size={21} />
-          </button>
-          <a href={path("home")}>Biblioteca</a>
-          <ChevronRight size={14} />
-          <span className="mobileBrand"><BrandImage/></span><b>{label}</b>
+          <a className="topLogo" href={path("home")}><BrandImage/><strong>VCP3 <em>POD</em></strong></a>
           <div className="right">
-            <span className="local">
-              <i /> Acervo local
+            <span className="network" role="status">
+              {location.protocol==="file:"?"Local":online?"Online":"Sem rede"}
             </span>
             <button
               className="iconBtn"
@@ -451,6 +403,18 @@ function App() {
             </button>
           </div>
         </header>
+        <div className="tabFrame"><nav className="tabRail" aria-label="Funções">
+          {sections.flatMap(s=>[...s.items]).sort((a,b)=>tabOrder.indexOf(a[0])-tabOrder.indexOf(b[0])).map(([k,title,Icon])=>{
+            const scoped=["procedures","gallery","diagnosis","alarms","ask","training"].includes(k)&&group;
+            return <a key={k} data-dock={["home","search","scan","diagnosis","favorites"].includes(k)||undefined} aria-current={active===k?"page":undefined} title={title}
+              href={path(scoped&&k==="training"?"training-group":k,scoped||undefined)}><Icon size={18}/>{tabs[k]}</a>
+          })}
+        </nav>
+        <button className="nextTab" aria-label="Mostrar próximas abas" onClick={e=>{
+          const rail=e.currentTarget.previousElementSibling as HTMLElement;
+          const end=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
+          rail.scrollTo({left:end?0:rail.scrollLeft+rail.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+        }}><ChevronRight size={20}/></button></div>
         <main
           id="main"
           ref={main}
@@ -460,18 +424,31 @@ function App() {
           {snapshot && (
             <div className="notice" role="status">
               {snapshot.mode === "demo"
-                ? "Demonstração com dados sintéticos. Consulte o acervo autorizado para uso técnico."
-                : "Acervo local de consulta. Confira a revisão na fonte oficial antes de usar."}
+                ? "Demonstração com dados sintéticos · Sem uso operacional."
+                : "Consulta técnica · Confira a revisão na fonte oficial."}
             </div>
           )}
+          {snapshot?.mode==="demo"&&page==="home"&&<details className="sourcePicker">
+            <summary><FolderOpen size={20}/> Usar meu acervo local</summary>
+            <p>Selecione a pasta extraída que contém VCP3-NAVEGADOR e private. Apenas pacotes confiáveis. A leitura é feita no navegador, sem enviar os arquivos ao servidor.</p>
+            <input type="file" aria-label="Pasta do pacote" {...{webkitdirectory:""}} onChange={async e=>{
+              const el=e.currentTarget;el.disabled=true;status("Lendo acervo…");
+              try{const catalog=await openFolder(Array.from(el.files||[]));C(catalog);status("")}
+              catch{status("Confira se o pacote está completo, incluindo private/objects e VCP3-NAVEGADOR/snapshot.js.")}
+              finally{el.disabled=false;el.value=""}
+            }}/><span role="status">{folderStatus}</span>
+          </details>}
+          {openedFolder&&<button onClick={()=>{sessionStorage.removeItem("rme-search-session");sessionStorage.removeItem("recent");sessionStorage.removeItem("marks");location.replace(location.pathname);location.reload()}}>Fechar acervo local</button>}
+          {group&&page!=="equipment"&&<a className="contextRow" href={path("equipment",group)}><MachineThumb id={group}/>{display(group)} · Abrir ficha</a>}
           {content}
+          {page==="home"&&<details className="brandSettings"><summary>Identidade visual</summary><BrandImport/></details>}
         </main>
-        <nav className="mobileDock" aria-label="Atalhos principais">{sections.flatMap(s=>[...s.items]).filter(([key])=>["home","search","procedures","favorites"].includes(key)).sort((a,b)=>["home","search","procedures","favorites"].indexOf(a[0])-["home","search","procedures","favorites"].indexOf(b[0])).map(([key,,Icon])=><a key={key} href={path(key)} aria-current={active===key?"page":undefined}><Icon size={20}/>{{home:"Início",search:"Busca",procedures:"VSOPs",favorites:"Salvos"}[key as "home"|"search"|"procedures"|"favorites"]}</a>)}</nav><footer>
+        <nav className="mobileDock" aria-label="Atalhos principais">{sections.flatMap(s=>[...s.items]).filter(([key])=>["home","search","scan","diagnosis","favorites"].includes(key)).sort((a,b)=>["home","search","scan","diagnosis","favorites"].indexOf(a[0])-["home","search","scan","diagnosis","favorites"].indexOf(b[0])).map(([key,,Icon])=><a key={key} href={path(key)} aria-current={active===key?"page":undefined}><Icon size={20}/>{{home:"Início",search:"Busca",scan:"Escanear",diagnosis:"Falha",favorites:"Salvos"}[key as "home"|"search"|"scan"|"diagnosis"|"favorites"]}</a>)}</nav><footer>
           <ShieldCheck size={14} /> Ambiente de consulta técnica{" "}
           <span>RME / VCP3</span>
         </footer>
       </div>
-    </>
+    </CatalogContext.Provider>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);

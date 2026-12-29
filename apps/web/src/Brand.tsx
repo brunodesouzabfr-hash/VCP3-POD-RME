@@ -1,8 +1,8 @@
 import {useEffect,useState} from "react";
 const key="vcp3-cajamar-logo";
 export function BrandImage(){
- const [src,set]=useState(()=>localStorage.getItem(key)||"/icon-192.png");
- useEffect(()=>{const refresh=()=>set(localStorage.getItem(key)||"/icon-192.png");window.addEventListener("brand-change",refresh);return()=>window.removeEventListener("brand-change",refresh)},[]);
+ const [src,set]=useState(()=>localStorage.getItem(key)||"./rme-vcp3.png");
+ useEffect(()=>{const refresh=()=>set(localStorage.getItem(key)||"./rme-vcp3.png");window.addEventListener("brand-change",refresh);return()=>window.removeEventListener("brand-change",refresh)},[]);
  return <img className="brandImage" src={src} alt="Identidade RME VCP3"/>;
 }
 export function BrandImport(){

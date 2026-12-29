@@ -1,8 +1,8 @@
 :root {
   color-scheme: light;
-  --bg: #f2f2f2;
+  --bg: #F3F4F6;
   --paper: #fff;
-  --ink: #101e31;
+  --ink: #1E3A5F;
   --muted: #526174;
   --line: #d7dde4;
   --accent: #146eb4;
@@ -21,12 +21,12 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #101e31;
+  --bg: #1E3A5F;
   --paper: #232f3e;
-  --ink: #f2f2f2;
+  --ink: #F3F4F6;
   --muted: #becada;
   --line: #475568;
-  --accent: #8dc8fa;
+  --accent: #38BDF8;
   --soft: #243d56;
   --shadow: none;
 }
@@ -332,7 +332,7 @@ footer span {
   isolation: isolate;
   overflow: hidden;
   border-radius: 13px;
-  background: #101e31;
+  background: #1E3A5F;
   color: white;
   min-height: 260px;
 }
@@ -354,7 +354,7 @@ footer span {
   background:
     linear-gradient(
       90deg,
-      #101e31 0%,
+      #1E3A5F 0%,
       #232f3e 41%,
       #232f3ede 51%,
       #12282436 75%,
@@ -866,7 +866,7 @@ textarea {
   align-items: start;
   gap: 18px;
   margin-bottom: 9px;
-  border-left: 3px solid #ff9900;
+  border-left: 3px solid #FACC15;
   padding: 18px;
   background: var(--paper);
   border-radius: 0 8px 8px 0;
@@ -912,7 +912,7 @@ textarea {
 }
 .pin {
   position: absolute;
-  color: #ffbd5d;
+  color: #FACC15;
   text-shadow: 0 0 4px black;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -1055,7 +1055,7 @@ textarea {
   }
   .heroShade {
     background:
-      linear-gradient(90deg, #101e31 14%, #14253ae6 44%, #12382d45 90%),
+      linear-gradient(90deg, #1E3A5F 14%, #14253ae6 44%, #12382d45 90%),
       linear-gradient(0deg, #182b41 26%, transparent 71%);
   }
   .heroCaption {
@@ -1170,7 +1170,7 @@ textarea {
     scroll-behavior: auto !important;
   }
 }
-:root{--cta:#ff9900;--navy:#101e31}
+:root{--cta:#FACC15;--navy:#1E3A5F}
 .primary,.find button{background:var(--cta);color:var(--navy);border-color:var(--cta)}
 .heroKicker span,.eyebrow i,.heroCaption span{background:var(--cta)}
 .notice{background:#fff5c9;border-color:#c99019;color:#453400;border-left-width:4px}

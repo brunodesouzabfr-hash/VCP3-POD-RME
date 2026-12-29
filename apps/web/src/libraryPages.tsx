@@ -33,7 +33,7 @@ import {
   Find,
   GroupSelect,
   Head,
-  MachineCard,
+  MachineCard, MachineThumb,
   MediaCard,
   More,
   Notice,
@@ -278,8 +278,9 @@ export function EquipmentPage({ c, id }: { c: Catalog; id?: string }) {
     <>
       <div className="eyebrow">FICHA DE EQUIPAMENTO</div>
       <Head title={display(id)} sub={format(g.funcao)} />
-      <div className="spec">
-        {m && <img src={thumb(m)} alt={m.description} />}
+      <nav className="fieldNav"><a href="#function" onClick={e=>{e.preventDefault();document.getElementById("function")?.scrollIntoView()}}>Função</a><a href={path("alarms",id)}>Falhas e alarmes</a><a href={path("procedures",id)}>VSOPs</a><a href={path("field")}>Imagens de campo · validar modelo</a></nav>
+      <div id="function" className="spec">
+        {m ? <a href={path("media",m.id)}><img src={thumb(m)} alt={m.description}/></a> : <p>Foto de identificação pendente.</p>}
         <dl>
           {[
             ["Fabricante", g.fabricante],
@@ -354,7 +355,7 @@ export function EquipmentPage({ c, id }: { c: Catalog; id?: string }) {
         label="Explorar mídia"
       />
       <div className="gallery">
-        {media.slice(0, 4).map((m) => (
+        {media.slice(0, 12).map((m) => (
           <MediaCard key={m.id} m={m} />
         ))}
       </div>
@@ -584,7 +585,7 @@ export function SearchPage({ c, q }: { c: Catalog; q: string }) {
   return (
     <>
       <Head title="Pesquisa universal" />
-      <Find initial={q} />
+      <Find catalog={c} initial={q} />
       <div className="filters">
         <GroupSelect c={c} value={g} onChange={G} />
         <select
@@ -630,7 +631,7 @@ export function SearchPage({ c, q }: { c: Catalog; q: string }) {
                 <span className="rowIcon">
                   <FileText size={19} />
                 </span>
-                <span className="grow">
+                <MachineThumb id={h.group}/><span className="grow">
                   <small>
                     {types[h.kind]} · {display(h.group)}{" "}
                     {h.archived ? "· Arquivado" : ""}
@@ -645,7 +646,7 @@ export function SearchPage({ c, q }: { c: Catalog; q: string }) {
           {!data.length && (
             <Empty>
               Nenhuma fonte encontrada. Tente o código literal ou um termo mais
-              curto.
+              curto. <a href={path("equipment")}>Ver equipamentos</a> · <a href={path("procedures")}>Consultar VSOPs</a>
             </Empty>
           )}
         </>

@@ -4,8 +4,10 @@ Matriz da auditoria dos requisitos do código inspecionado. PASS requer prova ex
 
 ## Cobertura
 
-- Requisitos técnicos: 106. Status: {'PARCIAL': 43, 'FAIL': 45, 'BLOQUEADO': 15, 'PASS': 2, 'N/A': 1}.
+- Requisitos técnicos: 106. Status: {'PARCIAL': 45, 'FAIL': 43, 'BLOQUEADO': 15, 'PASS': 2, 'N/A': 1}.
 - Requisitos UX/UI: 70. Status: {'BLOQUEADO': 4, 'PARCIAL': 49, 'FAIL': 15, 'N/A': 2}.
+
+Extensões · 6. {'PARCIAL': 2, 'NÃO VERIFICADO': 4}
 
 O arquivo CSV conserva o texto integral do aceite e oferece filtros. JSON preserva os campos estruturados.
 

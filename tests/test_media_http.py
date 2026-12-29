@@ -111,6 +111,7 @@ class MediaHttp(unittest.TestCase):
                                 }
                             )
                             p.goto(base + "/#/media/" + id)
+                            p.locator(".rmeStartup").wait_for(state="hidden")
                             p.locator("video").wait_for()
                             p.locator("video").evaluate("v=>v.play()")
                             p.locator("video").evaluate(

@@ -31,7 +31,7 @@ try:
             time.sleep(0.1)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
-            executable_path=shutil.which("chromium"), args=["--no-sandbox"]
+            executable_path=os.environ.get("CHROMIUM_PATH") or shutil.which("chromium"), args=["--no-sandbox", "--disable-dev-shm-usage"]
         )
         ctx = browser.new_context(viewport={"width": 1440, "height": 1000})
         p = ctx.new_page()
@@ -56,6 +56,8 @@ try:
         p.locator(".viewer.zoom").wait_for()
         p.goto(url + "/#/diagnosis/KOMFI")
         p.locator("textarea").fill("papel")
+        for _ in range(6):
+            p.get_by_role("button", name="Continuar", exact=True).click()
         p.get_by_role("button", name="Consultar evidências").click()
         p.get_by_role("heading", name="Referências encontradas").wait_for()
         assert p.locator('a[href*="/document/"]').count() > 0
@@ -68,8 +70,7 @@ try:
         p.get_by_text("Correto.", exact=False).wait_for()
         p.set_viewport_size({"width": 390, "height": 844})
         p.goto(url + "/#/home")
-        p.get_by_role("button", name="Abrir menu").click()
-        p.locator("nav").get_by_role("link", name="Mapa operacional").click()
+        p.locator('.tabRail a[href="#/map"]').click()
         p.get_by_role("heading", name="Mapa da operação POD").wait_for()
         p.locator(".maplinks").get_by_text("Vareo PRO", exact=True).click()
         p.get_by_role("heading", name="Vareo PRO", exact=True).wait_for()

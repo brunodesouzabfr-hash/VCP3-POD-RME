@@ -1,0 +1,45 @@
+.rmeStartup {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  position: fixed; inset:0; z-index:9999;
+  isolation: isolate;
+  overflow: auto;
+  padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  background: radial-gradient(ellipse at 50% 42%, #203e50 0%, #1E3A5F 48%, #081420 100%);
+  color: #f4f7fb;
+  text-align: center;
+}
+.rmeStartupGrid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: linear-gradient(#38BDF812 1px, transparent 1px), linear-gradient(90deg,#38BDF812 1px,transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse, black 12%, transparent 75%);
+}
+.rmeStartupContent { width: min(100%, 420px); display: grid; justify-items: center; gap: 9px; }
+.rmeStartupEmblem { width: min(62vw, 32vh, 230px); aspect-ratio: 1; position: relative; display: grid; place-items: center; margin-bottom: 18px; }
+.rmeStartupRing { position: absolute; inset: -10px; border: 1px solid #38BDF865; border-top: 3px solid #FACC15; border-bottom: 3px solid #38BDF8; border-radius: 50%; animation: rmeStartupRotate 2.5s linear infinite; }
+.rmeStartupRing::after { content: ""; position: absolute; inset: -9px; border: 1px dashed #38BDF855; border-radius: 50%; }
+.rmeStartupLogo { width: 100%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; padding: 9px; overflow: hidden; background: #fff; box-shadow: 0 0 35px #38BDF828; animation: rmeStartupReveal .48s ease-out both; }
+.rmeStartupLogo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rmeStartupScan { position: absolute; inset: 12% 6%; overflow: hidden; border-radius: 50%; pointer-events: none; }
+.rmeStartupScan::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: #146eb4; box-shadow: 0 0 16px 4px #38BDF8; opacity: .65; animation: rmeStartupScan 1.2s ease-in-out both; }
+.rmeStartupSite { color: #FACC15; font-size: .87rem; font-weight: 750; letter-spacing: .15em; }
+.rmeStartup h1 { font-size: clamp(1.35rem, 5vw, 2rem); line-height: 1.2; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.rmeStartupLocation, .rmeStartupStatus { color: #d3e1ef; font-size: .9rem; line-height: 1.5; }
+.rmeStartupTrack { width: min(230px, 80%); height: 4px; border-radius: 4px; background: #3b5268; overflow: hidden; margin-top: 18px; }
+.rmeStartupTrack span { display: block; height: 100%; width: 38%; border-radius: 4px; background: #FACC15; animation: rmeStartupProgress 1s ease-in-out infinite alternate; }
+.rmeStartupSkip { min-height: 44px; color: #f4f7fb; background: #162b40; border: 1px solid #65829b; margin-top: 8px; padding: 10px 18px; }
+.rmeStartupSkip:hover { background: #203d54; }
+@keyframes rmeStartupRotate { to { transform: rotate(360deg); } }
+@keyframes rmeStartupReveal { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes rmeStartupScan { from { top: 0; } to { top: 100%; opacity: 0; } }
+@keyframes rmeStartupProgress { from { transform: translateX(0); } to { transform: translateX(163%); } }
+@media (prefers-reduced-motion: reduce) {
+  .rmeStartupRing, .rmeStartupLogo, .rmeStartupScan::after, .rmeStartupTrack span { animation: none; }
+  .rmeStartupScan { display: none; }
+}

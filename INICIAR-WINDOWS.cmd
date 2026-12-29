@@ -3,9 +3,9 @@ setlocal
 cd /d "%~dp0"
 where py >nul 2>nul
 if errorlevel 1 goto python
-py -3 -m api.server --open
+py -3 scripts/site.py --open
 goto finish
 :python
-python -m api.server --open
+python scripts/site.py --open
 :finish
 if errorlevel 1 pause

@@ -21,21 +21,48 @@ import {
   thumb,
 } from "./model";
 export function Find({
+  catalog,
   initial = "",
   label = "Buscar no acervo",
   onFind,
 }: {
+  catalog?: Catalog;
   initial?: string;
   label?: string;
   onFind?: (s: string) => void;
 }) {
   const [v, set] = useState(initial);
-  return (
+  const key="rme-search-session";
+  const [recent,setRecent]=useState<string[]>(()=>{
+    try {const data=JSON.parse(sessionStorage.getItem(key)||"[]");return Array.isArray(data)?data.filter(x=>typeof x==="string").slice(0,5):[]}catch{return []}
+  });
+  function remember(value:string){
+    const list=value?[value,...recent.filter(x=>x!==value)].slice(0,5):[];
+    setRecent(list);
+    try{sessionStorage.setItem(key,JSON.stringify(list))}catch{/* memory only */}
+  }
+  const norm=(t:string)=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const q=norm(v);
+  const words=catalog?[...catalog.equipment.flatMap(e=>[e.id,e.modelo]),...catalog.documents.filter(d=>!d.archived).flatMap(d=>[d.code||"",d.title]),...catalog.components.map(x=>x.componente)]:[];
+  function rank(t:string){
+    const k=norm(t);
+    if(k===q)return 0;
+    if(k.includes(q))return 1;
+    if(q.length<4||/\d/.test(q))return 3;
+    for(let i=0;i<q.length;i++){
+      const prefix=q.slice(0,i),suffix=q.slice(i+1);
+      if(k.startsWith(prefix+suffix)||(k.startsWith(prefix)&&k.slice(i+1).startsWith(suffix)))return 2;
+    }
+    return 3;
+  }
+  const suggestions=q.length>=2?[...new Set(words.filter(Boolean))].map(t=>({t,r:rank(t)})).filter(x=>x.r<3&&x.t!==v).sort((a,b)=>a.r-b.r).slice(0,4):[];
+  return (<>
     <form
       className="find"
       role="search"
       onSubmit={(e) => {
         e.preventDefault();
+        if(v.trim() && catalog)remember(v.trim());
         if (v.trim())
           (onFind || ((s) => (location.hash = path("search", s))))(v.trim());
       }}
@@ -43,7 +70,7 @@ export function Find({
       <Search size={21} />
       <input
         aria-label={label}
-        placeholder="Busque por equipamento, sintoma ou VSOP…"
+        placeholder="Equipamento, erro ou VSOP"
         value={v}
         onChange={(e) => set(e.target.value)}
         required
@@ -52,6 +79,9 @@ export function Find({
         <ArrowRight size={19} />
       </button>
     </form>
+    {catalog&&v!==initial&&suggestions.length>0&&<nav className="recent" aria-label="Sugestões">{suggestions.map(({t})=><a key={t} onClick={()=>remember(t)} href={path("search",t)}>{t}</a>)}</nav>}
+    {catalog&&recent.length>0&&(!v||initial===v)&&<details><summary>Buscas desta sessão</summary><div className="recent">{recent.map(t=><a key={t} href={path("search",t)}>{t}</a>)}<button onClick={()=>remember("")}>Limpar histórico</button></div></details>}
+    </>
   );
 }
 export function Head({ title, sub }: { title: string; sub?: string }) {
@@ -129,6 +159,12 @@ export function GroupSelect({
     </select>
   );
 }
+export const CatalogContext=React.createContext<Catalog|undefined>(undefined);
+export function MachineThumb({id}:{id:string}){
+  const c=React.useContext(CatalogContext);
+  const m=c&&sample(c,id);
+  return m?<img className="machineThumb" src={thumb(m)} loading="lazy" alt={m.description}/>:null;
+}
 export function MachineCard({ c, id }: { c: Catalog; id: string }) {
   const m = sample(c, id);
   const g = c.equipment.find((g) => g.id === id)!;
@@ -138,7 +174,7 @@ export function MachineCard({ c, id }: { c: Catalog; id: string }) {
         <img src={thumb(m)} alt={m.description} loading="lazy" />
       ) : (
         <div className="noimage">
-          <Box size={36} />
+          <Box size={32} /><span>Foto pendente</span>
         </div>
       )}
       <div className="machinebody">
@@ -159,7 +195,7 @@ export function DocRow({
   bookmarked?: boolean;
 }) {
   return (
-    <a className="row" href={path("document", d.id)}>
+    <a className="row" href={path("document", d.id)}><MachineThumb id={d.group}/>
       <span className="rowIcon">
         <FileText size={20} />
       </span>

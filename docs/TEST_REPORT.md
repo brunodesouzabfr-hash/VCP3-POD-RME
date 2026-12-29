@@ -33,3 +33,11 @@ Na primeira execução, `wait_for_function` causou bloqueio por CSP ao avaliar J
 - O Chromium gerenciado bloqueia navegação `file://`. O ensaio acima exercitou o mesmo pacote por HTTP. Duplo clique no Windows corporativo e instalação no Android seguem sem ensaio em dispositivo.
 - Build PWA sintético a 390 px. Busca por VSOP-900, abertura do documento fictício e recarga offline passaram com o service worker ativo.
 - Projeto Vercel `vcp3-pod-rme-demo` vinculado ao GitHub. Deploy `dpl_DQsPc7shjHyCn5r6fD8DSxt4scjo` confirmado READY e snapshot sintético verificado por HTTP autenticado.
+
+## Incremento 28/12/2026 — abertura tecnológica
+- `npm ci`, `npm run build` e `npm run build:demo`: PASS. Ambos os builds contêm o PNG original (SHA-256 2f2519f9e4b1db3f0490fbf5591e651ce535cb4b1e3702db67ac98d549d0e6b1) e listam o caminho do logo no service worker.
+- `python3 -m unittest discover -s tests`: 6 testes descobertos; 5 PASS e 1 skip devido a FFmpeg ausente. O número não substitui os 10 testes históricos com base local.
+- `python3 scripts/audit_matrix.py`: PASS, 106 técnicos + 70 UX; não reclassifica os critérios sem prova.
+- Acervo privado: 126/126 hashes DOCX, 1542/1542 trechos, 1706/1706 hashes de ocorrência e 1146/1146 hashes únicos visual reconciliados. PDF 112 páginas; sem homologação de variante.
+- Ensaio visual automatizado: tests/startup_browser.py passou com Chromium alternativo temporário (o Chromium do sistema estava incompleto), nos seis viewports 320/375/390/768/1024/1440, decodificação da logo, dispensa, movimento reduzido, erro e timeout da API. Screenshot de 390 px revisado visualmente.
+- Empacotador portátil inclui o PNG. ZIP multimídia 02 recuperado e validado (32/32 hashes de foto, 67 fontes, 31 trilhas, 143 registros RAG). Sem teste em Windows/Android físico nem leitor de tela.

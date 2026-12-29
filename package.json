@@ -8,7 +8,7 @@
     "start": "python3 -m api.server",
     "test": "python3 -m unittest discover -s tests",
     "dev": "npm run build && npm start",
-    "build:demo": "tsc --noEmit && vite build apps/web --outDir ../../dist-demo --emptyOutDir && node scripts/demo.mjs"
+    "build:site": "npm run build && python3 scripts/site.py --compiled"
   },
   "dependencies": {
     "lucide-react": "0.468.0",

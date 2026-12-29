@@ -11,70 +11,41 @@ import {
 import { type Catalog, path, sample, thumb } from "./model";
 import { DocRow, Find, MachineCard, Section } from "./common";
 export default function Home({ c }: { c: Catalog }) {
-  const hero = sample(c, "INFINITRIM");
+
   const demo = snapshot?.mode === "demo";
   const examples = demo ? ["VSOP-900", "Bancada", "Referência"] : ["Vareo", "VSOP-024", "Sensores"];
-  const equipmentIds = demo ? c.equipment.map(({ id }) => id) : ["VAREO", "INFINITRIM", "TITAN", "KOMFI"];
+  const equipmentIds = demo ? c.equipment.map(({ id }) => id) : ["VAREO", "INFINITRIM", "TITAN", "KOMFI", "CANON", "SMIPACK","ROBATECH","ESTA"];
   const documentIds = demo ? c.documents.map(({ id }) => id) : ["D002", "D028", "D055"];
   return (
     <>
       <div className="welcome">
-        <div className="eyebrow">
-          <i /> CENTRAL RME
-        </div>
-        <h1>Biblioteca técnica</h1>
-        <p>Conhecimento de manutenção da operação Print on Demand.</p>
+        <div><div className="eyebrow"><i/> RME · PRINT ON DEMAND</div><h1>Biblioteca técnica</h1></div>
+        <Find catalog={c}/>
       </div>
-      <section className="hero">
-        {hero && (
-          <img className="heroPhoto" src={thumb(hero)} alt={hero.description} />
-        )}
-        <div className="heroShade" />
-        <div className="heroContent">
-          <div className="heroKicker">
-            <span /> CONSULTA AO ACERVO
-          </div>
-          <h2>
-            O que você precisa
-            <br />
-            encontrar?
-          </h2>
-          <Find />
-          <div className="hints">
-            <span>Experimente</span>
-            {examples.map((q) => (
-              <a key={q} href={path("search", q)}>
-                {q}
-              </a>
-            ))}
-          </div>
-        </div>
-        {hero && (
-          <a className="heroCaption" href={path("media", hero.id)}>
-            <span /> InfiniTrim <ChevronRight size={13} />
-          </a>
-        )}
-      </section>
+      <Section title="Selecione a máquina" to={path("equipment")} label="Ver todas"/>
+      <div className="machines chooser">
+        {equipmentIds.filter(id=>c.equipment.some(e=>e.id===id)).map(id=><MachineCard key={id} c={c} id={id}/>)}
+      </div>
       <Section title="Acesso rápido" />
       <div className="quick">
         {[
           {
             to: "procedures",
-            title: "Consultar procedimentos",
+            title: "VSOPs",
             sub: "Biblioteca de VSOPs",
             icon: LibraryBig,
             color: "mint",
           },
           {
             to: "diagnosis",
-            title: "Investigar uma falha",
+            title: "Diagnóstico",
             sub: "Consulta guiada por sintomas",
             icon: ScanLine,
             color: "sand",
           },
           {
             to: "map",
-            title: "Explorar a linha",
+            title: "Mapa POD",
             sub: "Mapa da operação POD",
             icon: Workflow,
             color: "blue",
@@ -92,18 +63,7 @@ export default function Home({ c }: { c: Catalog }) {
           </a>
         ))}
       </div>
-      <Section
-        title="Equipamentos em destaque"
-        to={path("equipment")}
-        label="Ver equipamentos"
-      />
-      <div className="machines">
-        {equipmentIds
-          .filter((id) => c.equipment.some((g) => g.id === id))
-          .map((id) => (
-            <MachineCard key={id} c={c} id={id} />
-          ))}
-      </div>
+      <nav className="recent examples" aria-label="Exemplos de busca">{examples.map(q=><a key={q} href={path("search",q)}>{q}</a>)}</nav>
       <Section
         title="Procedimentos de referência"
         to={path("procedures")}

@@ -53,10 +53,10 @@
     "checklist_line": 46,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "private/ e registros detalhados estão ignorados pelo Git; o repositório GitHub foi confirmado privado na publicação do código. Não há RBAC, auditoria CDN ou revisão de produção.",
+    "evidence": "Repositório público. Acervo aprovado para esta entrega, sem gestão de acesso por perfil.",
     "action": "Revisar build, cache, acesso e logs antes de hospedar a aplicação.",
     "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "test": "docs/FIELD_RELEASE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:46"
   },
   {
@@ -382,11 +382,11 @@
     "source": "S6",
     "checklist_line": 68,
     "kind": "technical",
-    "status": "FAIL",
-    "evidence": "Inspeção do repositório não encontrou o fluxo, serviço, modelo ou teste exigido. O app atual se limita à leitura/treinamento e não implementa transações operacionais, checklist, incidente, turno, handover ou KPI.",
+    "status": "PARCIAL",
+    "evidence": "Scanner com alternativa de digitação. Sem ensaio de câmera física.",
     "action": "Implementar em fase separada, com dados sintéticos, requisitos de segurança e dependências da linha.",
     "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "test": "docs/FIELD_RELEASE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:68"
   },
   {
@@ -517,11 +517,11 @@
     "source": "S9",
     "checklist_line": 77,
     "kind": "technical",
-    "status": "FAIL",
-    "evidence": "Inspeção do repositório não encontrou o fluxo, serviço, modelo ou teste exigido. O app atual se limita à leitura/treinamento e não implementa transações operacionais, checklist, incidente, turno, handover ou KPI.",
+    "status": "PARCIAL",
+    "evidence": "Seleção sincronizada entre ponto e lista no pacote local.",
     "action": "Implementar em fase separada, com dados sintéticos, requisitos de segurança e dependências da linha.",
     "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "test": "docs/FIELD_RELEASE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:77"
   },
   {
@@ -533,10 +533,10 @@
     "checklist_line": 78,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
+    "evidence": "Visualizador local com reprodução de trechos e tempo de origem.",
     "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
     "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "test": "docs/FIELD_RELEASE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:78"
   },
   {
@@ -848,10 +848,10 @@
     "checklist_line": 99,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
+    "evidence": "Consulta em etapas, sem autorização de intervenção ou validação de árvore OEM.",
     "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
     "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "test": "docs/FIELD_RELEASE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:99"
   },
   {
@@ -1358,10 +1358,10 @@
     "checklist_line": 133,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Snapshot HTML e PWA sintética compartilham o frontend. Busca, documento e recarga offline testados a 390 px. Instalação e atualização em dispositivo real pendentes.",
+    "evidence": "PWA estática com índice textual. Dispositivo físico e política de atualização pendentes.",
     "action": "Validar no PC corporativo e no Android.",
     "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "test": "docs/FIELD_RELEASE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:133"
   },
   {
@@ -1373,10 +1373,10 @@
     "checklist_line": 134,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
+    "evidence": "Data das novas cópias exibida. Política de expiração ainda pendente.",
     "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
     "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "test": "docs/FIELD_RELEASE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:134"
   },
   {
@@ -1463,10 +1463,10 @@
     "checklist_line": 140,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Deploy Vercel sintético com status READY, snapshot confirmado por HTTP autenticado e recarga offline testada no Chromium a 390 px.",
+    "evidence": "Saída estática com acervo aprovado. Sem SSO ou autenticação individual.",
     "action": "Validar a instalação em Android e preparar acesso remoto ao acervo real somente com autorização.",
     "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "test": "docs/FIELD_RELEASE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:140"
   },
   {
@@ -2528,10 +2528,10 @@
     "checklist_line": 78,
     "kind": "ux",
     "status": "PARCIAL",
-    "evidence": "apps/web/src, api e tests implementam parte do critério; pelo menos um subcritério, combinação de viewport, medição de acessibilidade ou evidência de campo ainda falta.",
+    "evidence": "Marca, botões e abas com altura mínima de 48 px. Falta medir todas as rotas e luvas.",
     "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
     "route_or_component": "apps/web/src/ e tests/browser.py",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "test": "docs/FIELD_RELEASE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_02_IMPLEMENTACAO_UX_UI_CODEX_ASTRA.md:78"
   },
   {
@@ -2543,10 +2543,10 @@
     "checklist_line": 79,
     "kind": "ux",
     "status": "PARCIAL",
-    "evidence": "apps/web/src, api e tests implementam parte do critério; pelo menos um subcritério, combinação de viewport, medição de acessibilidade ou evidência de campo ainda falta.",
+    "evidence": "Cinco atalhos inferiores. Menu duplicado removido, abas complementares com avanço.",
     "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
     "route_or_component": "apps/web/src/ e tests/browser.py",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "test": "docs/FIELD_RELEASE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_02_IMPLEMENTACAO_UX_UI_CODEX_ASTRA.md:79"
   },
   {
@@ -2638,5 +2638,95 @@
     "route_or_component": "apps/web/src/ e tests/browser.py",
     "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_02_IMPLEMENTACAO_UX_UI_CODEX_ASTRA.md:85"
+  },
+  {
+    "id": "VIS-08",
+    "priority": "P1",
+    "title": "Cobertura visual de máquinas, componentes e localização",
+    "acceptance": "Imagem aplicável ou lacuna explícita; distinguir referência de instalação confirmada",
+    "status": "PARCIAL",
+    "kind": "extension",
+    "source": "Evolução visual e governança",
+    "checklist_ref": "docs/EXTENSIONS.json",
+    "checklist_line": null,
+    "route_or_component": "apps/web/src/",
+    "test": "docs/FIELD_RELEASE.md",
+    "action": "Revisar por critério de aceite",
+    "evidence": "Oito fotos de seleção. Identificação de componentes e variantes ainda requer revisão."
+  },
+  {
+    "id": "VIS-09",
+    "priority": "P1",
+    "title": "Pesquisa visual de lacunas",
+    "acceptance": "Acervo autorizado primeiro; OEM, PDF, vídeo com timestamp e direitos; registrar buscas negativas",
+    "status": "NÃO VERIFICADO",
+    "kind": "extension",
+    "source": "Evolução visual e governança",
+    "checklist_ref": "docs/EXTENSIONS.json",
+    "checklist_line": null,
+    "route_or_component": "apps/web/src/",
+    "test": "docs/FIELD_RELEASE.md",
+    "action": "Revisar por critério de aceite",
+    "evidence": "Requisito adicional sem homologação integral."
+  },
+  {
+    "id": "VIS-10",
+    "priority": "P1",
+    "title": "Ficha contextual por imagem",
+    "acceptance": "Função, localização, sintomas, recorrência comprovada ou desconhecida, PN compatível, solução citada, revisão e segurança",
+    "status": "NÃO VERIFICADO",
+    "kind": "extension",
+    "source": "Evolução visual e governança",
+    "checklist_ref": "docs/EXTENSIONS.json",
+    "checklist_line": null,
+    "route_or_component": "apps/web/src/",
+    "test": "docs/FIELD_RELEASE.md",
+    "action": "Revisar por critério de aceite",
+    "evidence": "Requisito adicional sem homologação integral."
+  },
+  {
+    "id": "VIS-11",
+    "priority": "P1",
+    "title": "Visual em procedimentos e diagnóstico",
+    "acceptance": "Cada etapa que exige reconhecimento visual vincula figura aplicável ou declara lacuna; sem inventar",
+    "status": "NÃO VERIFICADO",
+    "kind": "extension",
+    "source": "Evolução visual e governança",
+    "checklist_ref": "docs/EXTENSIONS.json",
+    "checklist_line": null,
+    "route_or_component": "apps/web/src/",
+    "test": "docs/FIELD_RELEASE.md",
+    "action": "Revisar por critério de aceite",
+    "evidence": "Requisito adicional sem homologação integral."
+  },
+  {
+    "id": "OPS-18",
+    "priority": "P1",
+    "title": "Auditoria diária e de erros",
+    "acceptance": "Ronda observacional versionada, evidências, NOK, incidentes, recorrência, revisão e handover",
+    "status": "NÃO VERIFICADO",
+    "kind": "extension",
+    "source": "Evolução visual e governança",
+    "checklist_ref": "docs/EXTENSIONS.json",
+    "checklist_line": null,
+    "route_or_component": "apps/web/src/",
+    "test": "docs/FIELD_RELEASE.md",
+    "action": "Revisar por critério de aceite",
+    "evidence": "Requisito adicional sem homologação integral."
+  },
+  {
+    "id": "GOV-13",
+    "priority": "P1",
+    "title": "Backlog permanente na aplicação",
+    "acceptance": "Lista somente leitura de requisitos, status, prioridade, aceite e fonte; atualizar por revisão Git, não por checkbox local",
+    "status": "PARCIAL",
+    "kind": "extension",
+    "source": "Evolução visual e governança",
+    "checklist_ref": "docs/EXTENSIONS.json",
+    "checklist_line": null,
+    "route_or_component": "apps/web/src/",
+    "test": "docs/FIELD_RELEASE.md",
+    "action": "Revisar por critério de aceite",
+    "evidence": "Matriz pesquisável e filtrável com referência ao critério original."
   }
 ]

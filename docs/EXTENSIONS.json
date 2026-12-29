@@ -1,0 +1,50 @@
+[
+  {
+    "id": "VIS-08",
+    "priority": "P1",
+    "title": "Cobertura visual de máquinas, componentes e localização",
+    "acceptance": "Imagem aplicável ou lacuna explícita; distinguir referência de instalação confirmada",
+    "status": "NÃO VERIFICADO",
+    "kind": "extension"
+  },
+  {
+    "id": "VIS-09",
+    "priority": "P1",
+    "title": "Pesquisa visual de lacunas",
+    "acceptance": "Acervo autorizado primeiro; OEM, PDF, vídeo com timestamp e direitos; registrar buscas negativas",
+    "status": "NÃO VERIFICADO",
+    "kind": "extension"
+  },
+  {
+    "id": "VIS-10",
+    "priority": "P1",
+    "title": "Ficha contextual por imagem",
+    "acceptance": "Função, localização, sintomas, recorrência comprovada ou desconhecida, PN compatível, solução citada, revisão e segurança",
+    "status": "NÃO VERIFICADO",
+    "kind": "extension"
+  },
+  {
+    "id": "VIS-11",
+    "priority": "P1",
+    "title": "Visual em procedimentos e diagnóstico",
+    "acceptance": "Cada etapa que exige reconhecimento visual vincula figura aplicável ou declara lacuna; sem inventar",
+    "status": "NÃO VERIFICADO",
+    "kind": "extension"
+  },
+  {
+    "id": "OPS-18",
+    "priority": "P1",
+    "title": "Auditoria diária e de erros",
+    "acceptance": "Ronda observacional versionada, evidências, NOK, incidentes, recorrência, revisão e handover",
+    "status": "NÃO VERIFICADO",
+    "kind": "extension"
+  },
+  {
+    "id": "GOV-13",
+    "priority": "P1",
+    "title": "Backlog permanente na aplicação",
+    "acceptance": "Lista somente leitura de requisitos, status, prioridade, aceite e fonte; atualizar por revisão Git, não por checkbox local",
+    "status": "NÃO VERIFICADO",
+    "kind": "extension"
+  }
+]

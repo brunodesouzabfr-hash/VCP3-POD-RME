@@ -14,3 +14,6 @@ A PWA local já existe. Um site estático não funciona sem a API e não deve in
 
 ## Segurança operacional
 Checklists candidatos não são rotinas vigentes. Sem identidade, escala, modelo instalado e fontes aprovadas, fluxos transacionais continuam fora da operação. Não conectamos IA ou integrações corporativas.
+
+## Abertura RME VCP3 · GRU9
+Alteração de apresentação com PNG fornecido, sem redesenhar ou usar fotos técnicas. Entrada descartável, progresso indeterminado, limite de duração, sem dependências externas de runtime. Não altera catálogo, revisão, rotas, autenticação ou autoridade documental. A publicação/uso institucional da marca deve ser confirmada pelo responsável; nenhum merge ou deploy automático solicitado nesta etapa.

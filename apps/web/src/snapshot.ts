@@ -12,10 +12,45 @@ export interface Snapshot {
   synonyms: string[][];
 }
 
-export const snapshot = (globalThis as { RME_SNAPSHOT?: Snapshot }).RME_SNAPSHOT;
+export let snapshot = (globalThis as { RME_SNAPSHOT?: Snapshot }).RME_SNAPSHOT;
 const normalize = (value: string) =>
   value.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").match(/[a-z0-9]+/g)?.join(" ") ?? "";
 const stop = new Set(snapshot?.stop);
+export let openedFolder=false;
+export let fieldFiles:File[]=[];
+
+// Only read the expected JSON envelope. Never run imported JavaScript.
+export async function openFolder(files:File[]){
+  const byPath=new Map(files.map(f=>[f.webkitRelativePath.split("/").slice(1).join("/"),f]));
+  const source=byPath.get("VCP3-NAVEGADOR/snapshot.js");
+  if(!source||source.size>32*1024*1024)throw Error();
+  const text=(await source.text()).trim();
+  const prefix="globalThis.RME_SNAPSHOT = ";
+  if(!text.startsWith(prefix)||!text.endsWith(";"))throw Error();
+  const data:Snapshot=JSON.parse(text.slice(prefix.length,-1));
+  if(data.mode!=="portable"||![data.rows,data.synonyms,data.stop,data.catalog.equipment,data.catalog.documents,
+      data.catalog.media,data.catalog.training,data.catalog.components,data.catalog.failures].every(Array.isArray))throw Error();
+  const links=new Map<string,File>();
+  for(const entry of Object.values(data.resources)){
+    for(const name of Object.values(entry)){
+      if(typeof name!=="string"||!/^\.\.\/private\/objects\/[a-f0-9]{64}\.(webp|png|jpg|gif|docx|pdf|zip)$/i.test(name))throw Error();
+      const f=byPath.get(name.slice(3));if(!f)throw Error();
+      links.set(name,f);
+    }
+  }
+  const urls=new Map<string,string>();
+  for(const [key,f] of links) urls.set(key,URL.createObjectURL(f));
+  for(const entry of Object.values(data.resources)){
+    if(entry.file)entry.file=urls.get(entry.file);
+    if(entry.thumb)entry.thumb=urls.get(entry.thumb);
+  }
+  delete (data as Snapshot & {field?:unknown}).field;
+  fieldFiles=[...byPath].filter(([k])=>k.startsWith("VCP3-NAVEGADOR/campo/")).map(([,v])=>v);
+  stop.clear();data.stop.forEach(s=>stop.add(s));
+  openedFolder=true;
+  snapshot=data;
+  return data.catalog;
+}
 const count = (words: Set<string>, values: Set<string>) =>
   [...words].filter((word) => values.has(word)).length;
 
