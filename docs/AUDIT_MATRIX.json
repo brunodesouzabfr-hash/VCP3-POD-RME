@@ -967,11 +967,11 @@
     "source": "S3,S6",
     "checklist_line": 107,
     "kind": "technical",
-    "status": "FAIL",
-    "evidence": "Inspeção do repositório não encontrou o fluxo, serviço, modelo ou teste exigido. Os registros locais não constituem um CMMS homologado.",
-    "action": "Implementar em fase separada, com dados sintéticos, requisitos de segurança e dependências da linha.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "status": "PARCIAL",
+    "evidence": "Cálculo de propostas por calendário com âncora e IDs estáveis. Sem persistência de OS, contador ou escala homologada.",
+    "action": "Integrar ao servidor privado com persistência única, aprovação e testes de concorrência.",
+    "route_or_component": "operations/scheduler.py",
+    "test": "tests/test_scheduler.py",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:107"
   },
   {

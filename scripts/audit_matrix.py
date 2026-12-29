@@ -85,6 +85,7 @@ for row in rows:
     if row['id'] in local:
         row.update(status='PARCIAL',evidence=local[row['id']],test='tests/shift_browser.py',route_or_component='apps/web/src/Shift.tsx',action='Homologar com RME e segurança, integrar ao backend autenticado.')
 pilot={
+'OPS-05': 'Cálculo de propostas por calendário com âncora e IDs estáveis. Sem persistência de OS, contador ou escala homologada.',
 'TEC-03':'Fila privada cifrada por conta, reenvio na reconexão e UUID com confirmação. Conflito 409 conserva o registro. Falta tela de revisão de conflitos.',
 'GOV-05':'Piloto isolado com credencial individual expirada ou revogável e perfis técnico ou consulta. Sem SSO e sem restrição por máquina.',
 'OPS-11':'Histórico por máquina compartilhado entre BLUE e RED no piloto. Falta homologar o recebimento e tratamento da ocorrência.',

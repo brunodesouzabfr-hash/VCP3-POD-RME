@@ -581,7 +581,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Scheduler PM",
     "acceptance": "diário, turno, semanal, 01/04/12/24/26/52W; 04W=28 dias, mês civil distinto; vencimento/contador/aprovação sem duplicação",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:107"
   },
