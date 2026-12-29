@@ -1,3 +1,7 @@
+# Atualização de 29/12/2026
+
+[Turnos e ronda local](docs/SHIFT.md). Chromium passou na escolha obrigatória, guia, troca, registro offline com fotos, contagem e exportação, consulta à base e abertura. Dez testes unitários aprovados. Não houve ensaio em máquina, dispositivo físico nem sincronização. A matriz mantém 177 requisitos em aberto, incluindo os seis OPS com avanço parcial.
+
 # Situação em 28/12/2026
 
 A versão Horizonte Amazônico substitui a saída sintética pelo acervo aprovado. A integração usa a interface com introdução, a pesquisa documental e a matriz consolidada. O repositório é público. Os relatórios anteriores sobre a condição privada ou a demonstração descrevem outras versões. Consulte [evidências atuais](docs/FIELD_RELEASE.md), [publicação](docs/DEPLOYMENT_VERCEL.md) e [próxima sessão](docs/NEXT_HANDOFF.md).

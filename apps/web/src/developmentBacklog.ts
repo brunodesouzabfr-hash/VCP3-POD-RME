@@ -545,7 +545,7 @@ export const developmentBacklog = [
     "priority": "P1",
     "title": "Login/seleção turno",
     "acceptance": "sessão aprovada/perfil, equipe Vermelha/Azul, turno, ativos, data; sem assumir que cor = horário",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:103"
   },
@@ -590,7 +590,7 @@ export const developmentBacklog = [
     "priority": "P1",
     "title": "Checklist inicial e ronda",
     "acceptance": "pendências, alarmes, observação de sensores, correias/roletes, painel externo, 5S/Tool Control, OS e ativos indisponíveis",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:108"
   },
@@ -617,7 +617,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Validação de cada resposta",
     "acceptance": "N/A motivo, NOK evidência ou alternativa autorizada; críticos sem evidência/autorização não OK; sem copiar respostas do turno anterior",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:111"
   },
@@ -626,7 +626,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "NOK cria/vincula incidente",
     "acceptance": "vínculo transacional e sem duplicata; fechar checklist não fecha pendência/OS",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:112"
   },
@@ -635,7 +635,7 @@ export const developmentBacklog = [
     "priority": "P1",
     "title": "Ocorrência e histórico",
     "acceptance": "ativo, componente, turno, sintoma, código, lote redigido, severidade/impacto, fotos, OS, hipótese/causa, ações, partes, validação e aprovador",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:113"
   },
@@ -1625,7 +1625,7 @@ export const developmentBacklog = [
     "priority": "P1",
     "title": "Auditoria diária e de erros",
     "acceptance": "Ronda observacional versionada, evidências, NOK, incidentes, recorrência, revisão e handover",
-    "status": "NÃO VERIFICADO",
+    "status": "PARCIAL",
     "kind": "extension",
     "checklist_ref": "docs/EXTENSIONS.json"
   },

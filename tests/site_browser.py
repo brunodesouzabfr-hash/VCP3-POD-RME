@@ -22,10 +22,11 @@ with sync_playwright() as pw:
         p.on('pageerror',lambda e:errors.append(str(e)))
         p.on('response',lambda r:errors.append(str(r.status)) if r.status>=400 else None)
         p.goto(source)
+        p.locator(".teamChoices button[data-team=BLUE]").click()
         p.locator('.rmeStartup').wait_for(state='hidden')
         assert p.locator(".menuToggle,.sidebar").count()==0
         assert p.locator(".topLogo").bounding_box()["height"]>=48
-        assert p.locator(".tabRail a:visible").count()==9
+        assert p.locator(".tabRail a:visible").count()==10
         assert p.locator('.chooser img').count()==8
         assert p.locator('.mobileDock a').all_inner_texts()==['Início','Busca','Escanear','Falha','Salvos']
         for w,h in [(360,640),(390,844),(1440,960)]:
@@ -39,6 +40,7 @@ with sync_playwright() as pw:
         p.locator('.chooser a').first.click()
         p.locator('.spec img').wait_for()
         p.locator('.tabRail a[href="#/field"]').click()
+        p.locator(".fieldGrid nav button").nth(20).wait_for()
         assert p.locator('.fieldGrid nav button').count()==21
         p.locator('.pan button').last.click()
         assert p.locator('.pointRow').last.get_attribute('aria-pressed')=='true'

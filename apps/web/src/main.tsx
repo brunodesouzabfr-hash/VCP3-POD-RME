@@ -56,11 +56,13 @@ import "./styles.css";
 import "./mobile.css";
 import {Scanner} from "./Scanner";
 import {Field} from "./Field";
+import {Rounds,ShiftGate,currentTeam,type Team} from "./Shift";
 const sections = [
   {
     label: "ESPAÇO DE TRABALHO",
     items: [
       ["home", "Visão geral", House],
+      ["rounds", "Ronda diária", ShieldCheck],
       ["search", "Pesquisa universal", Search],
       ["favorites", "Salvos e histórico", Bookmark],
       ["backlog", "Pendências do projeto", ListChecks],
@@ -193,6 +195,8 @@ function DevelopmentBacklog(){
 function App() {
   const [[view = "home", id, anchor], setRoute] = useState(route);
   const page = view || "home";
+  const [team,setTeam]=useState<Team|null>(currentTeam);
+  const [switching,switchTeam]=useState(false);
   const [c, C] = useState<Catalog>(),
     [error, E] = useState(""),
     [opening, setOpening] = useState(true),
@@ -260,6 +264,7 @@ function App() {
     );
   else
     switch (page) {
+      case "rounds": content=team&&!opening?<Rounds team={team}/>:null;break;
       case "scan": content=<Scanner c={c}/>; break;
       case "field": content=<Field/>; break;
       case "home":
@@ -372,7 +377,7 @@ function App() {
     page==="component"?c?.components.find(d=>d.id===id)?.asset_familia:
     page==="training"?c?.training.find(d=>d.id===id)?.equipamento:
     page==="equipment"||page==="training-group"?id:undefined;
-  const tabs:Record<string,string>={home:"Início",equipment:"Máquinas",procedures:"VSOPs",diagnosis:"Diagnóstico",gallery:"Galeria",field:"Campo",training:"Cursos",map:"Mapa",alarms:"Alarmes",ask:"Consultar",favorites:"Salvos",search:"Busca",scan:"Escanear",backlog:"Pendências"};
+  const tabs:Record<string,string>={home:"Início",equipment:"Máquinas",rounds:"Ronda",procedures:"VSOPs",diagnosis:"Diagnóstico",gallery:"Galeria",field:"Campo",training:"Cursos",map:"Mapa",alarms:"Alarmes",ask:"Consultar",favorites:"Salvos",search:"Busca",scan:"Escanear",backlog:"Pendências"};
   const tabOrder=Object.keys(tabs);
   return (
     <CatalogContext.Provider value={c}>
@@ -387,10 +392,12 @@ function App() {
       >
         Ir ao conteúdo
       </a>
-      <div className="app" inert={opening}>
-        <header className="topbar">
+      {!opening && c && (!team||switching) && <ShiftGate manual={switching} choose={t=>{setTeam(t);switchTeam(false)}}/>}
+      <div className="app" inert={opening||!!c&&(!team||switching)}>
+        <header className="topbar" data-team={team||undefined}>
           <a className="topLogo" href={path("home")}><BrandImage/><strong>VCP3 <em>POD</em></strong></a>
           <div className="right">
+            {team&&<button className="teamBtn" aria-label={"Trocar turno "+team} onClick={()=>switchTeam(true)}>{team}</button>}
             <span className="network" role="status">
               {location.protocol==="file:"?"Local":online?"Online":"Sem rede"}
             </span>

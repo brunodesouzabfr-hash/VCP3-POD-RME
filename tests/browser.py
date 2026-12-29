@@ -38,6 +38,7 @@ try:
         errors = []
         p.on("pageerror", lambda e: errors.append(str(e)))
         p.goto(url)
+        p.locator(".teamChoices button[data-team=BLUE]").click()
         p.get_by_role("heading", name="Biblioteca técnica", exact=True).wait_for()
         p.get_by_role("search").locator("input").fill("VSOP-024")
         p.get_by_role("button", name="Pesquisar", exact=True).click()

@@ -1,0 +1,30 @@
+[data-team="BLUE"]{--team:#38bdf8}
+[data-team="RED"]{--team:#ff6575}
+.topbar[data-team]{box-shadow:inset 0 -3px var(--team),inset 0 -6px 10px -6px var(--team)}
+.topbar .teamBtn{color:var(--team);border:1px solid currentColor;background:transparent;min-height:48px;padding:0 10px;font-weight:800;border-radius:12px}
+.shiftGate{position:fixed;inset:0;background:linear-gradient(140deg,#142436,#1e3a5f);z-index:1000;display:grid;overflow:auto;padding:16px;color:#f3f4f6}
+.shiftGate section{margin:auto;width:min(100%,500px);padding-block:24px;line-height:1.5}
+.shiftGate h1,.shiftGate h2,.shiftGate p,.shiftGate label{color:inherit;margin:10px 0}
+.shiftGate small{color:#bae6fd;font-size:14px;letter-spacing:.03em}
+.shiftGate ol{padding-left:22px}
+.shiftGate li{padding:4px}
+.teamChoices{display:flex;gap:10px;margin:18px 0}
+.shiftGate button,.rounds button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:12px;background:#facc15;border:1px solid #1e3a5f;color:#232f3e;padding:9px 12px;font-weight:700;font-size:16px;cursor:pointer}
+.teamChoices button{flex:1}
+.shiftGate button[data-team]{background:var(--team);font-size:20px;min-height:66px;color:#101e31}
+.shiftGate label,.rounds fieldset label,.rounds a{display:inline-flex;align-items:center;gap:8px;min-height:48px}
+.shiftGate input,.rounds input[type=radio]{width:20px;height:20px;min-height:0}
+.rounds{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start;color:var(--ink);font-size:16px;line-height:1.45}
+.rounds section,.rounds form,.rounds form>label{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.rounds :is(p,h1,h2){margin:0;color:inherit}
+.rounds .caution{border-left:5px solid #facc15;padding:14px;background:#1e3a5f;color:white;border-radius:8px}
+.rounds :is(select,textarea,input:not([type=radio])){display:block;width:100%;min-width:0;min-height:48px;border:1px solid #7893ac;border-radius:10px;padding:10px;font:inherit;background:transparent;color:inherit}
+.rounds option{background:#f3f4f6;color:#232f3e}
+.rounds fieldset,.rounds details{border:1px solid #7893ac;border-radius:12px;padding:10px;min-width:0;overflow-wrap:anywhere}
+.rounds fieldset label{padding-right:10px}
+.rounds details img{max-width:100%}
+.rounds summary{min-height:48px;cursor:pointer}
+.rounds button[aria-pressed=false]{background:#1e3a5f;color:white}
+@media(max-width:760px){.rounds{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:385px){.topbar .topLogo strong{font-size:14px}.topbar .right{gap:2px}.topbar .teamBtn{font-size:13px;padding:0 6px}}
+@media(max-width:355px){.topbar .topLogo strong{display:none}}
