@@ -24,6 +24,7 @@ import {
   sample,
   resource,
   sectionNames,
+  isHistorical,
   thumb,
   types,
 } from "./model";
@@ -165,9 +166,10 @@ export function DocumentPage({
         <span>{d.id}</span>
         <span>Revisão {d.revision || "pendente"}</span>
         <span>{d.date || "Data pendente"}</span>
-        <span>{d.archived ? "Arquivado" : "Principal na pasta"}</span>
+        <span>{isHistorical(d) ? "Histórico · arquivado" : "Principal na pasta · vigência pendente"}</span>
       </div>
       <Notice />
+      {isHistorical(d)?<aside className="notice" role="alert">Documento histórico. Excluído da consulta de soluções; não usar como procedimento vigente.</aside>:<aside className="notice">Confirmada na fonte: transcrição do documento indexado. Validação local, vigência e aplicabilidade seguem pendentes.</aside>}
       <div className="actions">
         <button onClick={() => toggle(id)}>
           <Bookmark size={16} />
@@ -271,7 +273,7 @@ export function EquipmentPage({ c, id }: { c: Catalog; id?: string }) {
     );
   const g = c.equipment.find((x) => x.id === id);
   if (!g) return <Empty>Equipamento não encontrado.</Empty>;
-  const ds = c.documents.filter((d) => d.group === id && !d.archived),
+  const ds = c.documents.filter((d) => d.group === id && !isHistorical(d)),
     media = c.media.filter((m) => m.groups.includes(id) && m.curated),
     m = sample(c, id);
   return (
@@ -298,7 +300,9 @@ export function EquipmentPage({ c, id }: { c: Catalog; id?: string }) {
       </div>
       <Notice />
       <div className="actions">
+        <a href={path("solutions", id)}>Soluções e VSOPs</a>
         <a href={path("diagnosis", id)}>Investigar sintoma</a>
+        <a href={path("technical", id)}>Segurança e pendências</a>
         <a href={path("alarms", id)}>Consultar alarmes</a>
         <a href={path("training-group", id)}>Ver trilhas</a>
       </div>

@@ -23,6 +23,9 @@ export interface Doc {
   revision: string | null;
   date: string | null;
   archived: boolean;
+  revoked?: boolean;
+  vigencia?: string;
+  status_documental?: string;
   tags: string[];
   alerts: string[];
   versions: string[];
@@ -135,6 +138,9 @@ export const norm = (s: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
+export function isHistorical(d:Pick<Doc,"archived"|"revoked"|"vigencia"|"status_documental">) {
+  return d.archived||d.revoked===true||[d.vigencia,d.status_documental].some(v=>/^(obsolet[ao]|revogad[ao]|revoked|obsolete|arquivad[ao])$/.test(norm(v||"").trim()));
+}
 export const types: Record<string, string> = {
   document: "Procedimento",
   equipment: "Equipamento",

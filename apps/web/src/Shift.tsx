@@ -47,7 +47,16 @@ const points:Record<string,string>={
  CANON:"Há mensagem de atolamento, serviço ou ventilação obstruída?",
  SMIPACK:"Há alarme ou dano visível na área de selagem?",
  ROBATECH:"Há alarme de zona ou cola aparente nas conexões?",
- ESTA:"Há aviso de filtro ou dispersão visível de pó?"
+ ESTA:"Há aviso de filtro ou dispersão visível de pó?",
+ GEBHARDT:"Há alarme ou condição externa anormal no transportador?",
+ DESTACKER:"Há alarme ou condição externa anormal no Destacker?",
+ NBD:"Há condição externa anormal na movimentação?",
+ STACKER:"Há condição externa anormal na movimentação?",
+ AGUIA:"Há condição externa anormal?",
+ BUILDING:"Há condição externa anormal?",
+ HUNKELER:"Há condição externa anormal?",
+ MOTOR:"Há condição externa anormal?",
+ MM_PAINEL:"Há alerta ou condição externa anormal?"
 };
 export type Entry={
  id:string;team:Team;time:string;machine:string;asset:string;author:string;source:string;
@@ -80,11 +89,11 @@ function download(entry:Entry){
  const link=document.createElement("a");link.href=url;link.download="ronda-"+entry.id+".json";link.click();
  setTimeout(()=>URL.revokeObjectURL(url),10000)
 }
-export function Rounds({team}:{team:Team}){
- return <Access key={team}>{(journal,panel)=><RoundForm team={team} shared={journal} panel={panel}/>}</Access>
+export function Rounds({team,initial,initialIncident=false}:{team:Team;initial?:string;initialIncident?:boolean}){
+ return <Access key={team}>{(journal,panel)=><RoundForm team={team} shared={journal} panel={panel} initial={initial} initialIncident={initialIncident}/>}</Access>
 }
-function RoundForm({team,shared,panel}:{team:Team;shared?:Journal;panel?:(machine:string)=>React.ReactNode}){
- const [machine,select]=useState("VAREO"), [incident,setIncident]=useState(false);
+function RoundForm({team,shared,panel,initial,initialIncident}:{team:Team;shared?:Journal;panel?:(machine:string)=>React.ReactNode;initial?:string;initialIncident:boolean}){
+ const [machine,select]=useState(initial&&Object.hasOwn(points,initial)?initial:"VAREO"), [incident,setIncident]=useState(initialIncident);
  const [rows,setRows]=useState<Entry[]>([]),[answers,setAnswers]=useState<string[]>([]);
  const [detail,describe]=useState("");
  const [busy,saving]=useState(false),[message,notify]=useState("");

@@ -33,7 +33,11 @@ def main():
                 intro = page.get_by_role("region", name="Abertura VCP3 POD")
                 intro.wait_for()
                 assert intro.get_by_text("VCP3 · GRU9").is_visible()
-                logo = intro.locator("img").element_handle()
+                logo = intro.get_by_alt_text("Identidade RME VCP3").element_handle()
+                fr = intro.get_by_alt_text("Logo Franco Romeu").element_handle()
+                fr.evaluate("(img) => img.decode()")
+                assert fr.evaluate("(img) => img.naturalWidth") > 0
+                assert intro.get_by_text("Desenvolvido e criado por").is_visible()
                 logo.evaluate("(img) => img.decode()")
                 assert logo.evaluate("(img) => img.naturalWidth") == 1254
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

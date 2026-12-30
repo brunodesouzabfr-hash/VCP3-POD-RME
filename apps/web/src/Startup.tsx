@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+import francoLogo from "./assets/franco-romeu-logomark.svg?inline";
 import { useEffect, useRef, useState } from "react";
 import { BrandImage } from "./Brand";
 import "./startup.css";
@@ -42,6 +44,7 @@ export function Startup({ ready, failed, onComplete }: Props) {
         <button type="button" className="rmeStartupSkip" onClick={() => finish.current()}>
           Ir ao aplicativo
         </button>
+        <div className="rmeStartupCredit"><img src={francoLogo} alt="Logo Franco Romeu"/><div><small>Desenvolvido e criado por</small><strong>FRANCO ROMEU</strong></div></div>
       </div>
     </section>
   );

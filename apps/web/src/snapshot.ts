@@ -64,14 +64,16 @@ function search(data: Snapshot, q: string, group: string, kind: string, archive:
   const sop = /^(?:v?sop(?: vcp3)?) (\d+)$/.exec(normalized);
   const found = new Map<string, { score: number; hit: Hit }>();
   for (const [hit, title, body] of data.rows) {
+    const d = hit.kind==="document"?data.items.document?.[hit.id] as Doc|undefined:undefined;
+    const historical=hit.archived||d?.revoked===true||[d?.vigencia,d?.status_documental].some(v=>/^(obsolet[ao]|revogad[ao]|revoked|obsolete|arquivad[ao])$/.test(normalize(v||"")));
     if ((group && !hit.group.split(", ").includes(group)) ||
-        (kind && hit.kind !== kind) || (hit.archived && !archive)) continue;
+        (kind && hit.kind !== kind) || (historical && !archive)) continue;
     const key = hit.kind + "/" + hit.id;
     if (sop) {
       const doc = data.items.document?.[hit.id] as Doc | undefined;
       const code = doc?.code?.split("-").at(-1);
       if (hit.kind === "document" && code && Number(code) === Number(sop[1]) && !found.has(key)) {
-        found.set(key, { score: 100, hit });
+        found.set(key, { score: 100, hit:{...hit,reference:doc?.chunks.find(c=>c.section==="procedimento")?.id||hit.reference} });
       }
       continue;
     }
@@ -80,9 +82,15 @@ function search(data: Snapshot, q: string, group: string, kind: string, archive:
     const all = new Set([...titles, ...bodies]);
     const direct = count(words, all);
     if (!direct && !count(extra, all)) continue;
-    const score = direct * 5 + count(words, titles) * 9 + count(extra, titles) * 3 +
+    let score = direct * 5 + count(words, titles) * 9 + count(extra, titles) * 3 +
       count(extra, bodies) + (title.includes(normalized) ? 20 : 0) + (direct === words.size ? 10 : 0);
-    if (score > (found.get(key)?.score ?? 0)) found.set(key, { score, hit });
+    if(hit.kind==="document"){
+      const bodyMatches=count(words,bodies);
+      score+=bodyMatches*4;
+      if(hit.reference.includes("-procedimento-")&&bodyMatches)score+=7;
+      if(hit.reference.includes("-rodape-")||hit.reference.includes("-cabecalho-"))score-=6;
+    }
+    if (score > (found.get(key)?.score ?? -Infinity)) found.set(key, { score, hit });
   }
   const results = [...found.values()];
   if (!sop) results.sort((a, b) => b.score - a.score || a.hit.id.localeCompare(b.hit.id));

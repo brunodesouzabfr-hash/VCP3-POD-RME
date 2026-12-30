@@ -43,3 +43,10 @@
   .rmeStartupRing, .rmeStartupLogo, .rmeStartupScan::after, .rmeStartupTrack span { animation: none; }
   .rmeStartupScan { display: none; }
 }
+
+.rmeStartupCredit {display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:9px 15px;border-top:1px solid #6c849d70;color:#e6d6b5;text-align:left}
+.rmeStartupCredit img {width:45px;height:45px;object-fit:contain;flex-shrink:0}
+.rmeStartupCredit small,.rmeStartupCredit strong {display:block;line-height:1.45;}
+.rmeStartupCredit small {font-size:.78rem;color:#d3e1ef}
+.rmeStartupCredit strong {font-size:.95rem;letter-spacing:.1em}
+@media(max-height:580px){.rmeStartupCredit{margin-top:3px;padding:5px 10px}.rmeStartupEmblem{margin-bottom:5px}.rmeStartupTrack{margin-top:5px}}

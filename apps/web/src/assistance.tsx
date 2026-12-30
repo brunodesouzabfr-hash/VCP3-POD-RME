@@ -1,3 +1,5 @@
+import {rankFailures} from "./technical";
+import { EvidenceCard, FailureSources } from "./TechnicalCenter";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -18,6 +20,7 @@ import {
   get,
   localProvider,
   path,
+  isHistorical,
 } from "./model";
 import { MachineThumb, Empty, GroupSelect, Head, Notice, Refs, Section } from "./common";
 import { Loading, useRemote } from "./libraryPages";
@@ -83,15 +86,10 @@ export function Assistant({
     R(null);
     try {
       const term = [q, alarm].filter(Boolean).join(" ");
-      const [r, hits] = await Promise.all([
-        localProvider.retrieve(term, g),
-        guided
-          ? get<Hit[]>(
-              "search?" +
-                new URLSearchParams({ q: term, group: g, kind: "failure" }),
-            )
-          : Promise.resolve([]),
-      ]);
+      const hits:Hit[]=guided?rankFailures(c.failures,g,q,alarm).map(f=>({kind:"failure",id:f.id,title:f.sintoma,group:f.asset_familia,reference:"",archived:false})): [];
+      // An unknown explicit alarm must not be replaced with another code or
+      // loose textual matches. Use the matching failure's cited sources.
+      const r=guided&&alarm.trim()?{evidence:[]}:await localProvider.retrieve(term,g);
       R({
         ev: r.evidence,
         hits: hits.slice(0, 4),
@@ -124,6 +122,7 @@ export function Assistant({
         }
       />
       <Notice />
+      <a className="row" href={path("solutions",g)}>Consulta direta de sintomas e VSOPs <ChevronRight size={16}/></a>
       {guided&&<aside className="notice">Somente consulta. Confirme modelo, revisão, LOTO, EPI, PTW e HRO aplicáveis com a equipe autorizada. Sem evidência válida, interrompa a consulta e escale.</aside>}
       {g&&<a className="contextRow" href={path("equipment",g)}><MachineThumb id={g}/>{display(g)} · Abrir ficha</a>}
       <form className="sheet fieldform" onSubmit={submit} onChange={()=>{R(null);E("")}}>
@@ -207,7 +206,8 @@ export function Assistant({
           <Section title="Relato da consulta" />
           <p className="sheet pad">{result.summary}</p>
           <Section title="Referências encontradas" />
-          <Citations rows={result.ev} />
+          {g ? result.ev.filter(ev=>c.documents.some(d=>d.id===ev.document&&!isHistorical(d)&&d.group===g)).map(ev=><EvidenceCard key={ev.chunk} c={c} family={g} docId={ev.document} chunkId={ev.chunk}/>) : <Citations rows={result.ev} />}
+          {g&&!result.ev.length&&<Empty>{alarm.trim()?"Para código literal, consulte as fontes vinculadas à hipótese abaixo. Sem correspondência, escale.":"Sem evidência para a consulta."}</Empty>}
           {guided && (
             <>
               <Section title="Hipóteses documentais para conferir" />
@@ -330,7 +330,7 @@ export function Lesson({ id }: { id: string }) {
     </>
   );
 }
-export function FailurePage({ id }: { id: string }) {
+export function FailurePage({ c,id }: { c:Catalog;id: string }) {
   const { data: r, error } = useRemote<Failure>("failure/" + id);
   if (!r) return <Loading error={error} />;
   return (
@@ -350,8 +350,8 @@ export function FailurePage({ id }: { id: string }) {
         <p>{r.roteamento}</p>
         <p>Causa e frequência no site pendentes de validação.</p>
       </div>
-      <Section title="Fontes relacionadas" />
-      <Refs refs={r.referencias_locais} />
+      <FailureSources c={c} record={r}/>
+      <div className="actions"><a href={path("solutions",r.asset_familia)}>Buscar outro sintoma</a><a href={path("rounds",r.asset_familia,"incident")}>Registrar ocorrência</a></div>
     </>
   );
 }

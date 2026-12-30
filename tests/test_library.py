@@ -58,6 +58,15 @@ class SearchContract(unittest.TestCase):
         )
         self.assertEqual(self.lib.search("zzzzzz"), [])
 
+    def test_explicit_revocation_and_procedure_anchor(self):
+        data=json.loads(self.path.read_text())
+        data["documents"]["A"]["vigencia"]="revogada"
+        data["documents"]["C"]["chunks"].append(dict(id="C-procedimento-2", section="procedimento", text="Alimentador de papel", lines=[2,3]))
+        self.path.write_text(json.dumps(data))
+        lib=Library(self.path)
+        self.assertEqual(lib.search("VSOP-024","LAB"),[])
+        self.assertEqual(lib.evidence("VSOP-024","TEST")["evidence"][0]["chunk"],"C-procedimento-2")
+        self.assertEqual(lib.search("papel","LAB","document"),[])
     def test_metadata_only_empty(self):
         self.assertEqual(self.lib.search(""), [])
 

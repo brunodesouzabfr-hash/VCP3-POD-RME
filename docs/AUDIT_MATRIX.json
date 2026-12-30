@@ -38,10 +38,10 @@
     "checklist_line": 45,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Transcrição na fonte não implica vigência, variante ou aprovação local. Revogação explícita bloqueia recuperação de soluções.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:45"
   },
   {
@@ -173,10 +173,10 @@
     "checklist_line": 54,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "docs/NEXT_HANDOFF.md e docs/DECISIONS.md registram decisões e próximos passos, mas não há auditoria append-only de alterações de dados.",
-    "action": "Adicionar o log append-only ao backend transacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Matriz e handoff registram esta evolução; histórico corporativo append-only segue pendente.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:54"
   },
   {
@@ -218,10 +218,10 @@
     "checklist_line": 57,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Complemento privado opcional lê hipóteses da planilha sem alterar IDs ou catálogo aprovado; prova de causa e curadoria pendentes.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:57"
   },
   {
@@ -368,10 +368,10 @@
     "checklist_line": 67,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Campos de planta/área/linha/tag/subsistema/componente em rascunho local; não são cadastro mestre validado.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:67"
   },
   {
@@ -398,10 +398,10 @@
     "checklist_line": 69,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Ficha existente preservada; consulta e complemento privado filtrados pelas famílias. Aceites por unidade e manuais OEM seguem pendentes.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:69"
   },
   {
@@ -683,10 +683,10 @@
     "checklist_line": 88,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Busca lexical preservada com prioridade de texto substantivo e âncora de procedimento para código VSOP.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:88"
   },
   {
@@ -697,11 +697,11 @@
     "source": "S2,S3",
     "checklist_line": 89,
     "kind": "technical",
-    "status": "BLOQUEADO",
-    "evidence": "Depende de identidade, conteúdo OEM/corporativo, revisão institucional, dispositivo ou integração indisponível/não autorizada.",
-    "action": "Implementar em fase separada, com dados sintéticos, requisitos de segurança e dependências da linha.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "status": "PARCIAL",
+    "evidence": "Soluções exigem família; filtros excluem histórico, revogados e referências cruzadas de outro equipamento. Variante, firmware, acesso e vigência local ainda pendentes.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:89"
   },
   {
@@ -758,10 +758,10 @@
     "checklist_line": 93,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Consulta direta exibe hipóteses, evidências e encaminhamento do catálogo, com trecho exato sob demanda. Sem modelo generativo ou autorização de intervenção.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:93"
   },
   {
@@ -773,10 +773,10 @@
     "checklist_line": 94,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Código literal desconhecido termina sem substituição; revogados e arquivados excluídos. Ainda falta teste completo de conflitos e revisão pelo site.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:94"
   },
   {
@@ -818,10 +818,10 @@
     "checklist_line": 97,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Abertura de relato de desvio no ativo/família selecionada, inclusive transportadores. Rascunho técnico separado; acesso corporativo e revisão ainda pendentes.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:97"
   },
   {
@@ -833,10 +833,10 @@
     "checklist_line": 98,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Exibe hipótese, transcrição na fonte, vigência/local pendentes e histórico. Validação local exige revisão externa; não há promoção automática.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:98"
   },
   {
@@ -863,10 +863,10 @@
     "checklist_line": 100,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Filtro literal por família na consulta de soluções. Variação e firmware continuam dependentes de validação física.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:100"
   },
   {
@@ -969,9 +969,9 @@
     "kind": "technical",
     "status": "PARCIAL",
     "evidence": "Cálculo de propostas por calendário com âncora e IDs estáveis. Sem persistência de OS, contador ou escala homologada.",
-    "action": "Integrar ao servidor privado com persistência única, aprovação e testes de concorrência.",
-    "route_or_component": "operations/scheduler.py",
-    "test": "tests/test_scheduler.py",
+    "action": "Validar escopo, acesso, recuperação e conflitos com TI em ambiente corporativo autorizado.",
+    "route_or_component": "operations/ e apps/web/src/Shared.tsx",
+    "test": "tests/test_operations.py e tests/team_browser.py",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:107"
   },
   {
@@ -1193,10 +1193,10 @@
     "checklist_line": 122,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Código e base local inspecionados. Há implementação parcial rastreável, mas ao menos um critério da linha não está atendido ou não tem ensaio suficiente.",
-    "action": "Completar os subcritérios e testes da linha; manter o limite entre consulta documental e autorização operacional.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "evidence": "Fila de questões documentais sem gabarito presumido e registro de responsável/fonte. Falta validação oficial.",
+    "action": "Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.",
+    "route_or_component": "apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py",
+    "test": "tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:122"
   },
   {
