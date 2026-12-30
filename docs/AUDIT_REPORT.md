@@ -4,7 +4,7 @@ Matriz da auditoria dos requisitos do código inspecionado. PASS requer prova ex
 
 ## Cobertura
 
-- Requisitos técnicos: 106. Status: {'PARCIAL': 54, 'BLOQUEADO': 14, 'FAIL': 35, 'PASS': 2, 'N/A': 1}.
+- Requisitos técnicos: 106. Status: {'PARCIAL': 55, 'BLOQUEADO': 14, 'FAIL': 34, 'PASS': 2, 'N/A': 1}.
 - Requisitos UX/UI: 70. Status: {'BLOQUEADO': 4, 'PARCIAL': 49, 'FAIL': 15, 'N/A': 2}.
 
 Extensões · 6. {'PARCIAL': 3, 'NÃO VERIFICADO': 3}

@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         p.locator('.rmeStartup').wait_for(state='hidden')
         assert p.locator(".menuToggle,.sidebar").count()==0
         assert p.locator(".topLogo").bounding_box()["height"]>=48
-        assert p.locator(".tabRail a:visible").count()==12
+        assert p.locator(".tabRail a:visible").count()==13
         assert p.locator('.chooser img').count()==8
         assert p.locator('.mobileDock a').all_inner_texts()==['Início','Busca','Escanear','Falha','Salvos']
         for w,h in [(360,640),(390,844),(1440,960)]:

@@ -77,6 +77,12 @@ export interface Component {
   part_number: string | null;
   referencias_locais: SourceRef[];
 }
+export interface MaintenanceCheck {
+  id: string; asset_familia: string; periodicidade: string; tarefa: string;
+  criterio_de_registro: string; papel_proposto: string; tipo: string;
+  referencias_locais: SourceRef[]; frequencia_origem: string; status: string;
+  permitir_execucao: boolean;
+}
 export interface Catalog {
   equipment: Equipment[];
   documents: Doc[];
@@ -84,6 +90,7 @@ export interface Catalog {
   training: Training[];
   failures: Failure[];
   components: Component[];
+  checks?: MaintenanceCheck[];
   offline: boolean;
 }
 export interface Hit {

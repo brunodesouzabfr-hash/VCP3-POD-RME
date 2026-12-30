@@ -1,3 +1,7 @@
+# Atualização · 30/12/2026 — Manutenção e erros simples
+
+[Manutenção e auditoria de erros](docs/MAINTENANCE_AUDIT.md): 75 propostas consultáveis, 9 categorias de serviço, 11 de erro, 17 famílias no diário, contagem por ativo/código ou categoria sem código. Relatos pendentes de revisão; não são OS autorizadas. Preservados registros locais e piloto privado.
+
 # Atualização · 30/12/2026 — Soluções e segurança
 
 [Relatório técnico e matriz de requisitos](docs/TECHNICAL_KNOWLEDGE.md). Busca direta por sintoma/código/VSOP, trechos, filtro de histórico e família, rascunho técnico local e intro Franco Romeu. Reconciliação dos originais e complemento privado; dados novos não incluídos no repositório. Build e regressão Chromium locais executados, sem homologação industrial.

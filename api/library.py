@@ -221,6 +221,7 @@ class Library:
                 for r in data["training"]
             ],
             components=data["components"],
+            checks=data.get("checks", []),
             failures=[
                 {
                     k: r[k]

@@ -599,7 +599,7 @@ export const developmentBacklog = [
     "priority": "P1",
     "title": "Preventivas por grupo",
     "acceptance": "templates por ativo, versão, tarefa, frequência, fonte passo/APM, critério, papel, segurança, evidência, histórico",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:109"
   },

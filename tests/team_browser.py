@@ -48,6 +48,8 @@ with TemporaryDirectory() as folder,socket.socket() as sock:
         assert p.locator("[name=author]").get_attribute("readonly") is not None
         a.set_offline(True)
         p.get_by_text("Novo erro",exact=True).click()
+        p.locator('[name=category]').select_option("Alarme / IHM")
+        p.locator('[name=risk]').select_option("Risco ou dúvida")
         for k,v in dict(asset="QA-01",source="origem QA",code="QA",description="evidência de teste",correction="resultado de teste").items():
             p.locator("form [name="+k+"]").fill(v)
         for k in ("before","after"):
@@ -74,6 +76,8 @@ with TemporaryDirectory() as folder,socket.socket() as sock:
         assert len(db.history(tech,"VAREO",999)["items"])==1
         # Persist another report offline, close the page, rotate its owner's token.
         a.set_offline(True)
+        p.locator('[name=category]').select_option("Outro / não identificado")
+        p.locator('[name=risk]').select_option("Risco ou dúvida")
         for k,v in dict(asset="QA-02",source="origem QA",description="teste de reentrada").items():
             p.locator("form [name="+k+"]").fill(v)
         p.get_by_text("Salvar e sincronizar").click()

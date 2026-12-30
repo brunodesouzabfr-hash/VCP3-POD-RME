@@ -1,11 +1,12 @@
 import {useEffect,useRef,useState} from "react";
 import type {Entry} from "./Shift";
+import {auditTitle} from "./maintenance";
 import {Cloud, RefreshCw, LogOut} from "lucide-react";
 import "./shared.css";
 
 type Session={login:string;uid:string;role:"consulta"|"tecnico";expires:number;key:CryptoKey;token:string};
 type Pending={id:string;iv:Uint8Array;payload:ArrayBuffer};
-type Summary=Omit<Entry,"before"|"after">&{received:number;matches:number|null;before:unknown[];after:unknown[]};
+type Summary=Omit<Entry,"before"|"after">&{received:number;matches:number|null;category_matches?:number|null;before:unknown[];after:unknown[]};
 type Page={items:Summary[];next:number|null};
 export type Journal={login:string;readonly:boolean;enqueue:(item:Entry)=>Promise<void>};
 const privateMode=document.querySelector('meta[name="rme-service"]')?.getAttribute("content")==="private-v1";
@@ -50,9 +51,11 @@ function Item({row,session,onExit}:{row:Summary;session:Session;onExit:()=>void}
   catch(e){if(e instanceof HttpError&&e.status===401)onExit();else setError(true)}
  }
  return <details onToggle={e=>{if(!e.currentTarget.open)show(undefined)}}>
-  <summary>{row.team} · {row.asset} · {row.incident?"Desvio":"Ronda"} {row.code} · {new Date(row.time).toLocaleString("pt-BR")}</summary>
+  <summary>{row.team} · {row.asset} · {auditTitle(row.audit)||(row.incident?"Desvio":"Ronda")} {row.code} · {new Date(row.time).toLocaleString("pt-BR")}</summary>
   <p>{row.author} · {row.source} · Revisão pendente</p>
   <p>Recebido em {new Date(row.received*1000).toLocaleString("pt-BR")}</p>
+  {row.audit&&<p>{row.audit.category} · {row.audit.risk} · {row.audit.outcome}{row.audit.candidate&&" · "+row.audit.candidate}</p>}
+  {row.category_matches!=null&&<b>{row.category_matches} relato(s) nesta categoria sem código (não comprova mesma causa)</b>}
   {row.matches!==null&&<b>{row.matches} relato(s) deste código no ativo</b>}
   {row.answers.map((a,i)=><p key={i}>{a.question} {a.answer}</p>)}
   <p>{row.description}</p>
@@ -149,7 +152,7 @@ function History({machine,session,version,onExit,setLast}:{machine?:string;sessi
  }
  useEffect(()=>{if(machine)void load();return ()=>{counter.current++}},[machine,version]);
  return <section className="teamHistory"><h2>Histórico da equipe</h2>
-  <p>BLUE + RED · Relatos pendentes de revisão. Contagem por máquina, ativo e código.</p>
+  <p>BLUE + RED · Relatos pendentes de revisão. Contagem por máquina, ativo e código ou categoria sem código.</p>
   {error&&<p role="alert">Sem atualização. Dados exibidos podem estar desatualizados.</p>}
   {loading&&<p>Consultando…</p>}
   {page?.items.length===0&&!error&&<p>Sem registros compartilhados neste equipamento.</p>}

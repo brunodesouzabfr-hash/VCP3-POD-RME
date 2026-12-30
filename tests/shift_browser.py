@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     ctx.set_offline(True)
     p.reload()
     p.locator('.rounds select').wait_for()
-    assert p.locator('.rounds select option').count()==8
+    assert p.locator('.rounds select option').count()==18
     image={'name':'sample.png','mimeType':'image/png','buffer':(root/'icon-192.png').read_bytes()}
     for n,asset in enumerate(['QA1','QA1','QA2']):
         if n==0:
@@ -40,6 +40,9 @@ with sync_playwright() as pw:
                 p.locator('input[name=point%d]'%i).nth(2 if i==0 else 0).check()
         elif n==1:
             p.get_by_text('Novo erro',exact=True).click()
+        if n:
+            p.locator('[name=category]').select_option("Alarme / IHM")
+            p.locator('[name=risk]').select_option("Risco ou dúvida")
         for k,v in dict(asset=asset,source="QA",author="test",code="test",correction="teste").items():
             p.locator('[name='+k+']').fill(v)
         assert p.locator('textarea[name=description]').evaluate('e=>e.required')
@@ -48,7 +51,7 @@ with sync_playwright() as pw:
         for k in ['before','after']:
             p.locator('[name='+k+']').set_input_files(image)
         p.get_by_text('Salvar neste aparelho',exact=True).click()
-        p.locator('.rounds details').nth(n).wait_for()
+        p.locator('.rounds section:last-child details').nth(n).wait_for()
     p.reload()
     p.locator('.rounds summary').nth(1).click()
     p.locator('details[open]').get_by_text('2 relato(s)',exact=False).wait_for()

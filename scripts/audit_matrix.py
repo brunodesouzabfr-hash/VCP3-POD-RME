@@ -116,6 +116,18 @@ for row in rows:
         row.update(status='PARCIAL',evidence=technical_review[row['id']],test='tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md',
                    route_or_component='apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py',
                    action='Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.')
+maintenance_review={
+ 'OPS-07':'Catálogo existente de 75 propostas (45 PM e 30 rondas/revisões), filtros por família e tipo, vínculo a fonte e relato pendente por ID. Sem aprovação, critérios homologados ou execução.',
+ 'OPS-06':'Ronda existente e atalhos de manutenção/erro; cobertura por 17 famílias no diário. Faltam rotina e escala homologadas.',
+ 'OPS-10':'Desvio, erro simples ou serviço com risco/dúvida cria relato pendente; não exige foto. Não fecha OS nem substitui escalonamento oficial.',
+ 'OPS-11':'Registro rápido estruturado com categoria, risco relatado, situação, ativo, turno, autor, fonte, fotos opcionais, histórico local ou piloto privado. Falta revisão formal, gestão de OS e aprovação.',
+ 'OPS-18':'Diário preserva registros v1 e conta relatos por ativo/código ou categoria sem código. Não é causa raiz nem indicador de confiabilidade homologado.',
+}
+for row in rows:
+    if row['id'] in maintenance_review:
+        row.update(status='PARCIAL',evidence=maintenance_review[row['id']],test='tests/technical_browser.py; tests/test_operations.py; docs/MAINTENANCE_AUDIT.md',
+                   route_or_component='apps/web/src/MaintenanceCenter.tsx; Shift.tsx; Shared.tsx; operations/store.py',
+                   action='Homologar rotinas, integrar revisão humana e OS; manter relato distinto de intervenção autorizada.')
 assert len({r['id'] for r in rows})==len(rows)
 keys=['id','priority','title','acceptance','status','kind','checklist_ref']
 snapshot=[{k:r[k] for k in keys} for r in rows]
