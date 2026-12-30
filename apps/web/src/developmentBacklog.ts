@@ -68,7 +68,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Auditoria append-only",
     "acceptance": "ator, timestamp, ação, entidade, versões, motivo; auditoria não editável pelo cliente",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:50"
   },
@@ -77,7 +77,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Fluxo de revisão",
     "acceptance": "rascunho → revisão técnica/segurança → aprovado → publicado → substituído/retirado; revogar em cache e busca",
-    "status": "BLOQUEADO",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:51"
   },
@@ -662,7 +662,7 @@ export const developmentBacklog = [
     "priority": "P1",
     "title": "Recebimento de turno",
     "acceptance": "selecionar último publicado anterior/relacionado, não simplesmente outra cor; aceite/leitura, ausência e sobreposição explícitas",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:116"
   },
@@ -671,7 +671,7 @@ export const developmentBacklog = [
     "priority": "P1",
     "title": "Busca histórica",
     "acceptance": "casos por datas/site/turno/equipe/ativo/classe/alarme/causa, filtros, timeline e referências",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:117"
   },
@@ -842,7 +842,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Autenticação, sessão e API",
     "acceptance": "SSO/IAM corporativo apenas autorizado; expiração bloqueia ações, permissões servidor, testes de IDOR e isolamento entre papéis",
-    "status": "BLOQUEADO",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:136"
   },
@@ -851,7 +851,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Banco transacional e armazenamento privado",
     "acceptance": "PostgreSQL ou aprovado; IndexedDB/SQLite protótipo; objetos privados, criptografia/retenção e backup/restore testado",
-    "status": "BLOQUEADO",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:137"
   },
