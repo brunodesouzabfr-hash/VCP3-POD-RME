@@ -4,7 +4,7 @@ Matriz da auditoria dos requisitos do código inspecionado. PASS requer prova ex
 
 ## Cobertura
 
-- Requisitos técnicos: 106. Status: {'PARCIAL': 55, 'BLOQUEADO': 14, 'FAIL': 34, 'PASS': 2, 'N/A': 1}.
+- Requisitos técnicos: 106. Status: {'PARCIAL': 62, 'BLOQUEADO': 14, 'FAIL': 27, 'PASS': 2, 'N/A': 1}.
 - Requisitos UX/UI: 70. Status: {'BLOQUEADO': 4, 'PARCIAL': 49, 'FAIL': 15, 'N/A': 2}.
 
 Extensões · 6. {'PARCIAL': 3, 'NÃO VERIFICADO': 3}
@@ -15,7 +15,7 @@ O arquivo CSV conserva o texto integral do aceite e oferece filtros. JSON preser
 
 - A aplicação é uma PWA de consulta local com busca lexical, fontes, procedimentos, mídias, treinamento, mapa e navegação móvel. Não há fluxo de CMMS nem execução industrial.
 - A consulta local usa JSON. O piloto separado em operations/ oferece diário em SQLite com dois perfis e fila cifrada por usuário. Não há SSO ou trilha imutável.
-- Há escolha de turno e ronda com ocorrências locais ou compartilhadas em piloto privado. Faltam planner, OS, handover e KPIs. Registros candidatos da base não equivalem a operação validada.
+- Há escolha de turno e ronda com ocorrências locais ou compartilhadas em piloto privado. O Mentor acrescenta playbooks de consulta e rascunhos locais de lições, referência e passagem por ativo, com triagem observacional e análise de relatos. Faltam planner, OS, handover publicado/aceito e KPIs operacionais. Registros candidatos não equivalem a operação validada.
 - A Vercel serve o snapshot autorizado. Registros de ronda ficam no navegador. Hospedagem operacional exige aprovação e controle de acesso.
 - O Chromium foi observado em 390×844 e 1440×1000. Não houve testes em aparelho físico, com leitor de tela, luvas, fonte ampliada de 200% ou toda a grade pedida.
 - Hashes e conteúdo documental verificam integridade e busca. Não certificam vigência, variante, aplicabilidade, direitos ou autorização de intervenção.

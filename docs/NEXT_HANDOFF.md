@@ -6,3 +6,5 @@ Consultar FIELD_RELEASE.md e AUDIT_MATRIX.json. São 182 requisitos com 177 aind
 Prioridade próxima: homologar a fila de validação e vincular documentos vigentes a unidades físicas; integrar rascunhos técnicos a armazenamento autenticado e RBAC por recurso, preservando IDs e revisões. Ver TECHNICAL_KNOWLEDGE.md. Não usar o complemento privado em deploy público.
 
 Manutenção: ler MAINTENANCE_AUDIT.md; OPS-06/07/10/11/18 parciais. Homologar rotinas por tag, revisão de relatos e vínculo a OS; não liberar serviço por registro. Validar servidor privado e aparelho físico antes da operação.
+
+Mentor RME: ler MENTOR_RME.md. Implementar armazenamento autenticado e revisão por recurso, handover com aceite e planos por ativo, após autorização e validação. Preservar stores locais e não promover casos/valores ilustrativos do blueprint.
