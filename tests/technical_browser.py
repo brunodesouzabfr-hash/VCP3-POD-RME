@@ -90,6 +90,39 @@ def main():
                 page.goto(url+"/#/rounds/GEBHARDT/incident")
                 page.get_by_role("heading",name="Ronda diária · BLUE").wait_for()
                 assert page.locator(".rounds select").first.input_value()=="GEBHARDT"
+                # Real catalogue, family filter, draft status, source link and service linkage.
+                page.goto(url+"/#/maintenance/VAREO")
+                page.get_by_text("13 de 75 rotinas catalogadas",exact=False).wait_for()
+                page.get_by_label("Tipo de rotina").select_option("PM")
+                page.get_by_label("Buscar rotina ou VSOP").fill("POD-C001")
+                item=page.locator(".maintenanceItem")
+                assert item.count()==1
+                item.get_by_text("Referências e escopo documental").click()
+                assert item.get_by_text("SOP-VCP3-024",exact=False).is_visible()
+                item.get_by_text("Registrar relato vinculado à rotina").click()
+                page.get_by_text("Rotina vinculada: POD-C001",exact=False).wait_for()
+                for name,value in {"asset":"QA-TEST","author":"Autor QA","description":"Teste sem intervenção"}.items():
+                    page.locator(".rounds form [name="+name+"]").fill(value)
+                page.locator("[name=category]").select_option("Inspeção")
+                page.locator("[name=risk]").select_option("Nenhum risco relatado")
+                page.get_by_role("button",name="Salvar neste aparelho").click()
+                page.get_by_text("Registro salvo neste aparelho.",exact=False).wait_for()
+                page.goto(url+"/#/rounds/VAREO/incident")
+                for _ in range(2):
+                    for name,value in {"asset":"QA-TEST","author":"Autor QA","description":"Relato sem código e sem foto"}.items():
+                        page.locator(".rounds form [name="+name+"]").fill(value)
+                    page.locator("[name=category]").select_option("Atolamento / transporte")
+                    page.locator("[name=risk]").select_option("Risco ou dúvida")
+                    page.get_by_role("button",name="Salvar neste aparelho").click()
+                    page.get_by_text("Registro salvo neste aparelho.",exact=False).wait_for()
+                    page.wait_for_function("document.querySelector('[name=asset]').value === ''")
+                page.reload()
+                page.locator(".rounds section:last-child details").filter(has_text="Erro simples").first.locator("summary").click()
+                page.get_by_text("2 relato(s) nesta categoria sem código",exact=False).first.wait_for()
+                assert page.locator(".rounds section:last-child details").filter(has_text="Serviço").count()==1
+                for width in (320,390,1440):
+                    page.set_viewport_size({"width":width,"height":844})
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
                 assert not errors,errors
                 b.close()
         finally:

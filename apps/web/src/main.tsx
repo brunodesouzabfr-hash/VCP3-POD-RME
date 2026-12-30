@@ -1,3 +1,5 @@
+import {MaintenanceCenter} from "./MaintenanceCenter";
+import {Wrench} from "lucide-react";
 import {SolutionCenter} from "./TechnicalCenter";
 import {TechnicalRegister} from "./TechnicalRegister";
 import {Startup} from "./Startup";
@@ -65,6 +67,7 @@ const sections = [
     items: [
       ["home", "Visão geral", House],
       ["rounds", "Ronda diária", ShieldCheck],
+      ["maintenance", "Serviços de manutenção", Wrench],
       ["search", "Pesquisa universal", Search],
       ["favorites", "Salvos e histórico", Bookmark],
       ["backlog", "Pendências do projeto", ListChecks],
@@ -268,7 +271,8 @@ function App() {
     );
   else
     switch (page) {
-      case "rounds": content=team&&!opening?<Rounds team={team} initial={id} initialIncident={anchor==="incident"}/>:null;break;
+      case "rounds": content=team&&!opening?<Rounds team={team} initial={id} initialIncident={anchor==="incident"} initialService={anchor?.startsWith("service")?anchor:undefined} c={c}/>:null;break;
+      case "maintenance": content=<MaintenanceCenter c={c} initial={id}/>;break;
       case "solutions": content=<SolutionCenter c={c} initial={id}/>;break;
       case "technical": content=<TechnicalRegister c={c} initial={id}/>;break;
       case "scan": content=<Scanner c={c}/>; break;
@@ -382,8 +386,8 @@ function App() {
     page==="failure"?c?.failures.find(d=>d.id===id)?.asset_familia:
     page==="component"?c?.components.find(d=>d.id===id)?.asset_familia:
     page==="training"?c?.training.find(d=>d.id===id)?.equipamento:
-    ["equipment","training-group","solutions","technical","diagnosis","alarms"].includes(page)?id:undefined;
-  const tabs:Record<string,string>={home:"Início",equipment:"Máquinas",rounds:"Ronda",procedures:"VSOPs",solutions:"Soluções",diagnosis:"Diagnóstico",technical:"Segurança",gallery:"Galeria",field:"Campo",training:"Cursos",map:"Mapa",alarms:"Alarmes",ask:"Consultar",favorites:"Salvos",search:"Busca",scan:"Escanear",backlog:"Pendências"};
+    ["equipment","training-group","solutions","technical","diagnosis","alarms","maintenance","rounds"].includes(page)?id:undefined;
+  const tabs:Record<string,string>={home:"Início",equipment:"Máquinas",rounds:"Ronda",maintenance:"Manutenção",procedures:"VSOPs",solutions:"Soluções",diagnosis:"Diagnóstico",technical:"Segurança",gallery:"Galeria",field:"Campo",training:"Cursos",map:"Mapa",alarms:"Alarmes",ask:"Consultar",favorites:"Salvos",search:"Busca",scan:"Escanear",backlog:"Pendências"};
   const tabOrder=Object.keys(tabs);
   return (
     <CatalogContext.Provider value={c}>
@@ -418,7 +422,7 @@ function App() {
         </header>
         <div className="tabFrame"><nav className="tabRail" aria-label="Funções">
           {sections.flatMap(s=>[...s.items]).sort((a,b)=>tabOrder.indexOf(a[0])-tabOrder.indexOf(b[0])).map(([k,title,Icon])=>{
-            const scoped=["procedures","gallery","diagnosis","solutions","technical","alarms","ask","training"].includes(k)&&group;
+            const scoped=["procedures","gallery","diagnosis","solutions","technical","alarms","ask","training","maintenance","rounds"].includes(k)&&group;
             return <a key={k} data-dock={["home","search","scan","diagnosis","favorites"].includes(k)||undefined} aria-current={active===k?"page":undefined} title={title}
               href={path(scoped&&k==="training"?"training-group":k,scoped||undefined)}><Icon size={18}/>{tabs[k]}</a>
           })}

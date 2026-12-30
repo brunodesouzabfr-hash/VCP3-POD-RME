@@ -1,8 +1,10 @@
 import {Access,type Journal} from "./Shared";
 import {useEffect,useState,type FormEvent} from "react";
-import {ClipboardCheck,Camera,History,ShieldAlert} from "lucide-react";
+import {ClipboardCheck,Camera,History,ShieldAlert,Wrench} from "lucide-react";
 import {MachineThumb} from "./common";
-import {display,path} from "./model";
+import {display,path,type Catalog} from "./model";
+import {eligibleReferences} from "./technical";
+import {serviceCategories,errorCategories,risks,outcomes,auditTitle,candidateId,type Audit} from "./maintenance";
 import "./shift.css";
 
 export type Team="BLUE"|"RED";
@@ -61,7 +63,7 @@ const points:Record<string,string>={
 export type Entry={
  id:string;team:Team;time:string;machine:string;asset:string;author:string;source:string;
  answers:{question:string;answer:string}[];incident:boolean;code:string;description:string;
- correction:string;before:string[];after:string[];version:1;review:"PENDENTE";
+ correction:string;before:string[];after:string[];version:1;review:"PENDENTE";audit?:Audit;
 };
 async function journal<T>(mode:IDBTransactionMode,action:(store:IDBObjectStore)=>IDBRequest<T>){
  const db=await new Promise<IDBDatabase>((resolve,reject)=>{
@@ -89,32 +91,46 @@ function download(entry:Entry){
  const link=document.createElement("a");link.href=url;link.download="ronda-"+entry.id+".json";link.click();
  setTimeout(()=>URL.revokeObjectURL(url),10000)
 }
-export function Rounds({team,initial,initialIncident=false}:{team:Team;initial?:string;initialIncident?:boolean}){
- return <Access key={team}>{(journal,panel)=><RoundForm team={team} shared={journal} panel={panel} initial={initial} initialIncident={initialIncident}/>}</Access>
+export function Rounds({team,initial,initialIncident=false,initialService,c}:{team:Team;initial?:string;initialIncident?:boolean;initialService?:string;c?:Catalog}){
+ return <Access key={team}>{(journal,panel)=><RoundForm team={team} shared={journal} panel={panel} initial={initial} initialIncident={initialIncident} initialService={initialService} c={c}/>}</Access>
 }
-function RoundForm({team,shared,panel,initial,initialIncident}:{team:Team;shared?:Journal;panel?:(machine:string)=>React.ReactNode;initial?:string;initialIncident:boolean}){
- const [machine,select]=useState(initial&&Object.hasOwn(points,initial)?initial:"VAREO"), [incident,setIncident]=useState(initialIncident);
+function RoundForm({team,shared,panel,initial,initialIncident,initialService,c}:{team:Team;shared?:Journal;panel?:(machine:string)=>React.ReactNode;initial?:string;initialIncident:boolean;initialService?:string;c?:Catalog}){
+ const [machine,select]=useState(initial?Object.hasOwn(points,initial)?initial:"":"VAREO");
+ const [mode,setMode]=useState<"round"|"error"|"service">(initialService?"service":initialIncident?"error":"round");
+ const [candidate,setCandidate]=useState(initialService?.split(":")[1]||"");
+ const routine=c?.checks?.find(x=>x.id===candidate&&x.asset_familia===machine&&candidateId(x.id));
+ const incident=mode==="error", service=mode==="service";
+ const sourceRef=routine&&c?eligibleReferences(c,machine,routine.referencias_locais)[0]:undefined;
+ const routineSource=routine?("Proposta "+routine.id+(sourceRef?" · "+(sourceRef.doc.code||sourceRef.doc.id)+" · Rev. "+(sourceRef.doc.revision||"pendente")+" · "+(sourceRef.doc.date||"data pendente"):"")+" — validação pendente").slice(0,200):"";
+ const structured=incident||service;
  const [rows,setRows]=useState<Entry[]>([]),[answers,setAnswers]=useState<string[]>([]);
  const [detail,describe]=useState("");
  const [busy,saving]=useState(false),[message,notify]=useState("");
  const questions=["Há pendência de segurança, bloqueio ou falta de passagem de turno?",
- "Há proteção ausente, alarme ativo ou anomalia externa?",points[machine]];
+ "Há proteção ausente, alarme ativo ou anomalia externa?",points[machine]||"Há condição externa anormal?"];
  const deviation=answers.some(v=>v==="Sim"||v==="Não sei");
- const problem=incident||deviation;
+ const problem=incident||(!structured&&deviation);
  useEffect(()=>{if(!shared)journal("readonly",s=>s.getAll()).then(setRows).catch(()=>notify("Histórico local indisponível. Use o canal oficial."))},[]);
  async function submit(event:FormEvent<HTMLFormElement>){
   event.preventDefault();
   if(busy||shared?.readonly)return;
   const form=event.currentTarget,data=new FormData(form);
   const read=(k:string)=>String(data.get(k)||"").trim();
-  if(!read("author")||!read("asset")||!read("source")||(problem&&!read("description")))return notify("Preencha os campos obrigatórios sem usar apenas espaços.");
+  if(!machine||!read("author")||!read("asset")||(!structured&&!read("source"))||((problem||service)&&!read("description")))return notify("Preencha os campos obrigatórios sem usar apenas espaços.");
   saving(true);
   try{
    const entry:Entry={id:crypto.randomUUID(),team,time:new Date().toISOString(),machine,
-    asset:read("asset").toUpperCase(),author:read("author"),source:read("source"),
-    answers:incident?[]:questions.map((question,i)=>({question,answer:answers[i]})),
+    asset:read("asset").toUpperCase(),author:read("author"),source:read("source")||(routineSource||"Observação direta — fonte documental não confirmada"),
+    answers:structured?[]:questions.map((question,i)=>({question,answer:answers[i]})),
     incident:problem,code:read("code").toUpperCase(),description:read("description"),
     correction:read("correction"),before:await photos(data,"before"),after:await photos(data,"after"),version:1,review:"PENDENTE"};
+   if(structured){
+    const risk=read("risk"),outcome=read("outcome"),category=read("category");
+    if(!(risks as readonly string[]).includes(risk)||!(outcomes as readonly string[]).includes(outcome)||!((service?serviceCategories:errorCategories) as readonly string[]).includes(category))return notify("Selecione categoria, risco e situação.");
+    if(outcome===outcomes[1]&&!entry.correction)return notify("Descreva a correção relatada.");
+    entry.audit={kind:service?"service":"error",category,risk:risk as Audit["risk"],outcome:outcome as Audit["outcome"],candidate:service&&routine?routine.id:""};
+    if(service)entry.incident=risk===risks[0];
+   }
    if(entry.after.length&&!entry.correction)return notify("Descreva a correção da foto.");
    if(shared)await shared.enqueue(entry);
    else await journal("readwrite",s=>s.add(entry));
@@ -127,32 +143,45 @@ function RoundForm({team,shared,panel,initial,initialIncident}:{team:Team;shared
  return <div className="rounds">
   <section><h1>Ronda diária · {team}</h1>
    <p className="caution"><ShieldAlert/>Somente observação em área segura. Em desvio ou dúvida, não libere a partida. Acione a liderança. Siga o VSOP vigente, LOTO, EPI e permissões locais.</p>
-   <label>Equipamento<select value={machine} disabled={busy} onChange={e=>{select(e.target.value);describe("");setAnswers([]);notify("")}}>
-    {Object.keys(points).map(id=><option key={id} value={id}>{display(id)}</option>)}</select></label>
-   <a href={path("equipment",machine)}><MachineThumb id={machine}/>Consultar ficha · {display(machine)}</a>
-   {!shared?.readonly&&<><div className="teamChoices"><button disabled={busy} aria-pressed={!incident} onClick={()=>{setIncident(false);notify("")}}><ClipboardCheck/>Ronda</button>
-   <button disabled={busy} aria-pressed={incident} onClick={()=>{setIncident(true);notify("")}}><Camera/>Novo erro</button></div>
-   <form key={machine} onSubmit={submit}>
+   <label>Equipamento<select value={machine} disabled={busy} onChange={e=>{select(e.target.value);setCandidate("");describe("");setAnswers([]);notify("")}}>
+    <option value="" disabled>Selecione a máquina</option>{Object.keys(points).map(id=><option key={id} value={id}>{display(id)}</option>)}</select></label>
+   {machine&&<a href={path("equipment",machine)}><MachineThumb id={machine}/>Consultar ficha · {display(machine)}</a>}
+   {!shared?.readonly&&<><div className="teamChoices journalModes">{([["round","Ronda",ClipboardCheck],["error","Novo erro",Camera],["service","Serviço",Wrench]] as const).map(([m,label,Icon])=><button key={m} disabled={busy} aria-pressed={mode===m} onClick={()=>{setMode(m);setCandidate("");describe("");setAnswers([]);notify("")}}><Icon/>{label}</button>)}</div>
+   {structured&&<><h2>{service?"Registrar serviço de manutenção":"Auditoria de erro simples"}</h2>{machine&&<a href={path(service?"maintenance":"solutions",machine)}>{service?"Consultar rotinas e VSOPs":"Consultar sintomas e VSOPs desta máquina"}</a>}</>}
+   {routine&&service&&<p className="notice">Rotina vinculada: {routine.id} · {routine.tarefa}. Proposta, não autorizada para execução.</p>}
+   <form key={machine+mode} onSubmit={submit}>
     <label>Identificação do ativo<input name="asset" required maxLength={80}/></label>
     <label>Responsável<input name="author" required maxLength={90} readOnly={!!shared} defaultValue={shared?.login}/></label>
-    <label>Fonte e revisão ou referência da observação<input name="source" required maxLength={200}/></label>
-    {!incident&&questions.map((q,i)=><fieldset key={q}><legend>{q}</legend>{["Não","Sim","Não sei"].map(v=>
+    {structured&&<fieldset className="auditFields"><legend>Classificação do relato</legend>
+    <label>Categoria<select name="category" required defaultValue=""><option value="" disabled>Selecione a categoria</option>{(service?serviceCategories:errorCategories).map(x=><option key={x}>{x}</option>)}</select></label>
+    <label>Risco ou dúvida de segurança<select name="risk" required defaultValue=""><option value="" disabled>Selecione o relato de risco</option>{risks.map(x=><option key={x}>{x}</option>)}</select></label>
+    <label>Situação relatada<select name="outcome" required defaultValue={outcomes[0]}>{outcomes.map(x=><option key={x}>{x}</option>)}</select></label>
+    <small>Nenhuma opção comprova condição segura ou retorno autorizado.</small>
+    </fieldset>}
+    <label>Fonte e revisão ou referência da observação{structured?" (opcional)":""}<input name="source" required={!structured} maxLength={200}/></label>
+    {!structured&&questions.map((q,i)=><fieldset key={q}><legend>{q}</legend>{["Não","Sim","Não sei"].map(v=>
      <label key={v}><input type="radio" required name={"point"+i} checked={answers[i]===v} onChange={()=>setAnswers(old=>{const a=old.slice();a[i]=v;return a})}/>{v}</label>)}</fieldset>)}
-    {problem&&<><strong role="alert">Desvio em análise · escale pelo canal oficial</strong>
+    {(problem||service)&&<>{problem&&<strong role="alert">Desvio em análise · escale pelo canal oficial</strong>}
      <label>Código exibido, se houver<input name="code" maxLength={100}/></label></>}
-    <label>{problem?"Explique o erro ou a dúvida":"Observações opcionais"}<textarea key={String(problem)} value={detail} onChange={e=>describe(e.target.value)} name="description" maxLength={8000} required={problem}/></label>
+    {incident&&c?.failures?.some(f=>f.asset_familia===machine)&&<details><summary>Sintomas já catalogados (opcional)</summary>
+     <p>Selecione para preencher a descrição observada, não a causa.</p>
+     {c.failures.filter(f=>f.asset_familia===machine).map(f=><div key={f.id}><button type="button" onClick={()=>describe(f.sintoma)} disabled={busy}>{f.sintoma}</button><a href={path("failure",f.id)}>Ver hipótese e fonte</a></div>)}
+    </details>}
+    <label>{service?"Descreva o serviço solicitado ou realizado":problem?"Explique o erro ou a dúvida":"Observações opcionais"}<textarea key={String(problem)} value={detail} onChange={e=>describe(e.target.value)} name="description" maxLength={8000} required={problem||service}/></label>
     <label>Fotos da condição ou erro<input type="file" name="before" multiple accept="image/jpeg,image/png,image/webp"/></label>
-    {problem&&<><label>Correção observada e resultado, se houver<textarea name="correction" maxLength={8000}/></label>
+    {(problem||service)&&<><label>Correção observada e resultado, se houver<textarea name="correction" maxLength={8000}/></label>
      <label>Fotos da correção<input type="file" name="after" multiple accept="image/jpeg,image/png,image/webp"/></label></>}
     <p>Até 3 imagens de 6 MB por campo. Use apenas evidências autorizadas, sem dados pessoais. {shared?"Ao salvar, você compartilha o relato e as fotos com os usuários autorizados. Não limpe o navegador com envios pendentes.":"Dados locais acessíveis neste perfil, sem sincronização. Limpar o navegador pode apagá-los."}</p>
-    <button disabled={busy}>{busy?"Salvando…":shared?"Salvar e sincronizar":"Salvar neste aparelho"}</button>
+    <button disabled={busy||!machine}>{busy?"Salvando…":shared?"Salvar e sincronizar":"Salvar neste aparelho"}</button>
    </form><p role="status">{message}</p></>}
   </section>
-  {panel?panel(machine):<section><h2><History/> Histórico local</h2><p>Por máquina, incluindo os dois turnos. Contagem por ativo e código exatos. Relatos aguardam revisão humana e não são instruções.</p>
+  {panel?(machine?panel(machine):null):<section><h2><History/> Histórico local</h2><p>Por máquina, incluindo os dois turnos. Contagem por ativo e código ou categoria sem código. Relatos aguardam revisão humana e não são instruções.</p>
   {!history.length&&<p>Nenhum registro local desta máquina.</p>}
-  {history.map(r=><details key={r.id}><summary>{r.team} · {r.asset} · {r.incident?"Desvio":"Ronda"} {r.code} · {new Date(r.time).toLocaleString("pt-BR")}</summary>
+  {history.map(r=><details key={r.id}><summary>{r.team} · {r.asset} · {auditTitle(r.audit)||(r.incident?"Desvio":"Ronda")} {r.code} · {new Date(r.time).toLocaleString("pt-BR")}</summary>
     <p>{r.author} · {r.source} · Revisão pendente</p>
-    {r.code&&<b>{history.filter(x=>x.asset===r.asset&&x.code===r.code).length} relato(s) com este código no ativo</b>}
+    {r.audit&&<p>{r.audit.category} · {r.audit.risk} · {r.audit.outcome}{r.audit.candidate&&" · "+r.audit.candidate}</p>}
+    {r.incident&&r.audit?.kind!=="service"&&r.code&&<b>{history.filter(x=>x.incident&&x.audit?.kind!=="service"&&x.asset===r.asset&&x.code===r.code).length} relato(s) com este código no ativo</b>}
+    {r.audit?.kind==="error"&&!r.code&&<b>{history.filter(x=>x.asset===r.asset&&!x.code&&x.audit?.kind==="error"&&x.audit.category===r.audit?.category).length} relato(s) nesta categoria sem código (não comprova mesma causa)</b>}
     {r.answers.map(a=><p key={a.question}>{a.question} {a.answer}</p>)}
     <p>{r.description}</p>{r.before.map((src,i)=><img key={i} src={src} alt="Condição observada"/>)}
     {r.correction&&<p>Correção relatada · {r.correction}</p>}{r.after.map((src,i)=><img key={i} src={src} alt="Após correção"/>)}

@@ -301,6 +301,8 @@ export function EquipmentPage({ c, id }: { c: Catalog; id?: string }) {
       <Notice />
       <div className="actions">
         <a href={path("solutions", id)}>Soluções e VSOPs</a>
+        <a href={path("maintenance", id)}>Manutenção</a>
+        <a href={path("rounds", id,"incident")}>Auditar erro simples</a>
         <a href={path("diagnosis", id)}>Investigar sintoma</a>
         <a href={path("technical", id)}>Segurança e pendências</a>
         <a href={path("alarms", id)}>Consultar alarmes</a>

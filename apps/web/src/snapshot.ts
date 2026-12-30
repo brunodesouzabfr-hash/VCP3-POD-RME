@@ -28,6 +28,7 @@ export async function openFolder(files:File[]){
   const prefix="globalThis.RME_SNAPSHOT = ";
   if(!text.startsWith(prefix)||!text.endsWith(";"))throw Error();
   const data:Snapshot=JSON.parse(text.slice(prefix.length,-1));
+  if(data.catalog.checks!==undefined&&!Array.isArray(data.catalog.checks))throw Error();
   if(data.mode!=="portable"||![data.rows,data.synonyms,data.stop,data.catalog.equipment,data.catalog.documents,
       data.catalog.media,data.catalog.training,data.catalog.components,data.catalog.failures].every(Array.isArray))throw Error();
   const links=new Map<string,File>();

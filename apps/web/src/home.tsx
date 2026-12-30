@@ -7,6 +7,8 @@ import {
   LibraryBig,
   ScanLine,
   Workflow,
+  Wrench,
+  AlertTriangle,
 } from "lucide-react";
 import { type Catalog, path, sample, thumb } from "./model";
 import { DocRow, Find, MachineCard, Section } from "./common";
@@ -43,6 +45,8 @@ export default function Home({ c }: { c: Catalog }) {
             icon: ScanLine,
             color: "sand",
           },
+          {to:"maintenance", title:"Manutenção",sub:"Serviços e rotinas por máquina",icon:Wrench,color:"blue"},
+          {to:"rounds/all/incident",title:"Auditar erro simples",sub:"Registrar desvio, código e evidência",icon:AlertTriangle,color:"sand"},
           {
             to: "map",
             title: "Mapa POD",
@@ -51,7 +55,7 @@ export default function Home({ c }: { c: Catalog }) {
             color: "blue",
           },
         ].map((x) => (
-          <a href={path(x.to)} key={x.to}>
+          <a href={x.to.includes("/")?"#/"+x.to:path(x.to)} key={x.to}>
             <span className={"tileIcon " + x.color}>
               <x.icon size={23} />
             </span>

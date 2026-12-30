@@ -983,10 +983,10 @@
     "checklist_line": 108,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Ronda observacional v1 por máquina. Falta homologação da rotina e cobertura por escala.",
-    "action": "Homologar com RME e segurança, integrar ao backend autenticado.",
-    "route_or_component": "apps/web/src/Shift.tsx",
-    "test": "tests/shift_browser.py",
+    "evidence": "Ronda existente e atalhos de manutenção/erro; cobertura por 17 famílias no diário. Faltam rotina e escala homologadas.",
+    "action": "Homologar rotinas, integrar revisão humana e OS; manter relato distinto de intervenção autorizada.",
+    "route_or_component": "apps/web/src/MaintenanceCenter.tsx; Shift.tsx; Shared.tsx; operations/store.py",
+    "test": "tests/technical_browser.py; tests/test_operations.py; docs/MAINTENANCE_AUDIT.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:108"
   },
   {
@@ -997,11 +997,11 @@
     "source": "S3,S6",
     "checklist_line": 109,
     "kind": "technical",
-    "status": "FAIL",
-    "evidence": "Inspeção do repositório não encontrou o fluxo, serviço, modelo ou teste exigido. Os registros locais não constituem um CMMS homologado.",
-    "action": "Implementar em fase separada, com dados sintéticos, requisitos de segurança e dependências da linha.",
-    "route_or_component": "apps/web/src/, api/, ingestion/",
-    "test": "docs/TEST_REPORT.md; não implica cobertura completa desta linha.",
+    "status": "PARCIAL",
+    "evidence": "Catálogo existente de 75 propostas (45 PM e 30 rondas/revisões), filtros por família e tipo, vínculo a fonte e relato pendente por ID. Sem aprovação, critérios homologados ou execução.",
+    "action": "Homologar rotinas, integrar revisão humana e OS; manter relato distinto de intervenção autorizada.",
+    "route_or_component": "apps/web/src/MaintenanceCenter.tsx; Shift.tsx; Shared.tsx; operations/store.py",
+    "test": "tests/technical_browser.py; tests/test_operations.py; docs/MAINTENANCE_AUDIT.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:109"
   },
   {
@@ -1043,10 +1043,10 @@
     "checklist_line": 112,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Desvio ou dúvida gera ocorrência no próprio registro local. Falta fluxo de escalonamento central.",
-    "action": "Homologar com RME e segurança, integrar ao backend autenticado.",
-    "route_or_component": "apps/web/src/Shift.tsx",
-    "test": "tests/shift_browser.py",
+    "evidence": "Desvio, erro simples ou serviço com risco/dúvida cria relato pendente; não exige foto. Não fecha OS nem substitui escalonamento oficial.",
+    "action": "Homologar rotinas, integrar revisão humana e OS; manter relato distinto de intervenção autorizada.",
+    "route_or_component": "apps/web/src/MaintenanceCenter.tsx; Shift.tsx; Shared.tsx; operations/store.py",
+    "test": "tests/technical_browser.py; tests/test_operations.py; docs/MAINTENANCE_AUDIT.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:112"
   },
   {
@@ -1058,10 +1058,10 @@
     "checklist_line": 113,
     "kind": "technical",
     "status": "PARCIAL",
-    "evidence": "Histórico por máquina compartilhado entre BLUE e RED no piloto. Falta homologar o recebimento e tratamento da ocorrência.",
-    "action": "Validar escopo, acesso, recuperação e conflitos com TI em ambiente corporativo autorizado.",
-    "route_or_component": "operations/ e apps/web/src/Shared.tsx",
-    "test": "tests/test_operations.py e tests/team_browser.py",
+    "evidence": "Registro rápido estruturado com categoria, risco relatado, situação, ativo, turno, autor, fonte, fotos opcionais, histórico local ou piloto privado. Falta revisão formal, gestão de OS e aprovação.",
+    "action": "Homologar rotinas, integrar revisão humana e OS; manter relato distinto de intervenção autorizada.",
+    "route_or_component": "apps/web/src/MaintenanceCenter.tsx; Shift.tsx; Shared.tsx; operations/store.py",
+    "test": "tests/technical_browser.py; tests/test_operations.py; docs/MAINTENANCE_AUDIT.md",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:113"
   },
   {
@@ -2709,10 +2709,10 @@
     "source": "Evolução visual e governança",
     "checklist_ref": "docs/EXTENSIONS.json",
     "checklist_line": null,
-    "route_or_component": "operations/ e apps/web/src/Shared.tsx",
-    "test": "tests/test_operations.py e tests/team_browser.py",
-    "action": "Validar escopo, acesso, recuperação e conflitos com TI em ambiente corporativo autorizado.",
-    "evidence": "Piloto privado sincroniza relatos e fotos e calcula contagem por código e ativo. Faltam fluxo formal de revisão e handover."
+    "route_or_component": "apps/web/src/MaintenanceCenter.tsx; Shift.tsx; Shared.tsx; operations/store.py",
+    "test": "tests/technical_browser.py; tests/test_operations.py; docs/MAINTENANCE_AUDIT.md",
+    "action": "Homologar rotinas, integrar revisão humana e OS; manter relato distinto de intervenção autorizada.",
+    "evidence": "Diário preserva registros v1 e conta relatos por ativo/código ou categoria sem código. Não é causa raiz nem indicador de confiabilidade homologado."
   },
   {
     "id": "GOV-13",

@@ -65,3 +65,27 @@ class TestJournal(unittest.TestCase):
         rest=self.db.history(self.reader,"TITAN",page["next"])
         self.assertEqual([x["matches"] for x in rest["items"]],[26,1])
         self.assertFalse(self.db.history(self.reader,"ESTA",999)["items"])
+
+    def test_simple_errors_and_services(self):
+        error=dict(kind="error",category="Atolamento / transporte",risk="Risco ou dúvida",
+                   outcome="Pendente de investigação",candidate="")
+        service=dict(kind="service",category="Limpeza",risk="Nenhum risco relatado",
+                     outcome="Pendente de investigação",candidate="POD-C011")
+        one=dict(record(),code="",audit=error)
+        self.db.save(self.writer,one)
+        self.db.save(self.writer,dict(record(),code="",audit=error))
+        self.db.save(self.writer,dict(record(),code="",audit=error,asset="QA-2"))
+        self.db.save(self.writer,dict(record(),code="",audit=service,incident=False))
+        page=self.db.history(self.reader,"TITAN",999)["items"]
+        self.assertEqual([r["category_matches"] for r in page],[None,1,2,2])
+        self.assertEqual(self.db.detail(self.reader,one["id"]),one)
+        for patch in (dict(category="inventada"),dict(outcome="liberada"),dict(candidate="POD-C001"),dict(risk=[])):
+            self.rejected(422,self.db.save,self.writer,dict(record(),audit=dict(error,**patch)))
+        self.rejected(422,self.db.save,self.writer,dict(record(),audit=dict(error,outcome="Correção relatada — validação pendente")))
+        self.rejected(422,self.db.save,self.writer,dict(record(),incident=False,audit=error))
+        self.rejected(422,self.db.save,self.writer,dict(record(),incident=False,audit=dict(service,candidate="POD-C001")))
+        self.db.save(self.writer,dict(record(),machine="GEBHARDT",audit=error))
+        self.assertEqual(len(self.db.history(self.reader,"GEBHARDT",999)["items"]),1)
+        self.db.save(self.writer,dict(record(),audit=service,incident=False))
+        self.db.save(self.writer,record())
+        self.assertEqual(self.db.history(self.reader,"TITAN",999)["items"][0]["matches"],1)

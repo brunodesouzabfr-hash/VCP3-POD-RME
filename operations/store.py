@@ -14,8 +14,22 @@ from pathlib import Path
 from uuid import UUID, uuid4
 from PIL import Image
 
-MACHINES = {"VAREO", "TITAN", "INFINITRIM", "KOMFI", "CANON", "SMIPACK", "ROBATECH", "ESTA"}
+MACHINES = {"VAREO", "TITAN", "INFINITRIM", "KOMFI", "CANON", "SMIPACK", "ROBATECH", "ESTA", "NBD", "DESTACKER", "STACKER", "GEBHARDT", "AGUIA", "BUILDING", "HUNKELER", "MOTOR", "MM_PAINEL"}
+SERVICE_CATEGORIES = {"Inspeção","Limpeza","Lubrificação","Ajuste / calibração","Troca de peça","Preventiva","Corretiva","Comissionamento / setup","Outro"}
+ERROR_CATEGORIES = {"Atolamento / transporte","Alarme / IHM","Qualidade do produto","Ruído / vibração","Vazamento","Temperatura / ventilação","Pressão / vácuo","Sensor / detecção","Energia / comunicação","Proteção / segurança","Outro / não identificado"}
+RISKS = ("Risco ou dúvida","Nenhum risco relatado")
+OUTCOMES = ("Pendente de investigação","Correção relatada — validação pendente","Escalonado — revisão pendente")
 ROLES = ("tecnico", "consulta")
+def candidate_family(candidate):
+    # The approved repository catalog is authoritative only for the proposal's identity.
+    # A matching ID is not evidence of current operational authorization.
+    try:
+        path=Path(__file__).resolve().parents[1]/"acervo"/"catalog.json"
+        checks=json.loads(path.read_text(encoding="utf-8")).get("checks",[])
+        return next((c["asset_familia"] for c in checks if c["id"]==candidate),None)
+    except (OSError,ValueError,TypeError,KeyError):
+        return None
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS accounts (
  uid TEXT PRIMARY KEY, login TEXT UNIQUE NOT NULL, role TEXT NOT NULL,
@@ -49,8 +63,8 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 def validate(doc):
-    require(type(doc) is dict and set(doc) == set(
-        "id team time machine asset author source answers incident code description correction before after version review".split()))
+    fields = set("id team time machine asset author source answers incident code description correction before after version review".split())
+    require(type(doc) is dict and set(doc) in (fields,fields|{"audit"}))
     require(type(doc["version"]) is int and doc["version"] == 1 and doc["review"] == "PENDENTE")
     require(type(doc["incident"]) is bool and doc["team"] in ("BLUE", "RED"))
     require(isinstance(doc["machine"],str) and doc["machine"] in MACHINES)
@@ -68,9 +82,20 @@ def validate(doc):
         require(type(answer) is dict and set(answer)=={"question","answer"})
         require(isinstance(answer["question"],str) and 0<len(answer["question"].strip())<=300)
         require(answer["answer"] in ("Sim","Não","Não sei"))
-    require(doc["incident"] == (not answers or any(a["answer"]!="Não" for a in answers)))
-    require(not doc["incident"] or doc["description"].strip())
-    require(doc["incident"] or not (doc["code"] or doc["correction"] or doc["after"]))
+    if "audit" in doc:
+        a=doc["audit"]
+        require(type(a) is dict and set(a)=={"kind","category","risk","outcome","candidate"})
+        require(all(isinstance(v,str) for v in a.values()))
+        require(a["kind"] in ("error","service") and not answers and doc["description"].strip())
+        require(a["category"] in (ERROR_CATEGORIES if a["kind"]=="error" else SERVICE_CATEGORIES))
+        require(a["risk"] in RISKS and a["outcome"] in OUTCOMES)
+        require(a["candidate"]=="" or (a["kind"]=="service" and re.fullmatch(r"POD-C[0-9]{3}",a["candidate"]) and candidate_family(a["candidate"])==doc["machine"]))
+        require(doc["incident"]==(a["kind"]=="error" or a["risk"]==RISKS[0]))
+        require(a["outcome"]!=OUTCOMES[1] or doc["correction"].strip())
+    else:
+        require(doc["incident"] == (not answers or any(a["answer"]!="Não" for a in answers)))
+        require(not doc["incident"] or doc["description"].strip())
+        require(doc["incident"] or not (doc["code"] or doc["correction"] or doc["after"]))
     require(not doc["after"] or doc["correction"].strip())
     images=[]
     meta={**doc,"before":[],"after":[]}
@@ -173,11 +198,17 @@ class Store:
         require(machine in MACHINES and 0<before<=2**63-1)
         with self.connect() as db:
             self.auth(db,token)
-            rows=db.execute("""SELECT seq,document,received,CASE WHEN r.code<>'' THEN
-              (SELECT count(*) FROM reports WHERE machine=r.machine AND asset=r.asset AND code=r.code)
-              END AS matches FROM reports r WHERE machine=? AND seq<? ORDER BY seq DESC LIMIT 26""",
+            rows=db.execute("""SELECT seq,document,received,CASE WHEN r.code<>'' AND COALESCE(json_extract(r.document,'$.audit.kind'),'')!='service' THEN
+              (SELECT count(*) FROM reports WHERE machine=r.machine AND asset=r.asset AND code=r.code
+               AND COALESCE(json_extract(document,'$.audit.kind'),'')!='service')
+              END AS matches,
+              CASE WHEN r.code='' AND json_extract(r.document,'$.audit.kind')='error' THEN
+              (SELECT count(*) FROM reports WHERE machine=r.machine AND asset=r.asset AND code=''
+               AND json_extract(document,'$.audit.kind')='error'
+               AND json_extract(document,'$.audit.category')=json_extract(r.document,'$.audit.category'))
+              END AS category_matches FROM reports r WHERE machine=? AND seq<? ORDER BY seq DESC LIMIT 26""",
               (machine,before)).fetchall()
-            return dict(items=[dict(**json.loads(r["document"]),received=r["received"],matches=r["matches"])
+            return dict(items=[dict(**json.loads(r["document"]),received=r["received"],matches=r["matches"],category_matches=r["category_matches"])
                                for r in rows[:25]],next=rows[24]["seq"] if len(rows)>25 else None)
 
     def detail(self,token,ref):
