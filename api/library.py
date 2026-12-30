@@ -67,6 +67,10 @@ class Library:
             )
 
         for d in self.data["documents"].values():
+            # Preserve source fields; derive an exclusion flag for explicitly
+            # revoked/obsolete versions even if the old archive flag is unset.
+            d["archived"] = bool(d.get("archived") or d.get("revoked") is True or
+                any(norm(d.get(k)) in {"revogada","revogado","obsoleta","obsoleto","revoked","obsolete","arquivada","arquivado"} for k in ("vigencia","status_documental")))
             code = d["code"] or ""
             if not d["chunks"]:
                 add(
@@ -159,7 +163,7 @@ class Library:
                         id=d["id"],
                         title=d["title"],
                         group=d["group"],
-                        reference=d["chunks"][0]["id"],
+                        reference=next((c["id"] for c in d["chunks"] if c["section"]=="procedimento"), d["chunks"][0]["id"] if d["chunks"] else d["id"]),
                         archived=d["archived"],
                     ),
                 )
@@ -184,6 +188,15 @@ class Library:
                 + int(norm(q) in title) * 20
                 + int(words <= (t | b)) * 10
             )
+            # Prefer text that matches the question in a substantive procedure
+            # rather than generic headings and repeated document titles.
+            if rec["kind"] == "document":
+                body_matches = len(words & b)
+                score += body_matches * 4
+                if "-procedimento-" in rec["reference"] and body_matches:
+                    score += 7
+                if "-rodape-" in rec["reference"] or "-cabecalho-" in rec["reference"]:
+                    score -= 6
             key = rec["kind"], rec["id"]
             if key not in found or found[key][0] < score:
                 found[key] = (score, rec)

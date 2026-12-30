@@ -419,7 +419,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Recuperação filtrada",
     "acceptance": "modelo/variante/firmware/vigência/acesso antes de ranking; arquivados históricos separados",
-    "status": "BLOQUEADO",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:89"
   },

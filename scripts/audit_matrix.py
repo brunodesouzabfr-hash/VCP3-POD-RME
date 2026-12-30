@@ -96,6 +96,26 @@ for row in rows:
         row.update(status='PARCIAL',evidence=pilot[row['id']],test='tests/test_operations.py e tests/team_browser.py',
                    route_or_component='operations/ e apps/web/src/Shared.tsx',
                    action='Validar escopo, acesso, recuperação e conflitos com TI em ambiente corporativo autorizado.')
+technical_review={
+'RAG-01':'Busca lexical preservada com prioridade de texto substantivo e âncora de procedimento para código VSOP.',
+'RAG-02':'Soluções exigem família; filtros excluem histórico, revogados e referências cruzadas de outro equipamento. Variante, firmware, acesso e vigência local ainda pendentes.',
+'RAG-06':'Consulta direta exibe hipóteses, evidências e encaminhamento do catálogo, com trecho exato sob demanda. Sem modelo generativo ou autorização de intervenção.',
+'RAG-07':'Código literal desconhecido termina sem substituição; revogados e arquivados excluídos. Ainda falta teste completo de conflitos e revisão pelo site.',
+'DIA-01':'Abertura de relato de desvio no ativo/família selecionada, inclusive transportadores. Rascunho técnico separado; acesso corporativo e revisão ainda pendentes.',
+'DIA-02':'Exibe hipótese, transcrição na fonte, vigência/local pendentes e histórico. Validação local exige revisão externa; não há promoção automática.',
+'DIA-04':'Filtro literal por família na consulta de soluções. Variação e firmware continuam dependentes de validação física.',
+'DAT-03':'Complemento privado opcional lê hipóteses da planilha sem alterar IDs ou catálogo aprovado; prova de causa e curadoria pendentes.',
+'AST-01':'Campos de planta/área/linha/tag/subsistema/componente em rascunho local; não são cadastro mestre validado.',
+'AST-03':'Ficha existente preservada; consulta e complemento privado filtrados pelas famílias. Aceites por unidade e manuais OEM seguem pendentes.',
+'TRN-03':'Fila de questões documentais sem gabarito presumido e registro de responsável/fonte. Falta validação oficial.',
+'GOV-03':'Transcrição na fonte não implica vigência, variante ou aprovação local. Revogação explícita bloqueia recuperação de soluções.',
+'GOV-12':'Matriz e handoff registram esta evolução; histórico corporativo append-only segue pendente.',
+}
+for row in rows:
+    if row['id'] in technical_review:
+        row.update(status='PARCIAL',evidence=technical_review[row['id']],test='tests/technical_browser.py; tests/test_library.py; docs/TECHNICAL_KNOWLEDGE.md',
+                   route_or_component='apps/web/src/TechnicalCenter.tsx; TechnicalRegister.tsx; api/library.py',
+                   action='Validar escopo restante e aprovação institucional; preservar evidências e não promover rascunho a procedimento.')
 assert len({r['id'] for r in rows})==len(rows)
 keys=['id','priority','title','acceptance','status','kind','checklist_ref']
 snapshot=[{k:r[k] for k in keys} for r in rows]

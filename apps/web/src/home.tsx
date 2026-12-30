@@ -37,9 +37,9 @@ export default function Home({ c }: { c: Catalog }) {
             color: "mint",
           },
           {
-            to: "diagnosis",
-            title: "Diagnóstico",
-            sub: "Consulta guiada por sintomas",
+            to: "solutions",
+            title: "Soluções e VSOPs",
+            sub: "Pesquisa direta por sintomas e códigos",
             icon: ScanLine,
             color: "sand",
           },
