@@ -14,7 +14,7 @@ export function EvidenceCard({c,family,docId,chunkId}:{c:Catalog;family:string;d
    return()=>{alive=false};
  },[opened,docId,family,meta]);
  if(!meta||isHistorical(meta)||meta.group!==family)return null;
- const ch=doc&&matchedEvidence(doc,chunkId,family);
+ const ch=doc&&doc.id===meta.id&&doc.sha256===meta.sha256&&matchedEvidence(doc,chunkId,family);
  const state=documentStatus(meta);
  return <article className="technicalSource">
    <small className="technicalState">Referência temática · {state.applicability}</small>

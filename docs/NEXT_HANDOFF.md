@@ -1,3 +1,6 @@
+# Próxima sessão — Guia RME e resolução 68
+Consultar GUIA_RME.md e RESOLUCAO_68.md/json; iniciar pela validação de unidade física, fonte vigente e revisão local, isolamento do diário por recurso e homologação dos fluxos PM/OS. Testar guia em Android autorizado e com técnicos em situação segura. Manter rotas antigas, dados e fontes; não publicar acervo privado.
+
 # Próxima sessão — curadoria compartilhada
 Ler MENTOR_SHARED.md. Novo Mentor privado por conta, família e tag, revisão independente, handover recebível e previsão PM por proposta. Validar infraestrutura autorizada, política de identidade, retenção e segurança antes de conceder escopos reais. A autorização do diário legado NÃO foi migrada. Próximos: isolamento do diário legado com migração aprovada e compatível; fila cifrada Mentor sem cache de conteúdo; adendos/versionamento; integração de períodos reais, filtros históricos e propostas PM com critérios homologados. Não enviar anexos privados ou liberar operação.
 

@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from "react";
-import {type Catalog,path} from "./model";
+import {type Catalog,type Equipment,display,path} from "./model";
 
 type Detector = new (options:{formats:string[]}) => {
   detect(video:HTMLVideoElement):Promise<{rawValue:string}[]>
@@ -9,15 +9,17 @@ export function Scanner({c}:{c:Catalog}){
   const [active,setActive]=useState(false);
   const [id,setId]=useState("");
   const [message,setMessage]=useState("");
+  const [selected,select]=useState<Equipment>();
+  const [manual,choose]=useState("");
   function resolve(raw:string){
     const key=raw.trim().toUpperCase();
     const matches=c.equipment.filter(e=>[e.id,e.asset_tag].some(v=>v?.trim().toUpperCase()===key));
-    setActive(false);
+    setActive(false);select(undefined);
     if(!key || /[/:]/.test(key) || matches.length!==1){
       setMessage("Identificação ausente ou ambígua. Confira o código no cadastro.");
       return;
     }
-    location.hash=path("equipment",matches[0].id);
+    select(matches[0]);setMessage("");
   }
   useEffect(()=>{
     if(!active)return;
@@ -52,9 +54,10 @@ export function Scanner({c}:{c:Catalog}){
     <form className="sheet fieldform" onSubmit={e=>{e.preventDefault();resolve(id)}}>
       {active&&<video muted playsInline ref={video} style={{width:"100%"}}/>}
       <button type="button" onClick={()=>{setMessage("");setActive(!active)}}>{active?"Encerrar câmera":"Ler QR com a câmera"}</button>
-      <label>Código do ativo ou família<input value={id} onChange={e=>setId(e.target.value)} required/></label>
-      <button className="primary">Abrir ficha</button>
+      <label>Código do ativo ou família<input value={id} onChange={e=>{setId(e.target.value);select(undefined);choose("")}} required/></label>
+      <button className="primary">Localizar cadastro</button>
       <p role="status">{message}</p>
-      <a href={path("equipment")}>Consultar cadastro</a>
-    </form></>
+    </form>
+    <section className="guidePanel"><h2>Ou escolha a família</h2><label>Equipamento<select aria-label="Equipamento" value={manual} onChange={e=>{choose(e.target.value);select(c.equipment.find(x=>x.id===e.target.value));setActive(false);setMessage("")}}><option value="">Selecionar</option>{c.equipment.map(x=><option key={x.id} value={x.id}>{display(x.id)}</option>)}</select></label></section>
+    {selected&&<section className="guidePanel"><h2>Confira: {display(selected.id)}</h2><p>{selected.modelo} · {selected.asset_tag||"Tag da unidade pendente"}. O cadastro não comprova a identidade física; confirme modelo e tag na máquina em condição segura.</p><a className="primary" href={path("guide",selected.id)}>Iniciar guia desta família</a><a className="secondary" href={path("equipment",selected.id)}>Consultar ficha</a></section>}</>
 }

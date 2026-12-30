@@ -75,3 +75,7 @@ O mesmo frontend pode abrir por HTML local com snapshot privado ou como PWA de d
 ## Backlog permanente — branch feature/rme-tech-intro
 Snapshot de 176 requisitos históricos + 6 extensões VIS-08..11, OPS-18 e GOV-13 em apps/web/src/developmentBacklog.ts. Rota #/backlog com pesquisa, filtro e aceite, acessível no menu e home. AGENTS.md exige revisão e avanço elegível a cada sessão. Nenhum status histórico foi promovido a PASS. Build, testes de interface e reconciliação da matriz canônica com extensões ainda pendentes; não houve merge/deploy. Próxima ação: validar build e rota, integrar extensões na matriz JSON/CSV sem duplicar IDs, auditar cobertura visual por família e implementar ficha contextual com dados autorizados. Não incluir mídia interna em Git ou bundle.
 
+
+
+## Guia por ação — 30/12/2026
+Nova experiência por objetivo, quatro destinos e escolhas por toque; ronda, falha, rotina, estudo e passagem com jornada progressiva e registros compatíveis com stores existentes. Consultar docs/GUIA_RME.md e docs/RESOLUCAO_68.md. TRN-05 comprovado em teste de navegador; outros critérios técnicos não são promovidos sem sua evidência integral.

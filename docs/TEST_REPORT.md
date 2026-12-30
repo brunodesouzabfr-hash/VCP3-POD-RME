@@ -41,3 +41,8 @@ Na primeira execução, `wait_for_function` causou bloqueio por CSP ao avaliar J
 - Acervo privado: 126/126 hashes DOCX, 1542/1542 trechos, 1706/1706 hashes de ocorrência e 1146/1146 hashes únicos visual reconciliados. PDF 112 páginas; sem homologação de variante.
 - Ensaio visual automatizado: tests/startup_browser.py passou com Chromium alternativo temporário (o Chromium do sistema estava incompleto), nos seis viewports 320/375/390/768/1024/1440, decodificação da logo, dispensa, movimento reduzido, erro e timeout da API. Screenshot de 390 px revisado visualmente.
 - Empacotador portátil inclui o PNG. ZIP multimídia 02 recuperado e validado (32/32 hashes de foto, 67 fontes, 31 trilhas, 143 registros RAG). Sem teste em Windows/Android físico nem leitor de tela.
+
+
+## Evidências de teste — jornada guiada
+Ver GUIA_RME.md para comandos, resultados, cobertura e limitações desta onda. Base: main 0ff07bccaf8c01eca2fedc359030ea831d0b0774.
+Não houve intervenção industrial ou validação local de procedimentos/equipamentos. Dados usados em registros do teste foram sintéticos; não publicados. Testes históricos de outros módulos constam nas respectivas documentações.

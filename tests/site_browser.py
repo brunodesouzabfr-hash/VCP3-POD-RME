@@ -26,20 +26,21 @@ with sync_playwright() as pw:
         p.locator('.rmeStartup').wait_for(state='hidden')
         assert p.locator(".menuToggle,.sidebar").count()==0
         assert p.locator(".topLogo").bounding_box()["height"]>=48
-        assert p.locator(".tabRail a:visible").count()==14
+        assert p.locator(".guideNav a:visible").count()==4
+        p.goto(source + ("#/library" if source.startswith("file:") else "/#/library"))
         assert p.locator('.chooser img').count()==8
-        assert p.locator('.mobileDock a').all_inner_texts()==['Início','Busca','Escanear','Falha','Salvos']
+        assert p.locator('.guideNav a').all_inner_texts()==['Início','Busca','Escanear','Mais']
         for w,h in [(360,640),(390,844),(1440,960)]:
             p.set_viewport_size(dict(width=w,height=h))
             p.wait_for_timeout(350)
             print(w,p.evaluate("document.documentElement.scrollWidth"))
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
             if w<650:
-                assert p.evaluate("document.querySelector('.quick').getBoundingClientRect().bottom<=document.querySelector('.mobileDock').getBoundingClientRect().top")
+                assert p.evaluate("document.querySelector('.quick').getBoundingClientRect().bottom<=document.querySelector('.guideNav').getBoundingClientRect().top")
         p.wait_for_function("[...document.querySelectorAll('.chooser img')].every(i=>i.naturalWidth)")
         p.locator('.chooser a').first.click()
         p.locator('.spec img').wait_for()
-        p.locator('.tabRail a[href="#/field"]').click()
+        p.goto(source + ('#/field' if source.startswith('file:') else '/#/field'))
         p.locator(".fieldGrid nav button").nth(20).wait_for()
         assert p.locator('.fieldGrid nav button').count()==21
         p.locator('.pan button').last.click()
@@ -47,10 +48,10 @@ with sync_playwright() as pw:
         for i in [19,20]:
             p.locator('.fieldGrid nav button').nth(i).click()
             p.wait_for_function("document.querySelector('video')?.duration>0")
-        p.locator('.tabRail a[href="#/backlog"]').click()
+        p.goto(source + ('#/backlog' if source.startswith('file:') else '/#/backlog'))
         p.locator('main input').first.fill('VIS-08')
-        assert p.locator('main details').count()==1
-        p.locator('.tabRail a[href="#/home"]').click()
+        assert p.locator('main .sheet > details').count()==1
+        p.goto(source + ('#/library' if source.startswith('file:') else '/#/library'))
         p.locator('.find input').fill('VSOP-024')
         p.locator('.find button').click()
         p.locator('main a.row').first.click()
@@ -59,7 +60,7 @@ with sync_playwright() as pw:
             p.wait_for_function("!!navigator.serviceWorker.controller")
             p.wait_for_function("[...document.querySelectorAll('main img')].some(i=>i.naturalWidth)")
             p.context.set_offline(True)
-            p.goto(url+'/#/home')
+            p.goto(url+'/#/library')
             p.reload(wait_until="domcontentloaded")
             p.locator('.rmeStartup').wait_for(state='hidden')
             p.wait_for_function("document.querySelectorAll('.chooser img').length===8 && [...document.querySelectorAll('.chooser img')].every(i=>i.naturalWidth>0)")

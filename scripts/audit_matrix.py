@@ -167,8 +167,42 @@ for row in rows:
         row.update(status='PARCIAL',evidence=shared_review[row['id']],test='tests/test_mentor.py; tests/mentor_shared_browser.py; docs/MENTOR_SHARED.md',
                    route_or_component='operations/mentor.py; operations/server.py; apps/web/src/MentorWorkspace.tsx',
                    action='Homologar identidade, autorização local e retenção; integrar fluxo corporativo somente após aprovação. Preservar estado de curadoria separado de autorização operacional.')
+# The 68 original technical partials retain the exact ID and concrete closure action.
+resolution=json.loads((out/'RESOLUCAO_68.json').read_text())
+assert len(resolution)==68 and set(resolution)<=set(r['id'] for r in rows)
+guide_evidence={
+ 'AST-02':'Scanner com confirmação de família/tag, rejeição de desconhecido e seleção manual; câmera física pendente.',
+ 'GOV-06':'Guia pergunta risco antes da consulta de falha e separa observação, hipótese, revisão e autorização. Homologação local pendente.',
+ 'RAG-02':'Filtro por família e histórico; trecho carregado confere ID/hash com metadados. Variante, firmware e autorização ainda não completos.',
+ 'RAG-06':'Guia apresenta hipótese e uma referência por vez, com origem, revisão e lacuna; não gera procedimento.',
+ 'RAG-07':'Risco/desconhecido levam a registro/escalada; hipótese não vira instrução; fonte histórica ou incompatível não entra nos trechos.',
+ 'DIA-01':'Relato guiado por categoria, risco, situação, tag, autoria, descrição, código opcional e evidência; campos restantes pendentes.',
+ 'DIA-03':'Jornada de falha por família, risco, sintoma, hipótese, VSOP e registro sem liberar operação; árvores aprovadas pendentes.',
+ 'DIA-04':'Literal de alarme preserva pontuação e espaços internos; códigos de interface selecionados explicitamente.',
+ 'OPS-04':'Início com cinco objetivos e quatro destinos. Informações reais de turno e OS ainda dependem de integração.',
+ 'OPS-06':'Ronda com uma pergunta por etapa e desvio destacado; checklist oficial pendente.',
+ 'OPS-07':'Consulta de rotina candidata com fonte, periodicidade rotulada e registro de serviço; plano oficial pendente.',
+ 'OPS-09':'Exige escolha por pergunta; desvio/dúvida não demanda foto nem nova inspeção. N/A e critérios específicos pendentes.',
+ 'OPS-10':'Respostas e incidente persistidos no mesmo Entry; OS e deduplicação entre incidentes pendentes.',
+ 'OPS-11':'Guia salva Entry no diário existente ou fila cifrada no piloto privado, com autoria e revisão pendente.',
+ 'OPS-13':'Rascunho guiado local com status, período informado e autoria; caminho privado para curadoria existente; publicação oficial pendente.',
+ 'TRN-02':'Trilhas em quatro etapas e fontes recolhidas; conteúdo por ativo ainda depende de homologação.',
+ 'TRN-04':'Quiz com feedback depois de três etapas; progressão persistente e perguntas específicas pendentes.',
+ 'TEC-01':'Quatro destinos responsivos e rotas antigas preservadas; instalação física pendente.',
+ 'TEC-16':'Guia com uma decisão por etapa, alvos amplos, design responsivo; validação com técnicos e luvas pendente.',
+}
+for row in rows:
+    if row['id'] in resolution:
+        r=resolution[row['id']]
+        row['action']=r['action']+' Papel proposto: '+r['owner']+'. Aceite: '+r['proof']
+    if row['id'] in guide_evidence:
+        row['evidence']+=' | Onda guia: '+guide_evidence[row['id']]
+        row['test']+='; tests/guided_browser.py; docs/GUIA_RME.md'
+        row['route_or_component']+='; apps/web/src/Guide.tsx; GuideRecord.tsx'
+    if row['id']=='TRN-05':
+        row.update(status='PASS',evidence='Lesson exibe limite de formação e perfil técnico habilitado em todas as etapas; teste browser verifica respostas correta/incorreta sem habilitação ou liberação.',test='tests/guided_browser.py',route_or_component='apps/web/src/assistance.tsx',action='Preservar o limite; repetir teste ao modificar treinamento. Não comprova habilitação real.')
 assert len({r['id'] for r in rows})==len(rows)
-keys=['id','priority','title','acceptance','status','kind','checklist_ref']
+keys=['id','priority','title','acceptance','status','kind','checklist_ref','action']
 snapshot=[{k:r[k] for k in keys} for r in rows]
 (ROOT/'apps/web/src/developmentBacklog.ts').write_text('// Gerado por scripts/audit_matrix.py\nexport const developmentBacklog = '+json.dumps(snapshot,ensure_ascii=False,indent=2)+';\n',encoding='utf-8')
 
@@ -177,6 +211,6 @@ with (out/'AUDIT_MATRIX.csv').open('w',encoding='utf-8-sig',newline='') as f:
     fields=['id','kind','priority','status','title','acceptance','source','checklist_ref','checklist_line','route_or_component','test','evidence','action']
     w=csv.DictWriter(f,fieldnames=fields,lineterminator="\n");w.writeheader();w.writerows({k:r[k] for k in fields} for r in rows)
 counts={k:dict(Counter(r['status'] for r in rows if r['kind']==k)) for k in ('technical','ux','extension')}
-lines=['# Auditoria VCP3 POD-RME','', 'Matriz da auditoria dos requisitos do código inspecionado. PASS requer prova executada. As limitações e resultados de cada teste aparecem em TEST_REPORT.md. Os checklists originais estão versionados em docs/checklists/.','', '## Cobertura','',f"- Requisitos técnicos: 106. Status: {counts['technical']}.",f"- Requisitos UX/UI: 70. Status: {counts['ux']}.",'',f"Extensões · {len(extra)}. {counts['extension']}",'','O arquivo CSV conserva o texto integral do aceite e oferece filtros. JSON preserva os campos estruturados.','', '## Achados','','- A aplicação é uma PWA de consulta local com busca lexical, fontes, procedimentos, mídias, treinamento, mapa e navegação móvel. Não há fluxo de CMMS nem execução industrial.', '- A consulta local usa JSON. O piloto separado em operations/ oferece diário em SQLite com dois perfis e fila cifrada por usuário. O Mentor privado acrescenta concessões por família/tag e eventos auditados, sem SSO institucional ou garantia contra administrador do banco.', '- Há escolha de turno e ronda com ocorrências locais ou compartilhadas em piloto privado. O Mentor acrescenta playbooks de consulta e rascunhos locais de lições, referência e passagem por ativo, com triagem observacional e análise de relatos. O Mentor privado acrescenta propostas PM, revisão independente e recebimento por escopo. Faltam planos oficiais, OS, escalas, aprovação corporativa e KPIs operacionais. Registros candidatos não equivalem a operação validada.', '- A Vercel serve o snapshot autorizado. Registros de ronda ficam no navegador. Hospedagem operacional exige aprovação e controle de acesso.', '- O Chromium foi observado em 390×844 e 1440×1000. Não houve testes em aparelho físico, com leitor de tela, luvas, fonte ampliada de 200% ou toda a grade pedida.', '- Hashes e conteúdo documental verificam integridade e busca. Não certificam vigência, variante, aplicabilidade, direitos ou autorização de intervenção.','', '## Artefatos','','- AUDIT_MATRIX.csv e AUDIT_MATRIX.json: 176 requisitos originais e extensões.', '- TEST_REPORT.md: comandos e resultados executados.', '- BEFORE_AFTER.md, DECISIONS.md, DATA_GAPS.json e NEXT_HANDOFF.md: alterações, decisões, lacunas e próxima execução.', '- DOCUMENT_REGISTRY.json, MEDIA_MANIFEST.json e private/: material restrito que não deve entrar em repositório ou bundle público.','']
+lines=['# Auditoria VCP3 POD-RME','', 'Matriz da auditoria dos requisitos do código inspecionado. PASS requer prova executada. As limitações e resultados de cada teste aparecem em TEST_REPORT.md. Os checklists originais estão versionados em docs/checklists/.','', '## Cobertura','',f"- Requisitos técnicos: 106. Status: {counts['technical']}.",f"- Requisitos UX/UI: 70. Status: {counts['ux']}.",'',f"Extensões · {len(extra)}. {counts['extension']}",'','O arquivo CSV conserva o texto integral do aceite e oferece filtros. JSON preserva os campos estruturados.','', '## Achados','','- A aplicação é uma PWA de consulta local com busca lexical, fontes, procedimentos, mídias, treinamento, mapa e navegação móvel. Guia por objetivo, quatro destinos, ronda e relatos sequenciais, sem execução industrial ou CMMS oficial. Ver GUIA_RME.md e RESOLUCAO_68.md.', '- A consulta local usa JSON. O piloto separado em operations/ oferece diário em SQLite com dois perfis e fila cifrada por usuário. O Mentor privado acrescenta concessões por família/tag e eventos auditados, sem SSO institucional ou garantia contra administrador do banco.', '- Há escolha de turno e ronda com ocorrências locais ou compartilhadas em piloto privado. O Mentor acrescenta playbooks de consulta e rascunhos locais de lições, referência e passagem por ativo, com triagem observacional e análise de relatos. O Mentor privado acrescenta propostas PM, revisão independente e recebimento por escopo. Faltam planos oficiais, OS, escalas, aprovação corporativa e KPIs operacionais. Registros candidatos não equivalem a operação validada.', '- A Vercel serve o snapshot autorizado. Registros de ronda ficam no navegador. Hospedagem operacional exige aprovação e controle de acesso.', '- O Chromium foi observado em 320×640, 360×640, 390×844 e 1440×960 no guia. Não houve testes em aparelho físico, com leitor de tela, luvas, fonte ampliada de 200% ou toda a grade pedida.', '- Hashes e conteúdo documental verificam integridade e busca. Não certificam vigência, variante, aplicabilidade, direitos ou autorização de intervenção.','', '## Artefatos','','- AUDIT_MATRIX.csv e AUDIT_MATRIX.json: 176 requisitos originais e extensões.', '- TEST_REPORT.md: comandos e resultados executados.', '- BEFORE_AFTER.md, DECISIONS.md, DATA_GAPS.json e NEXT_HANDOFF.md: alterações, decisões, lacunas e próxima execução.', '- DOCUMENT_REGISTRY.json, MEDIA_MANIFEST.json e private/: material restrito que não deve entrar em repositório ou bundle público.','']
 (out/'AUDIT_REPORT.md').write_text('\n'.join(lines),encoding='utf-8')
 print(counts)

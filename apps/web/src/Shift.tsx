@@ -60,12 +60,13 @@ const points:Record<string,string>={
  MOTOR:"Há condição externa anormal?",
  MM_PAINEL:"Há alerta ou condição externa anormal?"
 };
+export const roundQuestions=(machine:string)=>["Há pendência de segurança, bloqueio ou falta de passagem de turno?", "Há proteção ausente, alarme ativo ou anomalia externa?", points[machine]||"Há condição externa anormal?"];
 export type Entry={
  id:string;team:Team;time:string;machine:string;asset:string;author:string;source:string;
  answers:{question:string;answer:string}[];incident:boolean;code:string;description:string;
  correction:string;before:string[];after:string[];version:1;review:"PENDENTE";audit?:Audit;
 };
-async function journal<T>(mode:IDBTransactionMode,action:(store:IDBObjectStore)=>IDBRequest<T>){
+export async function journal<T>(mode:IDBTransactionMode,action:(store:IDBObjectStore)=>IDBRequest<T>){
  const db=await new Promise<IDBDatabase>((resolve,reject)=>{
    const req=indexedDB.open("vcp3-local-shift",1);
    req.onupgradeneeded=()=>req.result.createObjectStore("entries",{keyPath:"id"});
@@ -78,7 +79,7 @@ async function journal<T>(mode:IDBTransactionMode,action:(store:IDBObjectStore)=
    tx.onabort=()=>reject(tx.error);
  })}finally{db.close()}
 }
-async function photos(data:FormData,key:string){
+export async function photos(data:FormData,key:string){
  const files=data.getAll(key).filter((f):f is File=>f instanceof File && f.size>0);
  if(files.length>3 || files.some(f=>f.size>6000000||!/^image\/(png|jpeg|webp)$/i.test(f.type)))throw Error("photos");
  return Promise.all(files.map(f=>new Promise<string>((resolve,reject)=>{
@@ -106,8 +107,7 @@ function RoundForm({team,shared,panel,initial,initialIncident,initialService,c}:
  const [rows,setRows]=useState<Entry[]>([]),[answers,setAnswers]=useState<string[]>([]);
  const [detail,describe]=useState("");
  const [busy,saving]=useState(false),[message,notify]=useState("");
- const questions=["Há pendência de segurança, bloqueio ou falta de passagem de turno?",
- "Há proteção ausente, alarme ativo ou anomalia externa?",points[machine]||"Há condição externa anormal?"];
+ const questions=roundQuestions(machine);
  const deviation=answers.some(v=>v==="Sim"||v==="Não sei");
  const problem=incident||(!structured&&deviation);
  useEffect(()=>{if(!shared)journal("readonly",s=>s.getAll()).then(setRows).catch(()=>notify("Histórico local indisponível. Use o canal oficial."))},[]);
