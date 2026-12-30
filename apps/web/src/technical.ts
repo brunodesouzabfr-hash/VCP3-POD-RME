@@ -21,7 +21,7 @@ const synonyms = [
   ["temperatura","termico","aquecimento","quente","superaquecimento"],
   ["sensor","sensores","fotocelula"],["rolete","roletes","rolo","rolos"],
 ];
-const literal=(s:string)=>tokens(s).join("");
+const literal=(s:string)=>s.trim().toUpperCase();
 export function rankFailures(rows:Failure[], family:string, query:string, alarm:string) {
   if(!family) return [];
   const words=[...new Set(tokens(query).filter(w=>!stop.has(w)))];

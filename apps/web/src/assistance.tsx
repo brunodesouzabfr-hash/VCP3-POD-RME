@@ -281,54 +281,21 @@ export function TrainingList({
 }
 export function Lesson({ id }: { id: string }) {
   const { data: t, error } = useRemote<Training>("training/" + id);
-  const [answer, A] = useState("");
+  const [answer, A] = useState(""),[step,S]=useState(0);
   if (!t) return <Loading error={error} />;
-  return (
-    <>
-      <div className="eyebrow">TREINAMENTO / {display(t.equipamento)}</div>
-      <Head title={t.titulo} sub={"02_TRILHAS_DIDATICAS.jsonl · " + t.id} />
-      <div className="sheet pad prose">
-        <h2>Fundamento técnico</h2>
-        <p>{t.aprendizado}</p>
-        <h2>Observação segura</h2>
-        <p>{t.observacao_segura}</p>
-        <h2>Quando escalar</h2>
-        <p>{t.escalonamento}</p>
-      </div>
-      <Section title="Documentos de referência" />
-      <Refs refs={t.documentos_locais} />
-      <Section title="Referências complementares" />
-      <div className="refs">
-        {t.fontes.map((s) => (
-          <a href={path("source", s)} key={s}>
-            {s} <ChevronRight size={14} />
-          </a>
-        ))}
-      </div>
-      <Section title="Verifique seu aprendizado" />
-      <div className="sheet pad">
-        <p>
-          O que determina se a atividade estudada pode ser realizada no
-          equipamento?
-        </p>
-        {[
-          "A conclusão da trilha",
-          "O procedimento vigente, o modelo aplicável e a autorização local",
-        ].map((a) => (
-          <button className="quiz" onClick={() => A(a)} key={a}>
-            {a}
-          </button>
-        ))}
-        {answer && (
-          <p role="status">
-            {answer.startsWith("O procedimento")
-              ? "Correto. O estudo serve para preparar a consulta."
-              : "Revise os critérios de segurança. A trilha registra aprendizado, sem conceder autorização."}
-          </p>
-        )}
-      </div>
-    </>
-  );
+  const stages=[["Fundamento técnico",t.aprendizado],["Observação segura",t.observacao_segura],["Quando escalar",t.escalonamento]];
+  return <div className="guide"><Head title={t.titulo} sub={display(t.equipamento)+" · "+t.id}/>
+    <section className="guidePanel">
+     <header className="guideProgress"><span>Estudo · etapa {step+1} de 4</span><progress max={4} value={step+1}/></header>
+     <p className="notice">Estudo não habilita nem autoriza intervenção. Atividade técnica exige perfil de técnico RME habilitado para a tarefa, autorização local, procedimento vigente e requisitos de segurança aplicáveis.</p>
+     {step<3?<><h2>{stages[step][0]}</h2><p>{stages[step][1]}</p><button className="primary" onClick={()=>S(step+1)}>Continuar</button></>:<>
+       <h2>Verifique seu aprendizado</h2><p>O que determina se a atividade estudada pode ser realizada no equipamento?</p>
+       <div className="guideChoices">{["A conclusão da trilha","O procedimento vigente, o modelo aplicável e a autorização local"].map(a=><button onClick={()=>A(a)} key={a}>{a}</button>)}</div>
+       {answer&&<p role="status">{answer.startsWith("O procedimento")?"Correto. O estudo serve para preparar a consulta; não concede autorização.":"Revise os critérios de segurança. A trilha não concede autorização."}</p>}
+       <details><summary>Documentos e fontes de referência</summary><Refs refs={t.documentos_locais}/><div className="refs">{t.fontes.map(s=><a href={path("source",s)} key={s}>{s}<ChevronRight size={14}/></a>)}</div></details>
+      </>}
+     {step>0&&<button className="guideBack" onClick={()=>{S(step-1);A("")}}>‹ Voltar uma etapa</button>}
+    </section><a className="secondary" href={path("guide",t.equipamento,"learn")}>Outros conteúdos</a></div>;
 }
 export function FailurePage({ c,id }: { c:Catalog;id: string }) {
   const { data: r, error } = useRemote<Failure>("failure/" + id);

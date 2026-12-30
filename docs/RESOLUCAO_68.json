@@ -1,0 +1,342 @@
+{
+  "GOV-01": {
+    "action": "Inventariar árvore, versões, rotas e comandos por release; automatizar diff de dependências.",
+    "owner": "Engenharia de software",
+    "proof": "Build reproduzível, inventário e revisão do commit publicado."
+  },
+  "GOV-02": {
+    "action": "Exigir referência aplicável e mostrar pendência quando houver conflito; definir precedência com curadoria.",
+    "owner": "Curador e segurança",
+    "proof": "Conflito entre fonte local e OEM termina em revisão; sem alternativa automática."
+  },
+  "GOV-03": {
+    "action": "Vincular revisão/data/hash ao tag, aprovador, validade e documento substituto.",
+    "owner": "Engenharia local",
+    "proof": "Revogação retira fonte da consulta operacional e preserva histórico."
+  },
+  "GOV-04": {
+    "action": "Auditar pacote, headers CDN, downloads, filas e armazenamento privado; impedir exportação por perfil.",
+    "owner": "TI e segurança",
+    "proof": "Inspeção de artefatos e teste de acesso negado por recurso."
+  },
+  "GOV-05": {
+    "action": "Migrar diário legado para concessões por site/família/tag e função; integrar IAM somente aprovado.",
+    "owner": "TI e segurança",
+    "proof": "IDOR, expiração, revogação, papéis e anexos isolados."
+  },
+  "GOV-06": {
+    "action": "Manter trava de risco no guia e bloquear aprovação por treino, IA ou formulário; homologar perfis por tarefa.",
+    "owner": "Segurança e RME",
+    "proof": "Todos os fluxos críticos testados, sem liberação automática."
+  },
+  "GOV-08": {
+    "action": "Ampliar eventos append-only do Mentor aos demais registros e operações.",
+    "owner": "TI",
+    "proof": "Ator, versão, motivo, horário e entidade; cliente não edita auditoria."
+  },
+  "GOV-09": {
+    "action": "Unificar revisão, aprovação técnica/segurança, publicação e revogação de versões.",
+    "owner": "Curadoria e segurança",
+    "proof": "Revogação refletida na busca e cache; trilha de versões preservada."
+  },
+  "GOV-12": {
+    "action": "Atualizar matriz, handoff, decisões e rollback na entrega; designar responsável autorizado.",
+    "owner": "Engenharia de software",
+    "proof": "Relatório, critérios, testes, versão e recuperação documentados."
+  },
+  "DAT-01": {
+    "action": "Reconciliar originais e deduplicação pelos hashes, preservar relações e explicar contagens.",
+    "owner": "Curadoria",
+    "proof": "Reexecução idempotente sem perder documentos/chunks."
+  },
+  "DAT-02": {
+    "action": "Validar seção/página/valores e OCR por amostra de originais, quarentenar baixa legibilidade.",
+    "owner": "Curadoria",
+    "proof": "Comparação visual de trechos com o original, sem parâmetros inferidos."
+  },
+  "DAT-03": {
+    "action": "Construir crosswalk entre F e POD-F mantendo IDs e referências separados.",
+    "owner": "Curadoria",
+    "proof": "Contagens e links sem sobrescrita."
+  },
+  "DAT-04": {
+    "action": "Reconciliar R e POD-C; aprovação por tag para periodicidade e tarefa.",
+    "owner": "Planner e RME",
+    "proof": "Conflito marcado e proposta sem autorização."
+  },
+  "DAT-05": {
+    "action": "Vincular famílias, tags/placas e componentes a unidades físicas, sem preencher ausências.",
+    "owner": "RME local",
+    "proof": "IDs e relações validados com evidência de campo."
+  },
+  "DAT-06": {
+    "action": "Reconciliar manifestos de mídia complementar com ZIP, IDs, trilhas e direitos.",
+    "owner": "Curadoria",
+    "proof": "Verificar cada vínculo e mídia autorizada."
+  },
+  "DAT-08": {
+    "action": "Catalogar OEM por variante, data, licença, idioma, escopo; registrar buscas negativas.",
+    "owner": "Curadoria",
+    "proof": "Fontes recuperáveis e classificação; fóruns não operacionais."
+  },
+  "DAT-10": {
+    "action": "Estender validação de esquema/hash/ref/enum e quarentena não destrutiva.",
+    "owner": "Engenharia de dados",
+    "proof": "Fixtures inválidas preservadas e relatadas; importação válida idempotente."
+  },
+  "DAT-11": {
+    "action": "Documentar equivalência dos diretórios 00–16, contratos e versão de API.",
+    "owner": "Engenharia de software",
+    "proof": "Mapa completo e contrato validado em CI."
+  },
+  "DAT-12": {
+    "action": "Separar originais imutáveis, ocorrências e revisões; promover só por fluxo aprovado.",
+    "owner": "Curadoria e TI",
+    "proof": "Relato novo não modifica hash ou versão fonte."
+  },
+  "AST-01": {
+    "action": "Preencher ficha por tag, firmware, risco e plano após coleta autorizada.",
+    "owner": "RME local",
+    "proof": "Uma unidade física vinculada e validada por família prioritária."
+  },
+  "AST-02": {
+    "action": "Usar scanner com seleção/confirmar cadastro; testar leitura QR real com tag cadastrada.",
+    "owner": "RME local",
+    "proof": "QR conhecido e desconhecido, câmera negada e fallback em Android."
+  },
+  "AST-03": {
+    "action": "Associar fotos autorizadas, módulos, alarmes e lacunas às seis fichas.",
+    "owner": "RME e curadoria",
+    "proof": "Dossiê revisado para cada modelo instalado."
+  },
+  "AST-04": {
+    "action": "Conferir modelos, placas e documentação das famílias auxiliares.",
+    "owner": "RME local",
+    "proof": "Identidade física e escopo documental confirmados."
+  },
+  "AST-06": {
+    "action": "Normalizar taxonomia e referências cruzadas por componente e variante.",
+    "owner": "RME e curadoria",
+    "proof": "Pesquisa e navegação com fonte aplicável."
+  },
+  "VIS-01": {
+    "action": "Classificar cada imagem por tipo, localização, ativo, documento e licença.",
+    "owner": "Curadoria visual",
+    "proof": "Filtros e rastreabilidade por mídia verificados."
+  },
+  "VIS-04": {
+    "action": "Exibir origem, seção/página, legibilidade e estado ausente no visualizador.",
+    "owner": "Curadoria visual e UX",
+    "proof": "Zoom e legenda por mídia, ausência explicada."
+  },
+  "VIS-05": {
+    "action": "Anotações em camada derivada versionada e revisável.",
+    "owner": "Curadoria visual",
+    "proof": "Comparar hash do original antes e depois; nenhuma posição inventada."
+  },
+  "VIS-06": {
+    "action": "Indexar vídeos por modelo, legenda, licença e alternativa textual offline.",
+    "owner": "Curadoria",
+    "proof": "Vídeo sem autoplay; erro/offline e link de alternativa."
+  },
+  "PRT-01": {
+    "action": "Coletar PN e catálogo OEM por variante, validar compatibilidade e fonte.",
+    "owner": "Almoxarifado e RME",
+    "proof": "Peça identificável sem inferir estoque, medida ou compatibilidade."
+  },
+  "PRT-03": {
+    "action": "Vincular consumo de peça, unidade/quantidade e evidência à OS/ocorrência.",
+    "owner": "Almoxarifado e TI",
+    "proof": "Transação auditada, sem estoque inventado."
+  },
+  "RAG-01": {
+    "action": "Testar aliases, idiomas, código, PN, acentos e recuperação exata.",
+    "owner": "Engenharia de dados",
+    "proof": "Corpus de consultas com resultados e falsos positivos medidos."
+  },
+  "RAG-02": {
+    "action": "Filtrar família e estado documental antes de ranking; ampliar tag/variante/firmware e acesso.",
+    "owner": "TI e curadoria",
+    "proof": "Testes com documentos revogados e de variantes incompatíveis."
+  },
+  "RAG-06": {
+    "action": "Mostrar poucas hipóteses e uma fonte por vez no guia; ampliar citações completas após integração autorizada.",
+    "owner": "Curadoria e engenharia",
+    "proof": "Identidade, evidência, hipótese, escopo, lacuna e escalada rastreáveis."
+  },
+  "RAG-07": {
+    "action": "Abster no risco, fonte ausente ou alarme sem correspondência; testar conflitos e adulterações.",
+    "owner": "Segurança e engenharia",
+    "proof": "Fluxos terminam em escalada e não produzem instruções inventadas."
+  },
+  "DIA-01": {
+    "action": "Registro por cliques de sintoma, risco e situação; ampliar HMI, componente e autoria validada.",
+    "owner": "RME e TI",
+    "proof": "Persistência e auditoria por tag, código e fonte."
+  },
+  "DIA-02": {
+    "action": "Separar relato, hipótese, fonte e validação humana com revisão por evidência.",
+    "owner": "Curadoria",
+    "proof": "Rótulos independentes, candidatos nunca tratados como fatos."
+  },
+  "DIA-03": {
+    "action": "Guia por família, risco, sintoma, referência e registro; homologar árvores e critérios por modelo.",
+    "owner": "RME e segurança",
+    "proof": "Ramos desconhecidos e risco escalam; testes de fonte e validação."
+  },
+  "DIA-04": {
+    "action": "Preservar pontuação e literal do alarme; obter variantes/firmware e tabela OEM.",
+    "owner": "RME e curadoria",
+    "proof": "Testar códigos próximos e desconhecidos; POD-F não vira HMI."
+  },
+  "DIA-05": {
+    "action": "Registrar hipóteses descartadas e sessão RCA supervisionada (5 porquês/FMEA/Ishikawa).",
+    "owner": "Engenharia de confiabilidade",
+    "proof": "Revisão humana e causas separadas de hipóteses."
+  },
+  "DIA-06": {
+    "action": "Adicionar seleção de defeito, contexto/lote redigido e evidência vinculada.",
+    "owner": "Qualidade e RME",
+    "proof": "Critério de aceite aprovado por produto e variante."
+  },
+  "OPS-01": {
+    "action": "Preservar escolha BLUE/RED e distinguir perfil/autenticação; validar escala oficial.",
+    "owner": "TI e liderança",
+    "proof": "Turno não autentica, períodos e papéis aprovados."
+  },
+  "OPS-04": {
+    "action": "Início guiado por objetivo; integrar último handover autorizado, pendências e sync.",
+    "owner": "Liderança e TI",
+    "proof": "Dashboard sem inventar status, OS, horário ou turno anterior."
+  },
+  "OPS-05": {
+    "action": "Reutilizar calendário de propostas e integrar planos/contadores aprovados.",
+    "owner": "Planner",
+    "proof": "Testar intervalos e deduplicação; sem executar proposta."
+  },
+  "OPS-06": {
+    "action": "Ronda de perguntas sequenciais; validar itens oficiais, Tool Control, 5S e ativos indisponíveis.",
+    "owner": "RME e segurança",
+    "proof": "Desvio ou dúvida não autoriza partida, perguntas rastreáveis."
+  },
+  "OPS-07": {
+    "action": "Consultar rotina proposta por ativo; aprovar templates, frequência, competência e critério.",
+    "owner": "Planner e segurança",
+    "proof": "Vincular fonte e passos vigentes por unidade."
+  },
+  "OPS-09": {
+    "action": "Bloquear avanço sem resposta; após desvio só registrar conhecimento existente; adicionar N/A motivado conforme rotina aprovada.",
+    "owner": "Segurança e RME",
+    "proof": "Validar cada resposta, ausência e evidência alternativa."
+  },
+  "OPS-10": {
+    "action": "Salvar desvio no mesmo registro; integrar incidente/OS transacional com deduplicação.",
+    "owner": "TI e RME",
+    "proof": "Reenvio idempotente não fecha pendência nem duplica incidente."
+  },
+  "OPS-11": {
+    "action": "Registrar ocorrência/serviço, identidade, risco, status, código, evidência; ampliar vínculo OS, impacto e revisão.",
+    "owner": "TI e RME",
+    "proof": "Persistência local e fila autorizada; aprovação e histórico."
+  },
+  "OPS-13": {
+    "action": "Usar curadoria de handover existente; ampliar snapshot de pendências/OS/peças e adendos.",
+    "owner": "Liderança e TI",
+    "proof": "Registro publicado imutável e revisado."
+  },
+  "OPS-14": {
+    "action": "Vincular recebimento a handover específico e período aprovado.",
+    "owner": "Liderança e TI",
+    "proof": "Ausência explicitada, aceite sem resolução implícita."
+  },
+  "OPS-15": {
+    "action": "Integrar busca histórica com filtros de período real, origem, classe, tag e causa verificada.",
+    "owner": "TI e confiabilidade",
+    "proof": "Resultados reconciliados com eventos e acesso."
+  },
+  "OPS-16": {
+    "action": "Capturar relatos como candidatos, encaminhar revisão técnica e segurança.",
+    "owner": "Curadoria",
+    "proof": "Caso aprovado separado do VSOP, sem aprendizado automático de procedimento."
+  },
+  "TRN-02": {
+    "action": "Dividir trilhas existentes em fundamento, observação segura, escalonamento e avaliação; revisar fontes e mídia.",
+    "owner": "Instrutor RME",
+    "proof": "31 trilhas e alternativa acessível; fonte e variante validadas."
+  },
+  "TRN-03": {
+    "action": "Criar glossário contextual PT/EN/IT a partir de fontes OEM autorizadas.",
+    "owner": "Instrutor e curadoria",
+    "proof": "Termos vinculados a contexto, exemplos e fonte."
+  },
+  "TRN-04": {
+    "action": "Ampliar avaliação guiada com perguntas específicas, feedback e progresso validado.",
+    "owner": "Instrutor",
+    "proof": "Quizzes citados e simulação claramente sintética."
+  },
+  "TRN-05": {
+    "action": "Exibir requisitos de perfil e autorização em cada etapa e resultado; nenhum certificado de habilitação.",
+    "owner": "Instrutor e segurança",
+    "proof": "Teste da trilha com resposta incorreta/correta e limite explícito."
+  },
+  "KPI-01": {
+    "action": "Calcular relatórios por período aprovado e cobertura; separar fontes não sincronizadas.",
+    "owner": "Confiabilidade e liderança",
+    "proof": "Reconciliação com registros reais, nenhum indicador presumido."
+  },
+  "KPI-06": {
+    "action": "Contar incidente independente por ativo/classe e janela aprovada; deduplicar reenvios.",
+    "owner": "Confiabilidade",
+    "proof": "Teste de múltiplas fotos/observações sem inflar contador."
+  },
+  "KPI-08": {
+    "action": "Manter ausência de histórico explícita e fixtures isoladas; auditar gráficos e fórmulas.",
+    "owner": "Confiabilidade",
+    "proof": "Sem números operacionais sem fonte/período/denominador."
+  },
+  "TEC-01": {
+    "action": "Navegação de quatro destinos e links antigos; validar instalação, manifest e atualização em Android.",
+    "owner": "QA e TI",
+    "proof": "Testes físicos e offline em aparelhos autorizados."
+  },
+  "TEC-02": {
+    "action": "Limitar cache autorizado; tratar revogação, expiração, inventário e última sync.",
+    "owner": "TI e segurança",
+    "proof": "Avião/reconexão e revogação em dispositivo real."
+  },
+  "TEC-03": {
+    "action": "Reusar fila cifrada e UUID; implementar reconciliação de conflitos e retries observáveis.",
+    "owner": "TI",
+    "proof": "Teste expiração, repetição, versão conflitante e falha de rede."
+  },
+  "TEC-04": {
+    "action": "Adotar provedor IAM autorizado; migrar diário para recurso e papel.",
+    "owner": "TI e segurança",
+    "proof": "SSO, IDOR, revogação e sessão comprovados."
+  },
+  "TEC-05": {
+    "action": "Avaliar banco e objetos corporativos; política de retenção, chave e backup/restore.",
+    "owner": "TI",
+    "proof": "Teste de recuperação, integridade e acesso por recurso."
+  },
+  "TEC-07": {
+    "action": "Build, testes, diff explícito, branch e CI; acrescentar gate de segredos e regressão browser na CI.",
+    "owner": "Engenharia de software",
+    "proof": "Check de segurança e PWA antes de merge."
+  },
+  "TEC-08": {
+    "action": "Preservar preview sintético; validar acesso real somente no destino corporativo aprovado.",
+    "owner": "TI e segurança",
+    "proof": "Teste rota, cache, controle de acesso e pacote."
+  },
+  "TEC-15": {
+    "action": "Instrumentar logs redigidos, falhas e desempenho com retenção aprovada.",
+    "owner": "TI",
+    "proof": "Alertas e recuperação testados, sem dados restritos."
+  },
+  "TEC-16": {
+    "action": "Guiar interações, quatro destinos, alvos grandes e movimento reduzido; homologar 70 critérios UX.",
+    "owner": "UX e QA",
+    "proof": "Teste com técnicos, leitor de tela, luvas e dispositivos físicos."
+  }
+}

@@ -37,6 +37,8 @@ import {
   X,
 } from "lucide-react";
 import Home from "./home";
+import {Guide} from "./Guide";
+import {Menu} from "lucide-react";
 import { type Catalog, type Doc, display, format, get, path } from "./model";
 import { CatalogContext, MachineThumb, DocRow, Empty, Head, Section } from "./common";
 import {
@@ -60,6 +62,7 @@ import {
 import { removeDoc, saved } from "./offline";
 import "./styles.css";
 import "./mobile.css";
+import "./guide.css";
 import {Scanner} from "./Scanner";
 import {Field} from "./Field";
 import {Rounds,ShiftGate,currentTeam,type Team} from "./Shift";
@@ -199,7 +202,7 @@ function DevelopmentBacklog(){
   <label>Buscar requisito <input value={query} onChange={e=>Q(e.target.value)}/></label>{" "}
   <label>Estado <select value={filter} onChange={e=>F(e.target.value)}>{["abertos","todos","NÃO VERIFICADO","PARCIAL","FAIL","BLOQUEADO","PASS","N/A"].map(x=><option key={x}>{x}</option>)}</select></label>
   <p role="status">{visible.length} resultados</p>
-  <div className="sheet">{visible.map(x=><details key={x.id}><summary>{x.id} · {x.priority} · {x.status} — {x.title}</summary><p>{x.acceptance}</p><small>Origem · {x.checklist_ref}</small></details>)}</div>
+  <div className="sheet">{visible.map(x=><details key={x.id}><summary>{x.id} · {x.priority} · {x.status} — {x.title}</summary><p>{x.action}</p><details><summary>Critério integral</summary><p>{x.acceptance}</p></details><small>Origem · {x.checklist_ref}</small></details>)}</div>
   </>;
 }
 function App() {
@@ -237,12 +240,7 @@ function App() {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     localStorage.setItem("rme-theme", dark ? "dark" : "light");
   }, [dark]);
-  const active = owner[page] || page;
-  useEffect(() => {
-    const link=document.querySelector<HTMLElement>('.tabRail [aria-current]');
-    const rail=link?.parentElement;
-    if(link && rail && link.offsetWidth) rail.scrollLeft+=link.getBoundingClientRect().left-(rail.clientWidth-link.offsetWidth)/2;
-  }, [active,opening]);
+  const active = ["home","guide"].includes(page)?"home":["search","scan"].includes(page)?page:"menu";
   useEffect(()=>{
     const sync=()=>setOnline(navigator.onLine);
     window.addEventListener("online",sync);
@@ -282,8 +280,12 @@ function App() {
       case "scan": content=<Scanner c={c}/>; break;
       case "field": content=<Field/>; break;
       case "home":
-        content = <Home c={c} />;
-        break;
+      case "guide":
+        content = team?<Guide c={c} team={team} initialFamily={id} initialTask={anchor}/>:null;break;
+      case "library":
+        content = <Home c={c} />;break;
+      case "menu":
+        content = <><Head title="Mais" sub="Recursos avançados e acervo completo."/><div className="guideChoices"><a href={path("library")}>Acervo completo e catálogo</a></div>{sections.map(s=><details key={s.label} className="guideMenu"><summary>{s.label}</summary><div className="guideChoices">{s.items.filter(([k])=>!["home","search","scan"].includes(k)).map(([k,label,Icon])=><a key={k} href={path(k)}><Icon size={20}/>{label}</a>)}</div></details>)}<details className="brandSettings"><summary>Identidade visual</summary><BrandImport/></details></>;break;
       case "procedures":
         content = <Procedures c={c} initial={id} />;
         break;
@@ -391,8 +393,6 @@ function App() {
     page==="component"?c?.components.find(d=>d.id===id)?.asset_familia:
     page==="training"?c?.training.find(d=>d.id===id)?.equipamento:
     ["equipment","training-group","solutions","technical","diagnosis","alarms","maintenance","rounds","mentor"].includes(page)&&id!=="all"?id:undefined;
-  const tabs:Record<string,string>={home:"Início",equipment:"Máquinas",rounds:"Ronda",maintenance:"Manutenção",mentor:"Mentor",procedures:"VSOPs",solutions:"Soluções",diagnosis:"Diagnóstico",technical:"Segurança",gallery:"Galeria",field:"Campo",training:"Cursos",map:"Mapa",alarms:"Alarmes",ask:"Consultar",favorites:"Salvos",search:"Busca",scan:"Escanear",backlog:"Pendências"};
-  const tabOrder=Object.keys(tabs);
   return (
     <CatalogContext.Provider value={c}>
       {opening && <Startup ready={!!c} failed={!!error} onComplete={()=>setOpening(false)}/>}
@@ -424,18 +424,7 @@ function App() {
             </button>
           </div>
         </header>
-        <div className="tabFrame"><nav className="tabRail" aria-label="Funções">
-          {sections.flatMap(s=>[...s.items]).sort((a,b)=>tabOrder.indexOf(a[0])-tabOrder.indexOf(b[0])).map(([k,title,Icon])=>{
-            const scoped=["procedures","gallery","diagnosis","solutions","technical","alarms","ask","training","maintenance","rounds","mentor"].includes(k)&&group;
-            return <a key={k} data-dock={["home","search","scan","diagnosis","favorites"].includes(k)||undefined} aria-current={active===k?"page":undefined} title={title}
-              href={path(scoped&&k==="training"?"training-group":k,scoped||undefined)}><Icon size={18}/>{tabs[k]}</a>
-          })}
-        </nav>
-        <button className="nextTab" aria-label="Mostrar próximas abas" onClick={e=>{
-          const rail=e.currentTarget.previousElementSibling as HTMLElement;
-          const end=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
-          rail.scrollTo({left:end?0:rail.scrollLeft+rail.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-        }}><ChevronRight size={20}/></button></div>
+        <nav className="guideNav" aria-label="Navegação principal">{([["home","Início",House],["search","Busca",Search],["scan","Escanear",QrCode],["menu","Mais",Menu]] as const).map(([k,label,Icon])=><a key={k} href={path(k)} aria-current={active===k?"page":undefined}><Icon size={21}/>{label}</a>)}</nav>
         <main
           id="main"
           ref={main}
@@ -462,9 +451,9 @@ function App() {
           {openedFolder&&<button onClick={()=>{sessionStorage.removeItem("rme-search-session");sessionStorage.removeItem("recent");sessionStorage.removeItem("marks");location.replace(location.pathname);location.reload()}}>Fechar acervo local</button>}
           {group&&page!=="equipment"&&<a className="contextRow" href={path("equipment",group)}><MachineThumb id={group}/>{display(group)} · Abrir ficha</a>}
           {content}
-          {page==="home"&&<details className="brandSettings"><summary>Identidade visual</summary><BrandImport/></details>}
+          
         </main>
-        <nav className="mobileDock" aria-label="Atalhos principais">{sections.flatMap(s=>[...s.items]).filter(([key])=>["home","search","scan","diagnosis","favorites"].includes(key)).sort((a,b)=>["home","search","scan","diagnosis","favorites"].indexOf(a[0])-["home","search","scan","diagnosis","favorites"].indexOf(b[0])).map(([key,,Icon])=><a key={key} href={path(key)} aria-current={active===key?"page":undefined}><Icon size={20}/>{{home:"Início",search:"Busca",scan:"Escanear",diagnosis:"Falha",favorites:"Salvos"}[key as "home"|"search"|"scan"|"diagnosis"|"favorites"]}</a>)}</nav><footer>
+        <footer>
           <ShieldCheck size={14} /> Ambiente de consulta técnica{" "}
           <span>RME / VCP3</span>
         </footer>
