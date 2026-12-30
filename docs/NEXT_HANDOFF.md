@@ -1,3 +1,6 @@
+# Próxima sessão — curadoria compartilhada
+Ler MENTOR_SHARED.md. Novo Mentor privado por conta, família e tag, revisão independente, handover recebível e previsão PM por proposta. Validar infraestrutura autorizada, política de identidade, retenção e segurança antes de conceder escopos reais. A autorização do diário legado NÃO foi migrada. Próximos: isolamento do diário legado com migração aprovada e compatível; fila cifrada Mentor sem cache de conteúdo; adendos/versionamento; integração de períodos reais, filtros históricos e propostas PM com critérios homologados. Não enviar anexos privados ou liberar operação.
+
 # Próxima sessão
 Ler DIARIO_COMPARTILHADO.md. Primeiro validar TI, volume e acesso. TEC-03, GOV-05 e OPS-11 seguem parciais. Exercitar reconciliação de conflitos, fila após novo login e retenção antes de piloto.
 Ler SHIFT.md e revisar OPS-01, 06, 09, 10, 11 e 18. Implementar uma pendência elegível com teste e evidência ou justificar bloqueio. Confirmar identidade, proteção de evidências e isolamento por usuário antes de sincronizar.

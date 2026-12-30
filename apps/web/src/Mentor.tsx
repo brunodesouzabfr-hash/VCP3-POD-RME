@@ -1,5 +1,6 @@
+import {MentorWorkspace} from "./MentorWorkspace";
 import {useEffect,useState,type FormEvent} from "react";
-import {BookOpen,Brain,ClipboardList,Compass,GraduationCap,ShieldAlert,ChartNoAxesCombined} from "lucide-react";
+import {BookOpen,Brain,ClipboardList,Compass,GraduationCap,ShieldAlert,ChartNoAxesCombined,Cloud} from "lucide-react";
 import {type Catalog,type Failure,display,path,get} from "./model";
 import {Head,MachineThumb,Empty} from "./common";
 import {EvidenceCard,FailureSources} from "./TechnicalCenter";
@@ -8,7 +9,7 @@ import {addDraft,listDrafts,readDiary,exportDraft} from "./mentorStore";
 import type {Team,Entry} from "./Shift";
 import "./mentor.css";
 
-const modes=[["journey","Jornada",ClipboardList],["playbooks","Playbooks",BookOpen],["triage","Triagem",Compass],["lesson","Lições",GraduationCap],["baseline","Referência",ChartNoAxesCombined],["analytics","Análise",ChartNoAxesCombined]] as const;
+const modes=[["journey","Jornada",ClipboardList],["playbooks","Playbooks",BookOpen],["triage","Triagem",Compass],["lesson","Lições",GraduationCap],["baseline","Referência",ChartNoAxesCombined],["analytics","Análise",ChartNoAxesCombined],["shared","Equipe",Cloud]] as const;
 const pending="Pendente de validação local — não é procedimento autorizado.";
 function Family({c,family,change,all=false}:{c:Catalog;family:string;change:(f:string)=>void;all?:boolean}){
  return <label>Equipamento<select value={family} onChange={e=>change(e.target.value)}><option value="">{all?"Todas as famílias":"Selecione a família"}</option>{c.equipment.map(x=><option value={x.id} key={x.id}>{display(x.id)}</option>)}{all&&<option value="GERAL">Geral / administrativo</option>}</select></label>
@@ -77,7 +78,7 @@ function DraftForm({c,initial,team,kind,linked,linkedFailure}:{c:Catalog;initial
  const title=kind==="lesson"?"Lições aprendidas":kind==="baseline"?"Golden Baseline · coleta de referência":"Passagem de turno · rascunho por ativo";
  return <section className="sheet pad mentorPanel"><h2>{title}</h2>
   <p>{kind==="lesson"?"Registre o raciocínio, hipóteses, evidências e aprendizado. Não é solução publicada.":kind==="baseline"?"Registre uma leitura contextualizada; não estabelece limite, comparação de segurança ou parâmetro aprovado.":"Prepare um resumo para revisão e envio pelo canal oficial. Este rascunho não confirma entrega ou recebimento."}</p>
-  {restricted?<p className="notice">No piloto autenticado, estes novos registros ainda não possuem permissões e API próprias. Use o diário da equipe; importação e salvamento locais bloqueados neste modo.</p>:<>
+  {restricted?<p className="notice">No piloto autenticado, importação e salvamento locais são bloqueados. <a href={path("mentor",f||"all","shared")}>Abrir curadoria compartilhada</a> para os ativos concedidos à sua conta.</p>:<>
    <label className="mentorConsent"><input type="checkbox" checked={consent} onChange={e=>{C(e.target.checked);D([]);if(e.target.checked)void load()}}/> Estou em dispositivo autorizado; os rascunhos ficam neste navegador e podem ser apagados pelo gerenciamento de dados do navegador.</label>
    {consent&&<form key={f} onSubmit={save} className="mentorPanel">
     <Family c={c} family={f} change={v=>{F(v);S("");P("");H("")}}/><small>Alterar a família reinicia o formulário para evitar vínculo indevido.</small><Machine family={f}/>
@@ -131,6 +132,6 @@ export function Mentor({c,team,initial="",anchor=""}:{c:Catalog;team:Team;initia
  const mode=anchor.startsWith("playbooks")?"playbooks":anchor.startsWith("lesson")?"lesson":modes.some(([x])=>x===anchor)?anchor:"journey";
  return <div className="mentor"><Head title="Mentor RME" sub="Consulta, raciocínio, evidências e transmissão de conhecimento."/>
  <nav className="mentorNav" aria-label="Módulos do mentor">{modes.map(([k,title,Icon])=><a key={k} aria-current={mode===k?"page":undefined} href={path("mentor",f||"all",k)}><Icon size={20}/>{title}</a>)}</nav>
- {mode==="playbooks"?<Playbooks c={c} initial={f} selected={anchor.split(":")[1]||""}/>:mode==="triage"?<Triage c={c} initial={f}/>:mode==="lesson"?<DraftForm c={c} initial={f} team={team} kind="lesson" linked={anchor.startsWith("lesson:")?anchor.split(":")[1]:undefined} linkedFailure={anchor.startsWith("lesson-failure:")?anchor.split(":")[1]:undefined}/>:mode==="baseline"?<DraftForm c={c} initial={f} team={team} kind="baseline"/>:mode==="analytics"?<Analytics c={c} initial={f}/>:<Journey c={c} initial={f} team={team}/>}
+ {mode==="shared"?<MentorWorkspace c={c} team={team} initial={f}/>:mode==="playbooks"?<Playbooks c={c} initial={f} selected={anchor.split(":")[1]||""}/>:mode==="triage"?<Triage c={c} initial={f}/>:mode==="lesson"?<DraftForm c={c} initial={f} team={team} kind="lesson" linked={anchor.startsWith("lesson:")?anchor.split(":")[1]:undefined} linkedFailure={anchor.startsWith("lesson-failure:")?anchor.split(":")[1]:undefined}/>:mode==="baseline"?<DraftForm c={c} initial={f} team={team} kind="baseline"/>:mode==="analytics"?<Analytics c={c} initial={f}/>:<Journey c={c} initial={f} team={team}/>}
  </div>
 }
