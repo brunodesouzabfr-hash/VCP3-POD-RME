@@ -9,6 +9,8 @@ import {
   Workflow,
   Wrench,
   AlertTriangle,
+  Brain,
+  ClipboardList,
 } from "lucide-react";
 import { type Catalog, path, sample, thumb } from "./model";
 import { DocRow, Find, MachineCard, Section } from "./common";
@@ -45,6 +47,8 @@ export default function Home({ c }: { c: Catalog }) {
             icon: ScanLine,
             color: "sand",
           },
+          {to:"mentor/all/journey",title:"Jornada do turno",sub:"Rotina e passagem de turno",icon:ClipboardList,color:"blue"},
+          {to:"mentor/all/playbooks",title:"Mentor RME",sub:"Playbooks e lições aprendidas",icon:Brain,color:"mint"},
           {to:"maintenance", title:"Manutenção",sub:"Serviços e rotinas por máquina",icon:Wrench,color:"blue"},
           {to:"rounds/all/incident",title:"Auditar erro simples",sub:"Registrar desvio, código e evidência",icon:AlertTriangle,color:"sand"},
           {

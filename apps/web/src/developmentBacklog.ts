@@ -527,7 +527,7 @@ export const developmentBacklog = [
     "priority": "P2",
     "title": "RCA e classificação",
     "acceptance": "5 Porquês, FMEA, Ishikawa e hipóteses descartadas; sem probabilidade numérica/recorrência sem histórico",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:101"
   },
@@ -572,7 +572,7 @@ export const developmentBacklog = [
     "priority": "P1",
     "title": "Home do turno",
     "acceptance": "último handover publicado, bloqueios, NOK, OS, PMs, peças, atividades, última amostra e sync; sem inventar turno anterior",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:106"
   },
@@ -653,7 +653,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Handover publicado",
     "acceptance": "snapshot imutável, autor/supervisor, pendências, paradas, OS, tarefas, peças/riscos, próximos donos; adendos sem editar passado",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:115"
   },
@@ -680,7 +680,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Aprendizado supervisionado",
     "acceptance": "relato→evidência→análise→resultado→revisão→caso aprovado; relato nunca reescreve VSOP",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:118"
   },
@@ -743,7 +743,7 @@ export const developmentBacklog = [
     "priority": "P1",
     "title": "Relatórios diário, semanal e mensal",
     "acceptance": "período operacional, cobertura e filtros por equipe/turno/ativo/classe; pendências, PM, NOK, qualidade, partes, OS",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:125"
   },
@@ -788,7 +788,7 @@ export const developmentBacklog = [
     "priority": "P1",
     "title": "Repeat Failure",
     "acceptance": "incidentes independentes por ativo/classe em janela configurável aprovada, sem contar fotos/notas; causa validada separada",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:130"
   },
@@ -806,7 +806,7 @@ export const developmentBacklog = [
     "priority": "P0",
     "title": "Sem histórico fabricado",
     "acceptance": "gráficos vazios com explicação; fixtures marcadas e isoladas; baseline/periodicidade antes de afirmar ganho MTTR/MTBF",
-    "status": "FAIL",
+    "status": "PARCIAL",
     "kind": "technical",
     "checklist_ref": "docs/checklists/VCP3_CHECKLIST_01_AUDITORIA_CODEX_ASTRA.md:132"
   },

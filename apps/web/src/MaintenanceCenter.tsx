@@ -33,6 +33,7 @@ export function MaintenanceCenter({c,initial=""}:{c:Catalog;initial?:string}){
     return <article key={item.id} className="maintenanceItem">
      <div className="maintenanceMeta"><span>{item.id} · {display(item.asset_familia)}</span><strong>Validação pendente</strong></div>
      <h3>{item.tarefa}</h3>
+     <a className="technicalLink" href={path("mentor",item.asset_familia,"playbooks:"+item.id)}>Abrir playbook de consulta</a>
      <p>{item.tipo==="PM"?"Preventiva proposta":"Ronda / revisão proposta"} · frequência de origem: {item.periodicidade.replaceAll("_"," ")}.</p>
      <details><summary>Referências e escopo documental</summary>
       <p>{format(item.frequencia_origem)}. Critério proposto: {item.criterio_de_registro}.</p>

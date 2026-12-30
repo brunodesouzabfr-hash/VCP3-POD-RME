@@ -39,7 +39,7 @@ def main():
                 page=b.new_page(viewport={"width":390,"height":844})
                 errors=[]
                 page.on("pageerror",lambda e:errors.append(str(e)))
-                page.clock.install()
+                page.clock.install(time="2026-12-30T14:59:00Z")
                 page.clock.pause_at("2026-12-30T15:00:00Z")
                 page.goto(url+"/#/solutions/VAREO",wait_until="domcontentloaded")
                 intro=page.get_by_role("region",name="Abertura VCP3 POD")

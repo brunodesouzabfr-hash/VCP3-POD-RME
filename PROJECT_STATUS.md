@@ -1,3 +1,7 @@
+# Atualização · 30/12/2026 — Mentor RME, primeira etapa do blueprint
+
+[Ler especificação, decisão e limites](docs/MENTOR_RME.md). Jornada, playbooks de consulta, triagem de risco, rascunhos de lição/baseline/handover e análise de relatos locais. A matriz não promove conteúdo candidato a procedimento homologado. Build TypeScript/Vite passou; suíte unittest: 14 aprovados, 1 pulado (acervo binário privado ausente). Mentor e regressão técnica no Chromium em loopback passaram (320/390/1440 px), incluindo risco/dúvida, rascunho com foto, exportação, offline e grupos de relatos filtrados. Não há homologação de campo, API de curadoria compartilhada ou KPIs operacionais.
+
 # Atualização · 30/12/2026 — Manutenção e erros simples
 
 [Manutenção e auditoria de erros](docs/MAINTENANCE_AUDIT.md): 75 propostas consultáveis, 9 categorias de serviço, 11 de erro, 17 famílias no diário, contagem por ativo/código ou categoria sem código. Relatos pendentes de revisão; não são OS autorizadas. Preservados registros locais e piloto privado.
